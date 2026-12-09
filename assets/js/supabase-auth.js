@@ -175,7 +175,7 @@
       return { success: false, error: 'Please enter a valid School / Institution Code.' };
     }
 
-    if (!['student', 'teacher', 'admin'].includes(role)) {
+    if (!['student', 'teacher', 'admin', 'staff'].includes(role)) {
       return { success: false, error: 'Invalid role selected.' };
     }
 
@@ -373,7 +373,7 @@
   ══════════════════════════════════════════════════════════════ */
   async function guardPage(expectedRole) {
     const supabase = getClient();
-    const portalMap = { teacher: 'teacher-login.html', student: 'student-login.html', admin: 'admin-login.html' };
+    const portalMap = { teacher: 'teacher-login.html', student: 'student-login.html', admin: 'admin-login.html', staff: 'admission.html' };
     const loginPage = portalMap[expectedRole] || 'login.html';
 
     if (!supabase) { window.location.href = loginPage; return; }

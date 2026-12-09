@@ -430,6 +430,38 @@
                 </div>
                 <div class="sp-nav-arrow">Open → </div>
               </div>
+              <!-- Card 3: 4-Tier Performance & Learning Hours -->
+              <div class="sp-nav-card" onclick="showSub('analytics')" style="border-color:rgba(0,229,204,0.3);">
+                <div class="sp-nav-icon">📊</div>
+                <div>
+                  <p class="sp-nav-title">4-Tier Performance &amp; Hours</p>
+                  <p class="sp-nav-sub">Monitor daily tests, 1–3h study hours, weak topics &amp; monthly reports.</p>
+                </div>
+                <div class="sp-nav-arrow">Open → </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL: 4-Tier Analytics & Monthly Monitoring -->
+          <div id="subAnalytics" style="display:none;">
+            <button class="tp-back-btn" onclick="showSub('landing')">← Back</button>
+            <div class="vid-upload-card" style="margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <div>
+                  <p class="tp-section-title" style="margin:0;">📊 4-Tier Student Performance &amp; Learning Hours</p>
+                  <p class="tp-section-sub" style="margin:2px 0 0;">Below 40% Needs Improvement · 40–59% Average · 60–79% Good · 80–100% Excellent</p>
+                </div>
+                <button type="button" class="btn btn-soft" onclick="exportMonthlyPerformanceCSV()">⬇ Monthly Progress Report CSV</button>
+              </div>
+              <div id="tpTierSummaryGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px;"></div>
+              <div class="tp-table-wrap">
+                <table class="tp-table">
+                  <thead><tr>
+                    <th>Student</th><th>Course</th><th>Tests Done</th><th>Avg Score</th><th>4-Tier Level</th><th>Month Hours</th><th>Weak Subjects / Topics</th>
+                  </tr></thead>
+                  <tbody id="tpAnalyticsBody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -822,6 +854,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="assets/js/ai-resilience.js?v=10"></script>
   <script src="assets/js/rag-engine.js?v=1"></script>
+  <script src="assets/js/platform-store.js?v=1"></script>
   <script src="assets/js/main.js?v=6"></script>
 
   <script>
@@ -865,7 +898,68 @@
     document.getElementById('spLanding').style.display    = name === 'landing'    ? 'block' : 'none';
     document.getElementById('subAcademic').style.display  = name === 'academic'   ? 'block' : 'none';
     document.getElementById('subAttendance').style.display= name === 'attendance' ? 'block' : 'none';
+    const ana = document.getElementById('subAnalytics');
+    if (ana) ana.style.display = name === 'analytics' ? 'block' : 'none';
     if (name === 'attendance') initAttendance();
+    if (name === 'analytics') renderTeacherAnalytics();
+  }
+
+  function renderTeacherAnalytics() {
+    if (typeof DrPlatform === 'undefined') return;
+    const state = DrPlatform.loadState();
+    const students = Object.values(state.users || {}).filter(u => u.role === 'student');
+    const counts = { needs_improvement: 0, average: 0, good: 0, excellent: 0 };
+    const rows = students.map(s => {
+      const enr = DrPlatform.getEnrollment(s.id);
+      const perf = DrPlatform.getStudentPerformanceReport(s.id);
+      counts[perf.tier.key]++;
+      return { s, enr, perf };
+    });
+
+    const summaryEl = document.getElementById('tpTierSummaryGrid');
+    if (summaryEl) {
+      summaryEl.innerHTML = DrPlatform.PERFORMANCE_TIERS.map(t => `
+        <div style="padding:12px 14px;border-radius:12px;background:${t.bg};border:1px solid ${t.border};">
+          <div style="font-size:1.3rem;font-weight:900;color:${t.color};">${counts[t.key] || 0}</div>
+          <div style="font-size:.76rem;font-weight:800;color:#fff;">${t.icon} ${t.label}</div>
+          <div style="font-size:.68rem;color:var(--muted);">${t.min}%–${t.max}%</div>
+        </div>`).join('');
+    }
+
+    const tbody = document.getElementById('tpAnalyticsBody');
+    if (tbody) {
+      tbody.innerHTML = rows.length ? rows.map(({ s, enr, perf }) => {
+        const weakTxt = perf.weakSubjects.length
+          ? perf.weakSubjects.map(w => `${w.subject} (${w.avgPct}%)`).join(', ')
+          : (perf.weakTopics.length ? perf.weakTopics.map(w => w.topic).slice(0,2).join(', ') : 'None');
+        return `<tr>
+          <td><strong style="color:#fff;">${escHtml(s.fullName || s.email)}</strong><br><span style="font-size:.7rem;color:var(--muted);">${escHtml(s.admissionId || 'No ID')}</span></td>
+          <td style="color:var(--muted);font-size:.8rem;">${escHtml(enr?.courseTitle || 'Unenrolled')}</td>
+          <td style="font-weight:700;">${perf.attemptsCount} (${perf.passedCount} pass)</td>
+          <td style="font-weight:800;color:${perf.tier.color};">${perf.avgPct}%</td>
+          <td><span class="tp-badge" style="background:${perf.tier.bg};color:${perf.tier.color};border:1px solid ${perf.tier.border};">${perf.tier.icon} ${perf.tier.label}</span></td>
+          <td style="font-weight:700;color:#00e5cc;">${perf.learningHours}h (${perf.goalMetDays}d goal)</td>
+          <td style="font-size:.78rem;color:${weakTxt === 'None' ? '#4ade80' : '#fbbf24'};">${escHtml(weakTxt)}</td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No student records yet.</td></tr>';
+    }
+  }
+
+  function exportMonthlyPerformanceCSV() {
+    if (typeof DrPlatform === 'undefined') return;
+    const state = DrPlatform.loadState();
+    const students = Object.values(state.users || {}).filter(u => u.role === 'student');
+    const lines = ['Name,AdmissionID,Course,Tests,Passed,AvgPct,PerformanceLevel,LearningHours,GoalMetDays'];
+    students.forEach(s => {
+      const enr = DrPlatform.getEnrollment(s.id);
+      const p = DrPlatform.getStudentPerformanceReport(s.id);
+      lines.push(`"${s.fullName || s.email}","${s.admissionId || ''}","${enr?.courseTitle || ''}",${p.attemptsCount},${p.passedCount},${p.avgPct},"${p.tier.label}",${p.learningHours},${p.goalMetDays}`);
+    });
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(lines.join('\n'));
+    a.download = `monthly_performance_${DrPlatform.currentYearMonth()}.csv`;
+    a.click();
+    showToast('📥 Monthly performance report exported!');
   }
 
   /* ══════════════════════════════════════════════════════

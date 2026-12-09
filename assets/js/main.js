@@ -3067,6 +3067,9 @@ function initMobileNav() {
       </div>
       <nav class="mobile-nav-links">
         <a href="index.html">🏠 Home</a>
+        <a href="admission.html">🪪 Admission (₹99)</a>
+        <a href="id-card.html">🎴 Digital ID Card</a>
+        <a href="courses.html">💳 Courses &amp; Fees</a>
         <a href="index.html#programs">📖 Programs</a>
         <a href="matric.html">📚 Stateboard</a>
         <a href="cbse.html">🎓 CBSE</a>
@@ -3094,12 +3097,14 @@ function initMobileNav() {
   const ROLE_DASH = {
     student: 'student-dashboard.html',
     teacher: 'command-center.html',
-    admin:   'admin-dashboard.html'
+    admin:   'admin-dashboard.html',
+    staff:   'admin-dashboard.html'
   };
   const ROLE_LABEL = {
     student: 'Student',
     teacher: 'Teacher',
-    admin:   'Admin'
+    admin:   'Admin',
+    staff:   'Staff'
   };
 
   const refreshAuthTile = () => {

@@ -454,6 +454,18 @@
         </div>
       </div>
 
+      <!-- Monthly Leaderboard & Winners Archive -->
+      <div class="glass card" style="padding:24px;margin-bottom:24px;">
+        <h2 class="store-section-head">🏆 Monthly Performance Leaderboard</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin:-6px 0 14px;">Ranked by monthly composite score (Test Average 60% + Learning Hours 25% + Daily Goal Consistency 15%).</p>
+        <div id="monthlyLeaderboardWrap" style="overflow-x:auto;"></div>
+      </div>
+
+      <div class="glass card" style="padding:24px;margin-bottom:24px;">
+        <h2 class="store-section-head">🎖️ Previous Month Winners &amp; Award History</h2>
+        <div id="previousWinnersWrap"></div>
+      </div>
+
       <!-- Points History -->
       <div class="glass card" style="padding:24px;">
         <h2 class="store-section-head">📜 Points History</h2>
@@ -466,7 +478,49 @@
   </main>
 
   <script src="assets/js/ai-resilience.js?v=10"></script>
+  <script src="assets/js/platform-store.js?v=1"></script>
   <script src="assets/js/main.js?v=6"></script>
+  <script>
+    (function renderMonthlyAwardsUI() {
+      if (typeof DrPlatform === 'undefined') return;
+      const lbWrap = document.getElementById('monthlyLeaderboardWrap');
+      const winWrap = document.getElementById('previousWinnersWrap');
+      if (lbWrap) {
+        const rows = DrPlatform.getMonthlyLeaderboard();
+        lbWrap.innerHTML = rows.length ? `
+          <table style="width:100%;border-collapse:collapse;font-size:.86rem;">
+            <thead><tr style="border-bottom:1px solid var(--line);color:var(--muted);text-align:left;">
+              <th style="padding:8px;">Rank</th><th style="padding:8px;">Student</th><th style="padding:8px;">Course</th>
+              <th style="padding:8px;">Avg Test</th><th style="padding:8px;">Hours</th><th style="padding:8px;">Score</th><th style="padding:8px;">Level</th>
+            </tr></thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                  <td style="padding:10px 8px;font-weight:900;color:#ffd700;">#${r.rank}</td>
+                  <td style="padding:10px 8px;"><strong>${DrPlatform.escHtml(r.fullName)}</strong><br><span style="font-size:.72rem;color:var(--muted);">${DrPlatform.escHtml(r.admissionId)}</span></td>
+                  <td style="padding:10px 8px;color:var(--muted);">${DrPlatform.escHtml(r.courseTitle)}</td>
+                  <td style="padding:10px 8px;font-weight:700;">${r.avgPct}%</td>
+                  <td style="padding:10px 8px;">${r.learningHours}h</td>
+                  <td style="padding:10px 8px;font-weight:800;color:var(--accent);">${r.compositeScore}</td>
+                  <td style="padding:10px 8px;"><span style="padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:800;background:${r.tier.bg};color:${r.tier.color};">${r.tier.icon} ${r.tier.label}</span></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>` : '<p style="color:var(--muted);">No student activity recorded for this month yet.</p>';
+      }
+      if (winWrap) {
+        const awards = DrPlatform.getMonthlyAwards();
+        winWrap.innerHTML = awards.length ? awards.map(a => `
+          <div class="history-item">
+            <div class="history-icon">🏆</div>
+            <div>
+              <div class="history-label"><strong style="color:#ffd700;">#${a.rank} ${DrPlatform.escHtml(a.studentName)}</strong> · ${DrPlatform.escHtml(a.prizeTitle)}</div>
+              <div class="history-date">${DrPlatform.escHtml(a.yearMonth)} · ${DrPlatform.escHtml(a.courseTitle)} · Avg ${a.avgPct}% · ${a.learningHours}h</div>
+            </div>
+            <div class="history-pts cash-amount">₹${Number(a.prizeAmount || 0).toLocaleString('en-IN')}</div>
+          </div>`).join('') : '<p style="color:var(--muted);">No previous winners announced yet.</p>';
+      }
+    })();
+  </script>
   <script>
   (function() {
     /* ── Data from localStorage ── */

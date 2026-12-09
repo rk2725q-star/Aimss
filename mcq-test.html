@@ -443,7 +443,125 @@
   <script src="assets/js/supabase-auth.js?v=2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="assets/js/ai-resilience.js?v=10"></script>
+  <script src="assets/js/platform-store.js?v=1"></script>
   <script src="assets/js/main.js?v=6"></script>
+  <script>
+    /* ── Daily Slab Test Mode (?course=...&slab=...) ── */
+    (function initSlabDailyTest() {
+      const params = new URLSearchParams(window.location.search);
+      const courseId = params.get('course');
+      const slabId   = params.get('slab');
+      if (!courseId || !slabId || typeof DrPlatform === 'undefined') return;
+
+      const user = DrPlatform.getCurrentUser();
+      const slab = DrPlatform.getSlabsWithStatus(user.id, courseId).find(s => s.id === slabId);
+      if (!slab) return;
+
+      const classRow = document.querySelector('.mcq-class-row');
+      const bankList = document.getElementById('mcqBankList2');
+      const testArea = document.getElementById('mcqTestArea');
+      const box      = document.getElementById('mcqBox');
+      const nextBtn  = document.getElementById('mcqNext');
+      const scoreEl  = document.getElementById('mcqScore');
+      const titleEl  = document.getElementById('mcqBankTitle');
+
+      if (classRow) classRow.style.display = 'none';
+      if (bankList) bankList.style.display = 'none';
+      if (testArea) testArea.style.display = 'block';
+
+      if (!slab.unlocked) {
+        box.innerHTML = `<div style="text-align:center;padding:24px;"><div style="font-size:2.4rem;">🔒</div><h3>This Daily Test is Locked</h3><p style="color:var(--muted);">Complete and pass the previous slab first to unlock <strong>${DrPlatform.escHtml(slab.title)}</strong>.</p><a class="btn" href="student-dashboard.html">← Back to Learning Hub</a></div>`;
+        nextBtn.style.display = 'none';
+        return;
+      }
+
+      if (!slab.passed && slab.maxRetakes > 0 && slab.attempts >= slab.maxRetakes) {
+        box.innerHTML = `<div style="text-align:center;padding:24px;"><div style="font-size:2.4rem;">⛔</div><h3>Maximum Retakes Reached (${slab.attempts}/${slab.maxRetakes})</h3><p style="color:var(--muted);">Ask your teacher or admin to reset retake allowance for <strong>${DrPlatform.escHtml(slab.title)}</strong>.</p><a class="btn" href="student-dashboard.html">← Back to Learning Hub</a></div>`;
+        nextBtn.style.display = 'none';
+        return;
+      }
+
+      const qs = slab.questions || [];
+      let idx = 0, score = 0, locked = false;
+      if (titleEl) titleEl.textContent = `📅 Daily Test: ${slab.slabLabel} — ${slab.title} (Pass: ${slab.passingPct}%)`;
+      scoreEl.textContent = `Score: 0/${qs.length}`;
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.disabled = false;
+
+      // Replace nextBtn node to avoid duplicate listener from main.js
+      const freshNext = nextBtn.cloneNode(true);
+      nextBtn.parentNode.replaceChild(freshNext, nextBtn);
+
+      function renderSlabQ() {
+        locked = false;
+        const cur = qs[idx];
+        box.innerHTML = `<h3 style="margin-bottom:14px">Q${idx + 1}. ${DrPlatform.escHtml(cur.q)}</h3>`;
+        cur.a.forEach((opt, i) => {
+          const b = document.createElement('button');
+          b.className = 'mcq-option';
+          b.type = 'button';
+          b.textContent = `${'ABCD'[i]}) ${opt}`;
+          b.addEventListener('click', () => {
+            if (locked) return;
+            locked = true;
+            box.querySelectorAll('.mcq-option').forEach((btn, bi) => {
+              if (bi === cur.c) btn.classList.add('correct');
+              else if (bi === i && i !== cur.c) btn.classList.add('wrong');
+            });
+            if (i === cur.c) {
+              score++;
+              if (typeof awardPointsTracked === 'function') awardPointsTracked(5, `Daily Test — ${slab.title} Q${idx + 1}`, 'mcq');
+              if (typeof triggerCorrectAnim === 'function') triggerCorrectAnim(5);
+            } else if (typeof triggerWrongAnim === 'function') {
+              triggerWrongAnim();
+            }
+            scoreEl.textContent = `Score: ${score}/${qs.length}`;
+          });
+          box.appendChild(b);
+        });
+      }
+
+      freshNext.addEventListener('click', () => {
+        idx++;
+        if (idx >= qs.length) {
+          const outcome = DrPlatform.recordTestAttempt({
+            userId: user.id,
+            userName: user.fullName,
+            courseId,
+            slabId: slab.id,
+            subject: slab.subject,
+            topic: slab.title,
+            score,
+            total: qs.length
+          });
+          const tier = DrPlatform.classifyPerformance(outcome.attempt.pct);
+          const unlockMsg = outcome.nextSlabUnlocked
+            ? `<div style="margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.35);color:#4ade80;font-weight:700;">🔓 Unlocked Next Topic: ${DrPlatform.escHtml(outcome.nextSlabUnlocked.slabLabel)} — ${DrPlatform.escHtml(outcome.nextSlabUnlocked.title)}</div>`
+            : outcome.passed
+              ? `<div style="margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.35);color:#4ade80;font-weight:700;">🎓 Congratulations! Final Assessment Passed!</div>`
+              : `<div style="margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.35);color:#f87171;font-weight:700;">🔒 Score ${outcome.passingPct}% required to unlock the next slab. (Attempt ${outcome.attempt.attemptNo}/${outcome.maxRetakes || '∞'})</div>`;
+
+          box.innerHTML = `
+            <div style="text-align:center;padding:20px 0;">
+              <div style="font-size:3rem;margin-bottom:8px;">${outcome.passed ? '🏆' : '📚'}</div>
+              <h2>${outcome.passed ? 'Daily Test Passed!' : 'Keep Practicing — Retake Available'}</h2>
+              <div style="font-size:2.1rem;font-weight:900;color:${tier.color};margin:8px 0;">${outcome.attempt.pct}% · ${tier.icon} ${tier.label}</div>
+              <p style="color:var(--muted);">Score: ${score} / ${qs.length} (Minimum required: ${outcome.passingPct}%)</p>
+              ${unlockMsg}
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+                <a class="btn" href="student-dashboard.html">← Return to Learning Hub</a>
+                ${!outcome.passed ? `<button class="btn btn-soft" type="button" onclick="location.reload()">↻ Retake Daily Test</button>` : ''}
+              </div>
+            </div>`;
+          freshNext.style.display = 'none';
+          return;
+        }
+        renderSlabQ();
+      });
+
+      renderSlabQ();
+    })();
+  </script>
   <script>
     DrAuth.guardPage('student').then(() => {
       // Lock MCQ class selector to student's registered class + board

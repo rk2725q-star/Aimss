@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Digital Identity Card | Dr.AIMSS EDUCATIONAL ACADEMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    body { background:#04060d; color:#f8fafc; min-height:100vh; }
+    .id-shell { width:min(1040px,92%); margin:32px auto 64px; }
+    .id-header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:26px; }
+    .id-header h1 { font-family:'Outfit',sans-serif; font-size:1.9rem; color:#fff; }
+    .id-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .id-btn { padding:10px 16px; border-radius:11px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.05); color:#fff; font:700 .85rem 'Manrope',sans-serif; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
+    .id-btn.primary { background:linear-gradient(135deg,#00e5cc,#00b8a4); color:#041218; border:none; }
+    .id-stage { display:grid; grid-template-columns:repeat(2,minmax(300px,1fr)); gap:26px; align-items:start; }
+    @media(max-width:780px){ .id-stage{grid-template-columns:1fr;} }
+    .id-card { border-radius:22px; overflow:hidden; background:linear-gradient(155deg,#0a1222 0%,#060a14 65%,#0a1924 100%); border:1.5px solid rgba(0,229,204,0.35); box-shadow:0 28px 70px rgba(0,0,0,0.75); position:relative; }
+    .id-card-top { background:linear-gradient(135deg,#00e5cc,#0284c7); padding:16px 20px; display:flex; align-items:center; gap:12px; color:#041218; }
+    .id-card-top img { width:40px; height:40px; border-radius:10px; object-fit:cover; border:2px solid rgba(255,255,255,0.7); }
+    .id-card-body { padding:22px; }
+    .id-profile-row { display:flex; gap:18px; align-items:center; }
+    .id-photo { width:92px; height:106px; border-radius:14px; background:#0f172a; border:2px solid rgba(0,229,204,0.45); overflow:hidden; display:grid; place-items:center; font-size:2.2rem; flex-shrink:0; }
+    .id-photo img { width:100%; height:100%; object-fit:cover; }
+    .id-role-badge { display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:rgba(255,215,0,0.14); border:1px solid rgba(255,215,0,0.38); color:#ffd700; margin-bottom:6px; }
+    .id-name { font-family:'Outfit',sans-serif; font-size:1.35rem; font-weight:800; color:#fff; }
+    .id-meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.08); }
+    .id-meta-lbl { font-size:.68rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:.05em; }
+    .id-meta-val { font-size:.86rem; font-weight:700; color:#e2e8f0; margin-top:2px; word-break:break-word; }
+    .id-code-box { margin-top:18px; padding:12px 14px; border-radius:12px; background:rgba(0,229,204,0.08); border:1px solid rgba(0,229,204,0.28); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .id-qr { width:78px; height:78px; background:#fff; padding:6px; border-radius:10px; display:grid; grid-template-columns:repeat(7,1fr); gap:2px; flex-shrink:0; }
+    .id-qr span { display:block; border-radius:1px; }
+    .id-locked { background:rgba(248,113,113,0.08); border:1px solid rgba(248,113,113,0.35); border-radius:18px; padding:28px; text-align:center; }
+    @media print {
+      .topbar, .id-header, .id-footer-cta { display:none !important; }
+      body { background:#fff !important; color:#000 !important; }
+      .id-card { box-shadow:none !important; border:2px solid #0284c7 !important; break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html"><img src="assets/images/logo.jpg" alt="Logo" class="brand-logo" /><span>Dr.AIMSS EDUCATIONAL ACADEMY</span></a>
+      <nav class="nav-links">
+        <a href="admission.html">Admission</a>
+        <a class="active" href="id-card.html">ID Card</a>
+        <a href="courses.html">Courses</a>
+        <a href="student-dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="id-shell">
+    <div class="id-header">
+      <div>
+        <h1>🪪 Digital Identity Card</h1>
+        <p style="color:#94a3b8;margin-top:4px;font-size:.9rem;">Official Dr.AIMSS Institute ID issued upon ₹99 admission completion.</p>
+      </div>
+      <div class="id-actions" id="idActions" style="display:none;">
+        <button type="button" class="id-btn" onclick="window.print()">🖨️ Print ID Card</button>
+        <button type="button" class="id-btn primary" id="downloadPdfBtn">⬇ Download PDF ID</button>
+        <a href="courses.html" class="id-btn" style="border-color:rgba(255,215,0,0.4);color:#ffd700;">📚 Choose Course →</a>
+      </div>
+    </div>
+
+    <div id="lockedBox" class="id-locked" style="display:none;">
+      <div style="font-size:2.4rem;margin-bottom:8px;">🔒</div>
+      <h2 style="font-family:'Outfit',sans-serif;color:#fff;margin-bottom:8px;">Admission Fee (₹99) Required</h2>
+      <p style="color:#cbd5e1;max-width:52ch;margin:0 auto 18px;">Complete your registration details and one-time ₹99 admission payment to generate your unique Admission ID and Digital Identity Card.</p>
+      <a href="admission.html" class="id-btn primary">Complete Admission &amp; Pay ₹99 →</a>
+    </div>
+
+    <div class="id-stage" id="idStage" style="display:none;">
+      <!-- Front Card -->
+      <article class="id-card" id="idFrontCard">
+        <div class="id-card-top">
+          <img src="assets/images/logo.jpg" alt="Academy Logo" />
+          <div>
+            <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:1rem;letter-spacing:.02em;">Dr.AIMSS EDUCATIONAL ACADEMY</div>
+            <div style="font-size:.72rem;font-weight:800;opacity:.85;">OFFICIAL DIGITAL IDENTITY CARD</div>
+          </div>
+        </div>
+        <div class="id-card-body">
+          <div class="id-profile-row">
+            <div class="id-photo" id="cardPhoto">🎓</div>
+            <div>
+              <span class="id-role-badge" id="cardRole">STUDENT</span>
+              <div class="id-name" id="cardName">—</div>
+              <div style="font-size:.8rem;color:#94a3b8;margin-top:3px;" id="cardEmail">—</div>
+            </div>
+          </div>
+
+          <div class="id-meta-grid">
+            <div><div class="id-meta-lbl">Class / Department</div><div class="id-meta-val" id="cardDept">—</div></div>
+            <div><div class="id-meta-lbl">Institution Code</div><div class="id-meta-val" id="cardInst">—</div></div>
+            <div><div class="id-meta-lbl">Phone</div><div class="id-meta-val" id="cardPhone">—</div></div>
+            <div><div class="id-meta-lbl">Issued Date</div><div class="id-meta-val" id="cardIssued">—</div></div>
+          </div>
+
+          <div class="id-code-box">
+            <div>
+              <div class="id-meta-lbl" style="color:#00e5cc;">UNIQUE ADMISSION ID</div>
+              <div style="font-family:monospace;font-size:1rem;font-weight:800;color:#fff;margin-top:2px;" id="cardAdmId">—</div>
+            </div>
+            <span style="font-size:.74rem;font-weight:800;color:#4ade80;">✓ VERIFIED</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Back Card -->
+      <article class="id-card">
+        <div class="id-card-top" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
+          <div>
+            <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:.95rem;">INSTITUTION VERIFICATION &amp; COURSE ACCESS</div>
+            <div style="font-size:.72rem;color:#94a3b8;">Scan or quote Admission ID at Academy Desk</div>
+          </div>
+        </div>
+        <div class="id-card-body">
+          <div style="display:flex;gap:16px;align-items:center;">
+            <div class="id-qr" id="qrGrid" aria-label="Verification Matrix"></div>
+            <div style="font-size:.8rem;color:#cbd5e1;line-height:1.55;">
+              <div><strong>Enrolled Course:</strong> <span id="cardCourse">Not enrolled yet</span></div>
+              <div><strong>Subscription Status:</strong> <span id="cardSubStatus">—</span></div>
+              <div><strong>Valid Until:</strong> <span id="cardSubExpiry">—</span></div>
+            </div>
+          </div>
+          <div style="margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);font-size:.76rem;color:#94a3b8;line-height:1.6;">
+            <strong style="color:#fff;">Terms:</strong> This digital card grants restricted access only to your enrolled department and active paid course slabs. Daily test completion is required to unlock successive topics.
+          </div>
+          <div class="id-footer-cta" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="courses.html" class="id-btn primary" style="font-size:.8rem;padding:8px 14px;">Manage Course Plan</a>
+            <a href="student-dashboard.html" class="id-btn" style="font-size:.8rem;padding:8px 14px;">Open Dashboard</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="assets/js/supabase-auth.js?v=2"></script>
+  <script src="assets/js/platform-store.js?v=1"></script>
+  <script src="assets/js/main.js?v=10"></script>
+  <script>
+    (function () {
+      const user = DrPlatform.getCurrentUser();
+      if (!user || !user.admissionPaid) {
+        document.getElementById('lockedBox').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('idActions').style.display = 'flex';
+      document.getElementById('idStage').style.display = 'grid';
+
+      const photoEl = document.getElementById('cardPhoto');
+      if (user.photoUrl) {
+        photoEl.innerHTML = `<img src="${user.photoUrl}" alt="Member Photo" />`;
+      } else {
+        photoEl.textContent = user.role === 'teacher' ? '👨‍🏫' : user.role === 'staff' ? '🪪' : '🎓';
+      }
+
+      document.getElementById('cardRole').textContent = (user.role || 'student').toUpperCase();
+      document.getElementById('cardName').textContent = user.fullName || user.email || 'Academy Member';
+      document.getElementById('cardEmail').textContent = user.email || '—';
+      document.getElementById('cardDept').textContent = user.role === 'student'
+        ? (`Class ${user.classLevel || '—'} · ${(user.board || '').toUpperCase()}`)
+        : (user.department || 'Faculty / Staff');
+      document.getElementById('cardInst').textContent = `${user.institutionName || 'Dr.AIMSS'} (${user.institutionId || 'DRAIMSS01'})`;
+      document.getElementById('cardPhone').textContent = user.phone || '—';
+      document.getElementById('cardIssued').textContent = user.admissionPaidAt
+        ? new Date(user.admissionPaidAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+        : '—';
+      document.getElementById('cardAdmId').textContent = user.admissionId || '—';
+
+      const enr = DrPlatform.getEnrollment(user.id);
+      if (enr) {
+        const course = DrPlatform.getCourses(true).find(c => c.id === enr.courseId);
+        document.getElementById('cardCourse').textContent = course?.title || enr.courseTitle || enr.courseId;
+        document.getElementById('cardSubStatus').innerHTML = enr.isExpired
+          ? '<span style="color:#f87171;font-weight:800;">Expired</span>'
+          : `<span style="color:#4ade80;font-weight:800;">Active (${enr.daysLeft}d left)</span>`;
+        document.getElementById('cardSubExpiry').textContent = new Date(enr.expiresAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      } else {
+        document.getElementById('cardSubStatus').textContent = user.role === 'student' ? 'Pending Course Payment' : 'Staff / Faculty Access';
+        document.getElementById('cardSubExpiry').textContent = '—';
+      }
+
+      // Deterministic QR-style pattern from admissionId
+      const qr = document.getElementById('qrGrid');
+      const seed = user.admissionId || 'AIMSS';
+      let cells = '';
+      for (let i = 0; i < 49; i++) {
+        const ch = seed.charCodeAt(i % seed.length);
+        const on = ((ch + i * 7) % 3 !== 0) || (i < 3 || i === 7 || i === 14);
+        cells += `<span style="background:${on ? '#0f172a' : '#e2e8f0'}"></span>`;
+      }
+      qr.innerHTML = cells;
+
+      document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        if (!window.jspdf) { window.print(); return; }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [105, 66] });
+        doc.setFillColor(8, 18, 34);
+        doc.rect(0, 0, 105, 66, 'F');
+        doc.setFillColor(0, 229, 204);
+        doc.rect(0, 0, 105, 13, 'F');
+        doc.setTextColor(4, 18, 24);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text('Dr.AIMSS EDUCATIONAL ACADEMY — ID CARD', 5, 8.2);
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(11);
+        doc.text(user.fullName || 'Member', 6, 23);
+        doc.setFontSize(8);
+        doc.setTextColor(255, 215, 0);
+        doc.text(`ROLE: ${(user.role || 'student').toUpperCase()}`, 6, 29);
+        doc.setTextColor(203, 213, 225);
+        doc.text(`ID: ${user.admissionId || '—'}`, 6, 36);
+        doc.text(`Class/Dept: ${document.getElementById('cardDept').textContent}`, 6, 42);
+        doc.text(`Institution: ${user.institutionId || 'DRAIMSS01'}`, 6, 48);
+        doc.text(`Course: ${document.getElementById('cardCourse').textContent}`, 6, 54);
+        doc.save(`${(user.admissionId || 'AIMSS_ID').replace(/[^A-Z0-9_-]/gi, '_')}.pdf`);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Course Selection &amp; Fee Plans | Dr.AIMSS EDUCATIONAL ACADEMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    body { background:#04060d; color:#f8fafc; min-height:100vh; }
+    .crs-wrap { width:min(1140px,92%); margin:32px auto 64px; }
+    .crs-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:24px; }
+    .crs-hero h1 { font-family:'Outfit',sans-serif; font-size:2rem; color:#fff; }
+    .plan-switch { display:inline-flex; padding:4px; border-radius:13px; background:#0b1120; border:1px solid rgba(255,255,255,0.12); gap:4px; }
+    .plan-switch button { border:none; padding:9px 18px; border-radius:10px; background:transparent; color:#94a3b8; font:800 .84rem 'Manrope',sans-serif; cursor:pointer; transition:all .2s; }
+    .plan-switch button.active { background:linear-gradient(135deg,#00e5cc,#00b8a4); color:#041218; }
+    .sub-banner { padding:18px 22px; border-radius:18px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .sub-banner.active { background:rgba(74,222,128,0.09); border:1px solid rgba(74,222,128,0.35); }
+    .sub-banner.expired { background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.4); }
+    .sub-banner.locked { background:rgba(251,191,36,0.09); border:1px solid rgba(251,191,36,0.35); }
+    .crs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:20px; }
+    .crs-card { background:#080c17; border:1.5px solid rgba(255,255,255,0.1); border-radius:20px; padding:24px; display:flex; flex-direction:column; transition:border-color .2s, transform .2s; }
+    .crs-card:hover { border-color:rgba(0,229,204,0.4); transform:translateY(-2px); }
+    .crs-card.enrolled { border-color:#4ade80; box-shadow:0 0 30px rgba(74,222,128,0.12); }
+    .crs-badge { display:inline-block; align-self:flex-start; font-size:.7rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(0,229,204,0.12); color:#00e5cc; border:1px solid rgba(0,229,204,0.28); margin-bottom:12px; }
+    .crs-title { font-family:'Outfit',sans-serif; font-size:1.28rem; font-weight:800; color:#fff; }
+    .crs-sub { font-size:.84rem; color:#94a3b8; margin:6px 0 18px; line-height:1.5; }
+    .price-box { padding:14px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); margin-bottom:18px; }
+    .price-orig { font-size:.82rem; color:#64748b; text-decoration:line-through; font-weight:700; }
+    .price-main { font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:#ffd700; margin:2px 0; }
+    .price-save { display:inline-block; font-size:.74rem; font-weight:800; color:#4ade80; background:rgba(74,222,128,0.12); padding:3px 9px; border-radius:999px; margin-top:4px; }
+    .crs-cta { margin-top:auto; width:100%; padding:13px 16px; border:none; border-radius:12px; background:linear-gradient(135deg,#00e5cc,#00b8a4); color:#041218; font:800 .92rem 'Outfit',sans-serif; cursor:pointer; }
+    .crs-cta.secondary { background:rgba(255,255,255,0.07); color:#fff; border:1px solid rgba(255,255,255,0.16); }
+    .btn-mini { padding:8px 13px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); color:#fff; font:700 .78rem 'Manrope',sans-serif; cursor:pointer; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html"><img src="assets/images/logo.jpg" alt="Logo" class="brand-logo" /><span>Dr.AIMSS EDUCATIONAL ACADEMY</span></a>
+      <nav class="nav-links">
+        <a href="admission.html">Admission</a>
+        <a href="id-card.html">ID Card</a>
+        <a class="active" href="courses.html">Courses</a>
+        <a href="student-dashboard.html">Learning Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="crs-wrap">
+    <div class="crs-hero">
+      <div>
+        <span style="font-size:.74rem;font-weight:800;color:#00e5cc;letter-spacing:.06em;">STEP 2 — ELIGIBLE COURSE ACTIVATION</span>
+        <h1>Choose Your Course &amp; Plan</h1>
+        <p style="color:#94a3b8;font-size:.9rem;margin-top:4px;max-width:64ch;">Yearly plans use official discounted academy offers. Course access automatically expires when the subscription period ends.</p>
+      </div>
+      <div class="plan-switch" role="group" aria-label="Billing Cycle">
+        <button type="button" id="btnPlanYearly" class="active">Yearly Offer (Save Big)</button>
+        <button type="button" id="btnPlanMonthly">Monthly Plan</button>
+      </div>
+    </div>
+
+    <div id="gateBanner"></div>
+    <div id="subBanner"></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+      <div id="eligibilityInfo" style="font-size:.84rem;color:#94a3b8;"></div>
+      <label style="font-size:.8rem;color:#94a3b8;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="showAllToggle" /> Show all academy courses (Admin / Preview)
+      </label>
+    </div>
+
+    <div class="crs-grid" id="coursesGrid"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="assets/js/supabase-auth.js?v=2"></script>
+  <script src="assets/js/platform-store.js?v=1"></script>
+  <script src="assets/js/payment-ui.js?v=1"></script>
+  <script src="assets/js/main.js?v=10"></script>
+  <script>
+    (function () {
+      let billingPlan = 'yearly';
+      const user = DrPlatform.getCurrentUser();
+
+      function renderBanners() {
+        const gateEl = document.getElementById('gateBanner');
+        const subEl  = document.getElementById('subBanner');
+
+        if (!user.admissionPaid) {
+          gateEl.innerHTML = `
+            <div class="sub-banner locked">
+              <div>
+                <strong style="color:#fbbf24;font-size:.96rem;">🔒 ₹99 Admission Required Before Course Enrollment</strong>
+                <div style="font-size:.83rem;color:#cbd5e1;margin-top:3px;">Complete your admission form and ₹99 verification first to unlock course checkout.</div>
+              </div>
+              <a href="admission.html" class="btn-mini" style="background:#ffd700;color:#041218;border:none;font-weight:800;">Pay ₹99 Admission →</a>
+            </div>`;
+        } else {
+          gateEl.innerHTML = '';
+        }
+
+        const enr = DrPlatform.getEnrollment(user.id);
+        if (!enr) {
+          subEl.innerHTML = '';
+          return;
+        }
+        if (enr.isExpired) {
+          subEl.innerHTML = `
+            <div class="sub-banner expired">
+              <div>
+                <strong style="color:#f87171;font-size:.96rem;">⚠️ Subscription Expired — ${DrPlatform.escHtml(enr.courseTitle || enr.courseId)}</strong>
+                <div style="font-size:.83rem;color:#cbd5e1;margin-top:3px;">Expired on ${new Date(enr.expiresAt).toLocaleDateString('en-IN')}. Renew below to regain access to your slabs and daily tests.</div>
+              </div>
+              <button type="button" class="btn-mini" onclick="window._renewActive()">Renew Now</button>
+            </div>`;
+        } else {
+          subEl.innerHTML = `
+            <div class="sub-banner active">
+              <div>
+                <strong style="color:#4ade80;font-size:.96rem;">✅ Active Subscription: ${DrPlatform.escHtml(enr.courseTitle || enr.courseId)} (${enr.planType.toUpperCase()})</strong>
+                <div style="font-size:.83rem;color:#cbd5e1;margin-top:3px;">Expires in <strong>${enr.daysLeft} days</strong> (${new Date(enr.expiresAt).toLocaleDateString('en-IN')}) · Admission ID: <code>${DrPlatform.escHtml(user.admissionId || '—')}</code></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="student-dashboard.html" class="btn-mini" style="background:#4ade80;color:#041218;border:none;font-weight:800;">Open Learning Hub →</a>
+                <button type="button" class="btn-mini" onclick="DrPlatform.setEnrollmentExpiry('${user.id}', -1); location.reload();" title="UI Test: simulate expired subscription">Simulate Expiry</button>
+              </div>
+            </div>`;
+        }
+      }
+
+      function renderCourses() {
+        const showAll = document.getElementById('showAllToggle').checked;
+        const courses = showAll ? DrPlatform.getCourses(false) : DrPlatform.getEligibleCourses(user);
+        const enr = DrPlatform.getEnrollment(user.id);
+
+        document.getElementById('eligibilityInfo').innerHTML = user.role === 'student' && user.classLevel && !showAll
+          ? `Showing eligible courses for <strong style="color:#00e5cc;">Class ${DrPlatform.escHtml(user.classLevel)}</strong> (${courses.length} available)`
+          : `Showing ${courses.length} active academy course(s)`;
+
+        const grid = document.getElementById('coursesGrid');
+        if (!courses.length) {
+          grid.innerHTML = `<div class="crs-card"><div class="crs-title">No active courses available</div><p class="crs-sub">Ask your academy admin to enable courses for your class.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = courses.map(c => {
+          const isEnrolled = enr && !enr.isExpired && enr.courseId === c.id;
+          const isYearly = billingPlan === 'yearly';
+          const offerPrice = isYearly ? c.yearlyFee : c.monthlyFee;
+          const origPrice  = isYearly ? (c.yearlyOriginalFee || (c.yearlyFee + (c.yearlyDiscount || 0))) : null;
+          const discount   = isYearly ? (c.yearlyDiscount || 0) : 0;
+
+          return `
+            <article class="crs-card ${isEnrolled ? 'enrolled' : ''}">
+              <span class="crs-badge">${DrPlatform.escHtml(c.badge || c.department || 'Course')}</span>
+              <div class="crs-title">${DrPlatform.escHtml(c.title)}</div>
+              <p class="crs-sub">${DrPlatform.escHtml(c.subtitle || '')}</p>
+
+              <div class="price-box">
+                ${isYearly && origPrice ? `<div class="price-orig">Original: ${DrPlatform.formatINR(origPrice)} / year</div>` : `<div style="font-size:.76rem;color:#94a3b8;font-weight:700;">FLEXIBLE MONTHLY BILLING</div>`}
+                <div class="price-main">${DrPlatform.formatINR(offerPrice)} <span style="font-size:.86rem;font-weight:700;color:#94a3b8;">/ ${isYearly ? 'year' : 'month'}</span></div>
+                ${isYearly && discount > 0 ? `<span class="price-save">🎉 You Save ${DrPlatform.formatINR(discount)} on Yearly Plan</span>` : `<div style="font-size:.75rem;color:#94a3b8;margin-top:4px;">Yearly Offer: ${DrPlatform.formatINR(c.yearlyFee)} (Save ${DrPlatform.formatINR(c.yearlyDiscount || 0)})</div>`}
+              </div>
+
+              <div style="font-size:.78rem;color:#cbd5e1;margin-bottom:16px;">
+                <div>✓ Restricted Department Access</div>
+                <div>✓ Daily 1–3 Hr Study Tracker &amp; AI Tutor</div>
+                <div>✓ Daily Tests &amp; Sequential Slab Unlocks</div>
+              </div>
+
+              ${isEnrolled
+                ? `<a href="student-dashboard.html" class="crs-cta" style="text-align:center;text-decoration:none;background:#4ade80;">✓ Active — Go to Course →</a>`
+                : `<button type="button" class="crs-cta" onclick="window._checkoutCourse('${c.id}')">${!user.admissionPaid ? '🔒 Complete ₹99 Admission First' : `Enroll (${isYearly ? 'Yearly' : 'Monthly'}) · ${DrPlatform.formatINR(offerPrice)}`}</button>`}
+            </article>
+          `;
+        }).join('');
+      }
+
+      window._checkoutCourse = function (courseId) {
+        if (!user.admissionPaid) {
+          window.location.href = 'admission.html';
+          return;
+        }
+        const course = DrPlatform.getCourses(false).find(c => c.id === courseId);
+        if (!course) return;
+        const amount = billingPlan === 'yearly' ? course.yearlyFee : course.monthlyFee;
+        DrPay.openCheckout({
+          amountInr: amount,
+          title: course.title,
+          description: `${billingPlan === 'yearly' ? 'Yearly Subscription (365 days)' : 'Monthly Subscription (30 days)'}`,
+          prefill: { name: user.fullName, email: user.email, phone: user.phone },
+          metadata: { type: 'course', courseId: course.id, planType: billingPlan },
+          onSuccess(paymentResult) {
+            DrPlatform.activateCourseSubscription(user.id, course.id, billingPlan, paymentResult);
+            renderBanners();
+            renderCourses();
+          }
+        });
+      };
+
+      window._renewActive = function () {
+        const enr = DrPlatform.getEnrollment(user.id);
+        if (enr) window._checkoutCourse(enr.courseId);
+      };
+
+      document.getElementById('btnPlanYearly').addEventListener('click', () => {
+        billingPlan = 'yearly';
+        document.getElementById('btnPlanYearly').classList.add('active');
+        document.getElementById('btnPlanMonthly').classList.remove('active');
+        renderCourses();
+      });
+
+      document.getElementById('btnPlanMonthly').addEventListener('click', () => {
+        billingPlan = 'monthly';
+        document.getElementById('btnPlanMonthly').classList.add('active');
+        document.getElementById('btnPlanYearly').classList.remove('active');
+        renderCourses();
+      });
+
+      document.getElementById('showAllToggle').addEventListener('change', renderCourses);
+
+      renderBanners();
+      renderCourses();
+    })();
+  </script>
+</body>
+</html>

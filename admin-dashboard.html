@@ -276,12 +276,24 @@
     <div class="sidebar-label">Content</div>
     <a class="nav-item" onclick="showSection('files')" id="nav-files">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      Files & Uploads
+      Files &amp; Uploads
     </a>
     <a class="nav-item" onclick="showSection('tests')" id="nav-tests">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       Test Results
     </a>
+
+    <div class="sidebar-label">Admissions &amp; Fees</div>
+    <a class="nav-item" onclick="showSection('admissions')" id="nav-admissions">🪪 Admissions (₹99)</a>
+    <a class="nav-item" onclick="showSection('idcards')" id="nav-idcards">🎴 ID Cards</a>
+    <a class="nav-item" onclick="showSection('courses')" id="nav-courses">📚 Courses &amp; Pricing</a>
+    <a class="nav-item" onclick="showSection('payments')" id="nav-payments">💳 Payments</a>
+
+    <div class="sidebar-label">Academic &amp; Rewards</div>
+    <a class="nav-item" onclick="showSection('slabs')" id="nav-slabs">🧱 Slabs &amp; Rules</a>
+    <a class="nav-item" onclick="showSection('staff')" id="nav-staff">🔑 Staff &amp; Depts</a>
+    <a class="nav-item" onclick="showSection('awards')" id="nav-awards">🏆 Monthly Awards</a>
+    <a class="nav-item" onclick="showSection('reports')" id="nav-reports">📊 Reports</a>
 
     <div class="sidebar-label">Account</div>
     <a class="nav-item" href="login.html">
@@ -627,6 +639,129 @@
       </div>
     </div>
 
+    <!-- ─── ADMISSIONS (₹99) ─── -->
+    <div id="section-admissions" class="section-area" style="display:none;">
+      <div class="page-header"><h1>🪪 Admissions &amp; <span>₹99 Payments</span></h1><p>View registered members, ₹99 admission fee status, and issue/verify Admission IDs.</p></div>
+      <div class="section-panel">
+        <div class="panel-header">
+          <div class="panel-title">Registered Users &amp; Admission Status</div>
+          <div class="panel-actions">
+            <a href="admission.html" target="_blank" class="panel-btn active">+ New Admission UI</a>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table"><thead><tr><th>Member</th><th>Role</th><th>Class / Dept</th><th>Admission ID</th><th>₹99 Fee</th><th>Action</th></tr></thead><tbody id="admAdminBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ID CARDS ─── -->
+    <div id="section-idcards" class="section-area" style="display:none;">
+      <div class="page-header"><h1>🎴 Digital <span>ID Cards</span></h1><p>Generate, inspect, and manage institutional identity cards.</p></div>
+      <div class="section-panel">
+        <div class="panel-header"><div class="panel-title">Issued Identity Cards</div><a href="id-card.html" target="_blank" class="panel-btn active">Open ID Card Viewer</a></div>
+        <div style="padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;" id="idCardsAdminGrid"></div>
+      </div>
+    </div>
+
+    <!-- ─── COURSES & PRICING ─── -->
+    <div id="section-courses" class="section-area" style="display:none;">
+      <div class="page-header"><h1>📚 Courses &amp; <span>Fee Structure</span></h1><p>Add, edit, or disable courses and configure Monthly / Yearly / Discount pricing.</p></div>
+      <div class="section-panel" style="padding:18px;">
+        <form id="adminCourseForm" onsubmit="return saveAdminCourse(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px;">
+          <input id="acTitle" class="panel-search" style="width:100%;padding:9px 11px;" placeholder="Course Title *" required />
+          <input id="acClasses" class="panel-search" style="width:100%;padding:9px 11px;" placeholder="Eligible Classes (e.g. 6,7,8)" />
+          <input id="acMonthly" type="number" class="panel-search" style="width:100%;padding:9px 11px;" placeholder="Monthly ₹ *" required />
+          <input id="acYearly" type="number" class="panel-search" style="width:100%;padding:9px 11px;" placeholder="Yearly Offer ₹ *" required />
+          <input id="acOrig" type="number" class="panel-search" style="width:100%;padding:9px 11px;" placeholder="Yearly Original ₹" />
+          <input id="acDisc" type="number" class="panel-search" style="width:100%;padding:9px 11px;" placeholder="Discount ₹" />
+          <button type="submit" class="panel-btn active" style="padding:9px 14px;">+ Save / Add Course</button>
+        </form>
+        <div style="overflow-x:auto;">
+          <table class="data-table"><thead><tr><th>Course</th><th>Eligible</th><th>Monthly</th><th>Yearly Offer</th><th>Discount</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminCoursesBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PAYMENTS LEDGER ─── -->
+    <div id="section-payments" class="section-area" style="display:none;">
+      <div class="page-header"><h1>💳 Payments &amp; <span>Revenue</span></h1><p>Track all ₹99 admission fees and course subscription payments (Razorpay UI / Live ready).</p></div>
+      <div class="stats-grid" id="payRevenueCards" style="margin-bottom:18px;"></div>
+      <div class="section-panel">
+        <div class="panel-header"><div class="panel-title">Payment Transactions</div><button class="panel-btn" onclick="exportPaymentsCSV()">⬇ Export Revenue CSV</button></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table"><thead><tr><th>User</th><th>Type / Plan</th><th>Amount</th><th>Method</th><th>Order / Payment ID</th><th>Date</th></tr></thead><tbody id="adminPaymentsBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SLABS, LEARNING & TEST RULES ─── -->
+    <div id="section-slabs" class="section-area" style="display:none;">
+      <div class="page-header"><h1>🧱 Slabs, Topics &amp; <span>Test Rules</span></h1><p>Upload course topics, configure daily passing %, and set retake rules.</p></div>
+      <div class="section-panel" style="padding:18px;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+          <label style="font-size:.8rem;color:#94a3b8;font-weight:700;">Course:</label>
+          <select id="adminSlabCourse" class="panel-search" style="width:auto;padding:8px 12px;" onchange="renderAdminSlabs()"></select>
+          <label style="font-size:.8rem;color:#94a3b8;font-weight:700;">Default Pass %:</label>
+          <input id="rulePassPct" type="number" min="10" max="100" class="panel-search" style="width:80px;padding:7px 10px;" />
+          <label style="font-size:.8rem;color:#94a3b8;font-weight:700;">Max Retakes (0=∞):</label>
+          <input id="ruleMaxRetakes" type="number" min="0" max="20" class="panel-search" style="width:80px;padding:7px 10px;" />
+          <button class="panel-btn active" onclick="saveAdminTestRules()">Save Rules</button>
+        </div>
+        <form onsubmit="return addAdminSlab(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px;">
+          <input id="asSubject" class="panel-search" style="width:100%;padding:8px 10px;" placeholder="Subject (e.g. Maths)" required />
+          <input id="asLabel" class="panel-search" style="width:100%;padding:8px 10px;" placeholder="Slab Label (e.g. Slab 4)" required />
+          <input id="asTitle" class="panel-search" style="width:100%;padding:8px 10px;" placeholder="Topic Title *" required />
+          <input id="asPass" type="number" class="panel-search" style="width:100%;padding:8px 10px;" placeholder="Pass % (40)" value="40" />
+          <button type="submit" class="panel-btn active">+ Add Topic Slab</button>
+        </form>
+        <div style="overflow-x:auto;">
+          <table class="data-table"><thead><tr><th>Order</th><th>Slab</th><th>Subject</th><th>Topic</th><th>Pass %</th><th>Retakes</th><th>Action</th></tr></thead><tbody id="adminSlabsBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── STAFF & DEPARTMENT ASSIGNMENTS ─── -->
+    <div id="section-staff" class="section-area" style="display:none;">
+      <div class="page-header"><h1>🔑 Teachers &amp; <span>Staff Permissions</span></h1><p>Assign teachers to departments/classes and configure staff permissions &amp; admission fee rules.</p></div>
+      <div class="section-panel" style="padding:18px;">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid var(--border);">
+          <label style="font-size:.82rem;color:#e2e8f0;display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="cfgTeacherFee" onchange="saveFeeGateSettings()" /> Require ₹99 Admission Fee for Teachers</label>
+          <label style="font-size:.82rem;color:#e2e8f0;display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="cfgStaffFee" onchange="saveFeeGateSettings()" /> Require ₹99 Admission Fee for Other Staff</label>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table"><thead><tr><th>Member</th><th>Role</th><th>Assigned Department</th><th>Permissions / Classes</th><th>Action</th></tr></thead><tbody id="adminStaffBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MONTHLY AWARDS ─── -->
+    <div id="section-awards" class="section-area" style="display:none;">
+      <div class="page-header"><h1>🏆 Monthly <span>Awards &amp; Winners</span></h1><p>Review monthly leaderboard, announce awards/prizes, and track previous winners.</p></div>
+      <div class="section-panel" style="padding:18px;margin-bottom:18px;">
+        <div class="panel-title" style="margin-bottom:12px;">Current Month Top Performers</div>
+        <div style="overflow-x:auto;">
+          <table class="data-table"><thead><tr><th>Rank</th><th>Student</th><th>Avg %</th><th>Hours</th><th>Score</th><th>Tier</th><th>Announce Prize</th></tr></thead><tbody id="adminAwardsLbBody"></tbody></table>
+        </div>
+      </div>
+      <div class="section-panel" style="padding:18px;">
+        <div class="panel-title" style="margin-bottom:12px;">Previous Winners &amp; Award Archive</div>
+        <div id="adminWinnersArchive"></div>
+      </div>
+    </div>
+
+    <!-- ─── REPORTS ─── -->
+    <div id="section-reports" class="section-area" style="display:none;">
+      <div class="page-header"><h1>📊 Performance &amp; <span>Revenue Reports</span></h1><p>Download consolidated institutional performance, 4-tier distribution, and revenue reports.</p></div>
+      <div class="section-panel" style="padding:22px;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+          <button class="panel-btn active" style="padding:10px 16px;" onclick="exportPerformanceReportCSV()">⬇ Download Student Performance CSV</button>
+          <button class="panel-btn active" style="padding:10px 16px;" onclick="exportPaymentsCSV()">⬇ Download Revenue Report CSV</button>
+        </div>
+        <div id="adminReportSummary" style="font-size:.88rem;color:#cbd5e1;line-height:1.7;"></div>
+      </div>
+    </div>
+
   </main>
 </div>
 
@@ -638,6 +773,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/js/supabase-auth.js?v=2"></script>
+<script src="assets/js/platform-store.js?v=1"></script>
 <script>
 // ════════════════════════════════════════════════════
 //  GLOBALS
@@ -758,6 +894,261 @@ function showSection(name) {
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
   document.getElementById('section-' + name).style.display = 'block';
   document.getElementById('nav-' + name)?.classList.add('active');
+  if (name === 'admissions') renderAdminAdmissions();
+  if (name === 'idcards') renderAdminIdCards();
+  if (name === 'courses') renderAdminCourses();
+  if (name === 'payments') renderAdminPayments();
+  if (name === 'slabs') renderAdminSlabsInit();
+  if (name === 'staff') renderAdminStaff();
+  if (name === 'awards') renderAdminAwards();
+  if (name === 'reports') renderAdminReports();
+}
+
+function renderAdminAdmissions() {
+  const state = DrPlatform.loadState();
+  const tbody = document.getElementById('admAdminBody');
+  const users = Object.values(state.users || {});
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td><div class="user-name">${DrPlatform.escHtml(u.fullName || u.email)}</div><div class="user-email">${DrPlatform.escHtml(u.email)}</div></td>
+      <td><span class="badge ${u.role==='teacher'?'badge-teacher':'badge-student'}">${DrPlatform.escHtml(u.role)}</span></td>
+      <td>${u.role==='student' ? `Class ${DrPlatform.escHtml(u.classLevel||'—')}` : DrPlatform.escHtml(u.department||'—')}</td>
+      <td><code>${DrPlatform.escHtml(u.admissionId || 'Pending')}</code></td>
+      <td>${u.admissionPaid ? '<span class="badge badge-pass">✓ ₹99 Paid</span>' : '<span class="badge badge-fail">Pending</span>'}</td>
+      <td>${!u.admissionPaid ? `<button class="panel-btn active" onclick="adminMarkPaid('${u.id}')">Mark ₹99 Paid</button>` : `<button class="panel-btn" onclick="showSection('idcards')">View ID</button>`}</td>
+    </tr>`).join('');
+}
+
+function adminMarkPaid(uid) {
+  const state = DrPlatform.loadState();
+  const u = state.users[uid];
+  if (!u) return;
+  DrPlatform.completeAdmissionPayment(uid, u, { method: 'Admin Verified', isMock: true });
+  renderAdminAdmissions();
+  showToast('✓', 'Admission marked paid & ID generated');
+}
+
+function renderAdminIdCards() {
+  const state = DrPlatform.loadState();
+  const grid = document.getElementById('idCardsAdminGrid');
+  const paidUsers = Object.values(state.users || {}).filter(u => u.admissionPaid);
+  grid.innerHTML = paidUsers.length ? paidUsers.map(u => `
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(0,229,204,0.25);border-radius:14px;padding:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="badge badge-student">${DrPlatform.escHtml(u.role.toUpperCase())}</span>
+        <span style="font-size:.7rem;color:#4ade80;font-weight:800;">VERIFIED</span>
+      </div>
+      <div style="font-weight:800;font-size:.98rem;color:#fff;">${DrPlatform.escHtml(u.fullName || u.email)}</div>
+      <div style="font-size:.76rem;color:#94a3b8;margin:3px 0 8px;">${u.role==='student' ? `Class ${u.classLevel||'—'}` : (u.department||'Faculty/Staff')} · ${DrPlatform.escHtml(u.institutionId||'DRAIMSS01')}</div>
+      <div style="font-family:monospace;font-size:.78rem;color:#00e5cc;background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:7px;">${DrPlatform.escHtml(u.admissionId)}</div>
+    </div>`).join('') : '<div class="empty-state">No ID cards generated yet.</div>';
+}
+
+function renderAdminCourses() {
+  const courses = DrPlatform.getCourses(true);
+  document.getElementById('adminCoursesBody').innerHTML = courses.map(c => `
+    <tr>
+      <td><strong>${DrPlatform.escHtml(c.title)}</strong><br><span style="font-size:.7rem;color:#64748b;">${DrPlatform.escHtml(c.department||'')}</span></td>
+      <td>${DrPlatform.escHtml((c.eligibleClasses||[]).join(', ') || 'All')}</td>
+      <td style="color:#ffd700;font-weight:700;">${DrPlatform.formatINR(c.monthlyFee)}</td>
+      <td style="color:#4ade80;font-weight:800;">${DrPlatform.formatINR(c.yearlyFee)}</td>
+      <td>${DrPlatform.formatINR(c.yearlyDiscount||0)}</td>
+      <td><span class="badge ${c.active!==false?'badge-pass':'badge-fail'}">${c.active!==false?'Active':'Disabled'}</span></td>
+      <td><button class="panel-btn" onclick="DrPlatform.toggleCourseActive('${c.id}');renderAdminCourses();">${c.active!==false?'Disable':'Enable'}</button></td>
+    </tr>`).join('');
+}
+
+function saveAdminCourse(e) {
+  e.preventDefault();
+  const title = document.getElementById('acTitle').value.trim();
+  const classes = document.getElementById('acClasses').value.split(',').map(x => x.trim()).filter(Boolean);
+  const monthlyFee = Number(document.getElementById('acMonthly').value);
+  const yearlyFee  = Number(document.getElementById('acYearly').value);
+  const yearlyOriginalFee = Number(document.getElementById('acOrig').value) || yearlyFee;
+  const yearlyDiscount = Number(document.getElementById('acDisc').value) || Math.max(0, yearlyOriginalFee - yearlyFee);
+  DrPlatform.upsertCourse({ title, eligibleClasses: classes, monthlyFee, yearlyFee, yearlyOriginalFee, yearlyDiscount, active: true, badge: 'Admin Course' });
+  e.target.reset();
+  renderAdminCourses();
+  showToast('✓', `Course "${title}" saved`);
+  return false;
+}
+
+function renderAdminPayments() {
+  const state = DrPlatform.loadState();
+  const pays = state.payments || [];
+  const totalRev = pays.reduce((s, p) => s + Number(p.amountInr || 0), 0);
+  const admRev = pays.filter(p => p.type === 'admission').reduce((s, p) => s + Number(p.amountInr || 0), 0);
+  const crsRev = pays.filter(p => p.type === 'course').reduce((s, p) => s + Number(p.amountInr || 0), 0);
+  document.getElementById('payRevenueCards').innerHTML = `
+    <div class="stat-card gold"><span class="stat-icon">💰</span><div class="stat-value">${DrPlatform.formatINR(totalRev)}</div><div class="stat-label">Total Revenue</div></div>
+    <div class="stat-card teal"><span class="stat-icon">🪪</span><div class="stat-value">${DrPlatform.formatINR(admRev)}</div><div class="stat-label">₹99 Admissions</div></div>
+    <div class="stat-card green"><span class="stat-icon">📚</span><div class="stat-value">${DrPlatform.formatINR(crsRev)}</div><div class="stat-label">Course Subscriptions</div></div>
+  `;
+  document.getElementById('adminPaymentsBody').innerHTML = pays.map(p => `
+    <tr>
+      <td><div class="user-name">${DrPlatform.escHtml(p.userName)}</div><div class="user-email">${DrPlatform.escHtml(p.email)}</div></td>
+      <td>${DrPlatform.escHtml(p.label)}</td>
+      <td style="font-weight:800;color:#4ade80;">${DrPlatform.formatINR(p.amountInr)}</td>
+      <td>${DrPlatform.escHtml(p.method)}</td>
+      <td><code>${DrPlatform.escHtml(p.paymentId)}</code></td>
+      <td><span class="time-ago">${fmtDate(p.paidAt)}</span></td>
+    </tr>`).join('');
+}
+
+function renderAdminSlabsInit() {
+  const sel = document.getElementById('adminSlabCourse');
+  const courses = DrPlatform.getCourses(true);
+  sel.innerHTML = courses.map(c => `<option value="${c.id}">${DrPlatform.escHtml(c.title)}</option>`).join('');
+  const st = DrPlatform.loadState();
+  document.getElementById('rulePassPct').value = st.settings.defaultPassingPct || 40;
+  document.getElementById('ruleMaxRetakes').value = st.settings.defaultMaxRetakes ?? 3;
+  renderAdminSlabs();
+}
+
+function renderAdminSlabs() {
+  const cid = document.getElementById('adminSlabCourse').value;
+  const slabs = DrPlatform.getSlabsForCourse(cid);
+  document.getElementById('adminSlabsBody').innerHTML = slabs.map(s => `
+    <tr>
+      <td>#${s.orderIndex}</td>
+      <td>${DrPlatform.escHtml(s.slabLabel)}</td>
+      <td>${DrPlatform.escHtml(s.subject)}</td>
+      <td><strong>${DrPlatform.escHtml(s.title)}</strong></td>
+      <td>${s.passingPct}%</td>
+      <td>${s.maxRetakes || 'Unlimited'}</td>
+      <td><button class="panel-btn" onclick="DrPlatform.deleteSlab('${cid}','${s.id}');renderAdminSlabs();">Delete</button></td>
+    </tr>`).join('');
+}
+
+function saveAdminTestRules() {
+  DrPlatform.updateSettings({
+    defaultPassingPct: Number(document.getElementById('rulePassPct').value) || 40,
+    defaultMaxRetakes: Number(document.getElementById('ruleMaxRetakes').value) || 0
+  });
+  showToast('✓', 'Passing % & retake rules updated');
+}
+
+function addAdminSlab(e) {
+  e.preventDefault();
+  const cid = document.getElementById('adminSlabCourse').value;
+  DrPlatform.saveSlab(cid, {
+    subject: document.getElementById('asSubject').value.trim(),
+    slabLabel: document.getElementById('asLabel').value.trim(),
+    title: document.getElementById('asTitle').value.trim(),
+    passingPct: Number(document.getElementById('asPass').value) || 40,
+    maxRetakes: Number(document.getElementById('ruleMaxRetakes').value) || 3,
+    minStudyMinutes: 30,
+    questions: [
+      { q: `Core concept check for ${document.getElementById('asTitle').value.trim()}?`, a: ['Concept Verified', 'Option B', 'Option C', 'Option D'], c: 0 }
+    ]
+  });
+  e.target.reset();
+  renderAdminSlabs();
+  showToast('✓', 'Topic slab added');
+  return false;
+}
+
+function renderAdminStaff() {
+  const st = DrPlatform.loadState();
+  document.getElementById('cfgTeacherFee').checked = st.settings.requireAdmissionForTeachers !== false;
+  document.getElementById('cfgStaffFee').checked = st.settings.requireAdmissionForStaff !== false;
+  const members = Object.values(st.users || {}).filter(u => u.role === 'teacher' || u.role === 'staff');
+  document.getElementById('adminStaffBody').innerHTML = members.map(m => `
+    <tr>
+      <td><div class="user-name">${DrPlatform.escHtml(m.fullName || m.email)}</div><div class="user-email">${DrPlatform.escHtml(m.email)}</div></td>
+      <td><span class="badge badge-teacher">${DrPlatform.escHtml(m.role)}</span></td>
+      <td><input class="panel-search" style="width:160px;" value="${DrPlatform.escHtml(m.department||'')}" onchange="DrPlatform.updateUserProfile('${m.id}',{department:this.value});showToast('✓','Department updated');" /></td>
+      <td style="font-size:.76rem;color:#94a3b8;">${m.role==='teacher' ? ((m.assignedClasses||[]).join(', ')||'Assigned Depts') : ((m.staffPermissions||[]).join(', ')||'Admissions, IDs')}</td>
+      <td><span class="badge badge-active">Active</span></td>
+    </tr>`).join('');
+}
+
+function saveFeeGateSettings() {
+  DrPlatform.updateSettings({
+    requireAdmissionForTeachers: document.getElementById('cfgTeacherFee').checked,
+    requireAdmissionForStaff: document.getElementById('cfgStaffFee').checked
+  });
+  showToast('✓', 'Admission fee settings saved');
+}
+
+function renderAdminAwards() {
+  const lb = DrPlatform.getMonthlyLeaderboard();
+  document.getElementById('adminAwardsLbBody').innerHTML = lb.map(r => `
+    <tr>
+      <td style="font-weight:900;color:#ffd700;">#${r.rank}</td>
+      <td><strong>${DrPlatform.escHtml(r.fullName)}</strong><br><span style="font-size:.7rem;color:#64748b;">${DrPlatform.escHtml(r.admissionId)}</span></td>
+      <td>${r.avgPct}%</td>
+      <td>${r.learningHours}h</td>
+      <td style="color:#00e5cc;font-weight:800;">${r.compositeScore}</td>
+      <td><span class="badge" style="background:${r.tier.bg};color:${r.tier.color};">${r.tier.label}</span></td>
+      <td><button class="panel-btn active" onclick="announceWinnerFromAdmin('${r.userId}',${r.rank})">🏆 Announce Award</button></td>
+    </tr>`).join('');
+
+  const awards = DrPlatform.getMonthlyAwards();
+  document.getElementById('adminWinnersArchive').innerHTML = awards.map(a => `
+    <div class="activity-item">
+      <div class="activity-icon act-test">🏆</div>
+      <div class="activity-body">
+        <div class="activity-title"><strong>#${a.rank} ${DrPlatform.escHtml(a.studentName)}</strong> — ${DrPlatform.escHtml(a.prizeTitle)} (${DrPlatform.formatINR(a.prizeAmount)})</div>
+        <div class="activity-meta"><span class="badge badge-student">${DrPlatform.escHtml(a.yearMonth)}</span><span class="time-ago">Avg ${a.avgPct}% · ${a.learningHours}h</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function announceWinnerFromAdmin(uid, rank) {
+  const row = DrPlatform.getMonthlyLeaderboard().find(x => x.userId === uid);
+  if (!row) return;
+  const prizeTitle = prompt('Award / Prize Title:', rank === 1 ? 'First Prize — Monthly Topper' : 'Merit Excellence Prize');
+  if (!prizeTitle) return;
+  const prizeAmount = Number(prompt('Prize Amount (₹):', rank === 1 ? '2000' : '1000') || 0);
+  DrPlatform.announceMonthlyAward({
+    yearMonth: DrPlatform.currentYearMonth(),
+    userId: row.userId,
+    studentName: row.fullName,
+    admissionId: row.admissionId,
+    courseTitle: row.courseTitle,
+    rank: row.rank,
+    avgPct: row.avgPct,
+    learningHours: row.learningHours,
+    consistencyDays: row.goalMetDays,
+    compositeScore: row.compositeScore,
+    prizeTitle,
+    prizeAmount
+  });
+  renderAdminAwards();
+  showToast('🏆', `Award announced for ${row.fullName}`);
+}
+
+function renderAdminReports() {
+  const st = DrPlatform.loadState();
+  const students = Object.values(st.users || {}).filter(u => u.role === 'student');
+  const totalRev = (st.payments || []).reduce((s, p) => s + Number(p.amountInr || 0), 0);
+  document.getElementById('adminReportSummary').innerHTML = `
+    <div>• Total Registered Members: <strong>${Object.keys(st.users || {}).length}</strong> (${students.length} students)</div>
+    <div>• Active Courses Configured: <strong>${DrPlatform.getCourses(false).length}</strong></div>
+    <div>• Total Payments Collected (UI Ledger): <strong>${DrPlatform.formatINR(totalRev)}</strong> across ${(st.payments||[]).length} transaction(s)</div>
+    <div>• Daily Test Attempts Logged: <strong>${(st.testAttempts||[]).length}</strong></div>
+  `;
+}
+
+function exportPaymentsCSV() {
+  const pays = DrPlatform.loadState().payments || [];
+  const lines = ['User,Email,Type,Plan,AmountINR,Method,PaymentID,PaidAt'];
+  pays.forEach(p => lines.push(`"${p.userName}","${p.email}","${p.type}","${p.label}",${p.amountInr},"${p.method}","${p.paymentId}","${p.paidAt}"`));
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(lines.join('\n'));
+  a.download = `aimss_revenue_${DrPlatform.todayKey()}.csv`;
+  a.click();
+}
+
+function exportPerformanceReportCSV() {
+  const lb = DrPlatform.getMonthlyLeaderboard();
+  const lines = ['Rank,Student,AdmissionID,Course,AvgPct,Tests,Hours,GoalDays,Composite,PerformanceTier'];
+  lb.forEach(r => lines.push(`${r.rank},"${r.fullName}","${r.admissionId}","${r.courseTitle}",${r.avgPct},${r.testsTaken},${r.learningHours},${r.goalMetDays},${r.compositeScore},"${r.tier.label}"`));
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(lines.join('\n'));
+  a.download = `aimss_performance_${DrPlatform.currentYearMonth()}.csv`;
+  a.click();
 }
 
 // ════════════════════════════════════════════════════

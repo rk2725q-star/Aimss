@@ -9,33 +9,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css" />
   <style>
-    body { background:#FAF7F2; color:#1D1715; min-height:100vh; }
+    body { background:#FAF8FA; color:#1D1715; min-height:100vh; }
     .crs-wrap { width:min(1140px,92%); margin:32px auto 64px; }
     .crs-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:24px; }
     .crs-hero h1 { font-family:'Outfit',sans-serif; font-size:2rem; color:#1D1715; }
-    .plan-switch { display:inline-flex; padding:4px; border-radius:12px; background:#F4EDE4; border:1px solid #E6DDD2; gap:4px; }
+    .plan-switch { display:inline-flex; padding:4px; border-radius:12px; background:#F3EFF3; border:1px solid #E4DCE4; gap:4px; }
     .plan-switch button { border:none; padding:9px 18px; border-radius:9px; background:transparent; color:#5E524C; font:800 .84rem 'Manrope',sans-serif; cursor:pointer; transition:all .2s; }
-    .plan-switch button.active { background:#7A0C18; color:#FFFFFF; }
-    .sub-banner { padding:18px 22px; border-radius:14px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:#FFFFFF; border:1px solid #E6DDD2; }
+    .plan-switch button.active { background:#C2185B; color:#FFFFFF; }
+    .sub-banner { padding:18px 22px; border-radius:14px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:#FFFFFF; border:1px solid #E4DCE4; }
     .sub-banner.active { background:rgba(21,128,61,0.07); border:1px solid rgba(21,128,61,0.3); }
     .sub-banner.expired { background:rgba(185,28,28,0.07); border:1px solid rgba(185,28,28,0.3); }
-    .sub-banner.locked { background:rgba(242,92,5,0.08); border:1px solid rgba(242,92,5,0.35); }
+    .sub-banner.locked { background:rgba(30,58,95,0.08); border:1px solid rgba(30,58,95,0.35); }
     .crs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:20px; }
-    .crs-card { background:#FFFFFF; border:1px solid #E6DDD2; border-radius:16px; padding:24px; display:flex; flex-direction:column; transition:border-color .2s, transform .2s; }
-    .crs-card:hover { border-color:#7A0C18; transform:translateY(-2px); }
-    .crs-card.enrolled { border-color:#7A0C18; box-shadow:0 12px 30px rgba(122,12,24,0.10); }
-    .crs-badge { display:inline-block; align-self:flex-start; font-size:.7rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(122,12,24,0.08); color:#7A0C18; border:1px solid rgba(122,12,24,0.22); margin-bottom:12px; }
+    .crs-card { background:#FFFFFF; border:1px solid #E4DCE4; border-radius:16px; padding:24px; display:flex; flex-direction:column; transition:border-color .2s, transform .2s; }
+    .crs-card:hover { border-color:#C2185B; transform:translateY(-2px); }
+    .crs-card.enrolled { border-color:#C2185B; box-shadow:0 12px 30px rgba(194,24,91,0.10); }
+    .crs-badge { display:inline-block; align-self:flex-start; font-size:.7rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(194,24,91,0.08); color:#C2185B; border:1px solid rgba(194,24,91,0.22); margin-bottom:12px; }
     .crs-title { font-family:'Outfit',sans-serif; font-size:1.28rem; font-weight:800; color:#1D1715; }
     .crs-sub { font-size:.84rem; color:#6E615A; margin:6px 0 18px; line-height:1.5; }
-    .price-box { padding:14px; border-radius:12px; background:#FAF7F2; border:1px solid #E6DDD2; margin-bottom:18px; }
+    .price-box { padding:14px; border-radius:12px; background:#FAF8FA; border:1px solid #E4DCE4; margin-bottom:18px; }
     .price-orig { font-size:.82rem; color:#8C7E76; text-decoration:line-through; font-weight:700; }
-    .price-main { font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:#7A0C18; margin:2px 0; }
-    .price-save { display:inline-block; font-size:.74rem; font-weight:800; color:#D44B00; background:rgba(242,92,5,0.12); padding:3px 9px; border-radius:999px; margin-top:4px; }
-    .crs-cta { margin-top:auto; width:100%; padding:13px 16px; border:none; border-radius:10px; background:#7A0C18; color:#FFFFFF; font:800 .92rem 'Outfit',sans-serif; cursor:pointer; }
-    .crs-cta.secondary { background:#FFFFFF; color:#7A0C18; border:1px solid rgba(122,12,24,0.28); }
-    .btn-mini { padding:8px 13px; border-radius:9px; border:1px solid #D9CEC2; background:#FFFFFF; color:#7A0C18; font:700 .78rem 'Manrope',sans-serif; cursor:pointer; text-decoration:none; }
+    .price-main { font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:#C2185B; margin:2px 0; }
+    .price-save { display:inline-block; font-size:.74rem; font-weight:800; color:#162C49; background:rgba(30,58,95,0.12); padding:3px 9px; border-radius:999px; margin-top:4px; }
+    .crs-cta { margin-top:auto; width:100%; padding:13px 16px; border:none; border-radius:10px; background:#C2185B; color:#FFFFFF; font:800 .92rem 'Outfit',sans-serif; cursor:pointer; }
+    .crs-cta.secondary { background:#FFFFFF; color:#C2185B; border:1px solid rgba(194,24,91,0.28); }
+    .btn-mini { padding:8px 13px; border-radius:9px; border:1px solid #D4C8D4; background:#FFFFFF; color:#C2185B; font:700 .78rem 'Manrope',sans-serif; cursor:pointer; text-decoration:none; }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -53,7 +53,7 @@
   <main class="crs-wrap">
     <div class="crs-hero">
       <div>
-        <span style="font-size:.74rem;font-weight:800;color:#7A0C18;letter-spacing:.06em;">STEP 2 — ELIGIBLE COURSE ACTIVATION</span>
+        <span style="font-size:.74rem;font-weight:800;color:#C2185B;letter-spacing:.06em;">STEP 2 — ELIGIBLE COURSE ACTIVATION</span>
         <h1>Choose Your Course &amp; Plan</h1>
         <p style="color:#94a3b8;font-size:.9rem;margin-top:4px;max-width:64ch;">Yearly plans use official discounted academy offers. Course access automatically expires when the subscription period ends.</p>
       </div>
@@ -94,7 +94,7 @@
           gateEl.innerHTML = `
             <div class="sub-banner locked">
               <div>
-                <strong style="color:#B44300;font-size:.96rem;">🔒 ₹99 Admission Required Before Course Enrollment</strong>
+                <strong style="color:#162C49;font-size:.96rem;">🔒 ₹99 Admission Required Before Course Enrollment</strong>
                 <div style="font-size:.83rem;color:#6E615A;margin-top:3px;">Complete your admission form and ₹99 verification first to unlock course checkout.</div>
               </div>
               <a href="admission.html" class="btn-mini" style="background:#ffd700;color:#041218;border:none;font-weight:800;">Pay ₹99 Admission →</a>
@@ -138,7 +138,7 @@
         const enr = DrPlatform.getEnrollment(user.id);
 
         document.getElementById('eligibilityInfo').innerHTML = user.role === 'student' && user.classLevel && !showAll
-          ? `Showing eligible courses for <strong style="color:#7A0C18;">Class ${DrPlatform.escHtml(user.classLevel)}</strong> (${courses.length} available)`
+          ? `Showing eligible courses for <strong style="color:#C2185B;">Class ${DrPlatform.escHtml(user.classLevel)}</strong> (${courses.length} available)`
           : `Showing ${courses.length} active academy course(s)`;
 
         const grid = document.getElementById('coursesGrid');

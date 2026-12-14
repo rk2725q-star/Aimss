@@ -17,10 +17,10 @@
   const STORAGE_KEY = 'draimss_platform_v1';
 
   const PERFORMANCE_TIERS = [
-    { key: 'needs_improvement', min: 0,  max: 39,  label: 'Needs Improvement', color: '#f87171', bg: 'rgba(248,113,113,0.14)', border: 'rgba(248,113,113,0.35)', icon: '⚠️' },
-    { key: 'average',           min: 40, max: 59,  label: 'Average',           color: '#fbbf24', bg: 'rgba(251,191,36,0.14)',  border: 'rgba(251,191,36,0.35)',  icon: '📈' },
-    { key: 'good',              min: 60, max: 79,  label: 'Good',              color: '#38bdf8', bg: 'rgba(56,189,248,0.14)',  border: 'rgba(56,189,248,0.35)',  icon: '👍' },
-    { key: 'excellent',         min: 80, max: 100, label: 'Excellent',         color: '#4ade80', bg: 'rgba(74,222,128,0.14)',  border: 'rgba(74,222,128,0.35)',  icon: '🏆' }
+    { key: 'needs_improvement', min: 0,  max: 39,  label: 'Needs Improvement', color: '#9B1148', bg: 'rgba(194,24,91,0.10)', border: 'rgba(194,24,91,0.32)', icon: '⚠️' },
+    { key: 'average',           min: 40, max: 59,  label: 'Average',           color: '#334155', bg: 'rgba(51,65,85,0.10)',  border: 'rgba(51,65,85,0.30)',  icon: '📈' },
+    { key: 'good',              min: 60, max: 79,  label: 'Good',              color: '#1E3A5F', bg: 'rgba(30,58,95,0.10)',  border: 'rgba(30,58,95,0.32)',  icon: '👍' },
+    { key: 'excellent',         min: 80, max: 100, label: 'Excellent',         color: '#C2185B', bg: 'rgba(194,24,91,0.12)', border: 'rgba(194,24,91,0.38)', icon: '🏆' }
   ];
 
   const DEFAULT_COURSES = [

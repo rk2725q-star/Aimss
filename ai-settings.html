@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #FAF8FA;
       --surface: #FFFFFF;
       --surface-card: #FFFFFF;
-      --line: #E6DDD2;
-      --line-glow: rgba(122, 12, 24, 0.28);
-      --accent: #7A0C18;
-      --accent-gradient: linear-gradient(135deg, #7A0C18, #F25C05);
+      --line: #E4DCE4;
+      --line-glow: rgba(194, 24, 91, 0.28);
+      --accent: #C2185B;
+      --accent-gradient: linear-gradient(135deg, #C2185B, #1E3A5F);
       --ink: #1D1715;
       --muted: #6E615A;
       --muted-dark: #4E433E;
-      --success: #7A0C18;
-      --error: #7A0C18;
-      --warning: #F25C05;
+      --success: #C2185B;
+      --error: #C2185B;
+      --warning: #1E3A5F;
       --radius: 20px;
       --radius-sm: 10px;
     }
@@ -174,7 +174,7 @@
     select {
       width: 100%;
       background: #FFFFFF;
-      border: 1px solid #D9CEC2;
+      border: 1px solid #D4C8D4;
       border-radius: var(--radius-sm);
       padding: 12px 16px;
       color: var(--ink);
@@ -187,7 +187,7 @@
 
     select:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(122, 12, 24, 0.12);
+      box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.12);
     }
 
     select option {
@@ -197,7 +197,7 @@
     }
 
     .btn-action {
-      background: #7A0C18;
+      background: #C2185B;
       color: #FFFFFF;
       border: none;
       border-radius: var(--radius-sm);
@@ -216,21 +216,21 @@
     }
 
     .btn-action:hover {
-      background: #5E0812;
-      box-shadow: 0 8px 20px rgba(122, 12, 24, 0.22);
+      background: #9B1148;
+      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.22);
       transform: translateY(-1.5px);
     }
 
     .btn-secondary {
-      background: #FAF7F2;
-      border: 1px solid #D9CEC2;
-      color: #7A0C18;
+      background: #FAF8FA;
+      border: 1px solid #D4C8D4;
+      color: #C2185B;
     }
 
     .btn-secondary:hover {
-      background: #F4EDE4;
+      background: #F3EFF3;
       border-color: var(--accent);
-      color: #5E0812;
+      color: #9B1148;
     }
 
     .status-msg {
@@ -310,13 +310,13 @@
 
     .meter-fill-prompt {
       height: 100%;
-      background: #7A0C18;
+      background: #C2185B;
       transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .meter-fill-comp {
       height: 100%;
-      background: #F25C05;
+      background: #1E3A5F;
       transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -338,8 +338,8 @@
       height: 8px;
       border-radius: 50%;
     }
-    .legend-dot.prompt { background: #7A0C18; }
-    .legend-dot.comp { background: #F25C05; }
+    .legend-dot.prompt { background: #C2185B; }
+    .legend-dot.comp { background: #1E3A5F; }
 
     .usage-footer {
       display: flex;
@@ -482,7 +482,7 @@
     .pwd-modal h3 { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .pwd-modal p  { font-size: 0.83rem; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
     .pwd-input {
-      width: 100%; background: #FFFFFF; border: 1px solid #D9CEC2;
+      width: 100%; background: #FFFFFF; border: 1px solid #D4C8D4;
       border-radius: 10px; padding: 12px 16px; color: var(--ink); font: 700 1.1rem 'Outfit',sans-serif;
       letter-spacing: 0.3em; text-align: center; outline: none; font-family: inherit;
       transition: border-color 0.2s;
@@ -495,14 +495,14 @@
     .pwd-error { font-size: 0.78rem; color: var(--error); font-weight: 700; min-height: 18px; margin-top: 8px; text-align: center; }
     .pwd-actions { display: flex; gap: 10px; margin-top: 18px; }
     .pwd-actions button { flex: 1; padding: 10px; border-radius: 8px; font: 700 0.85rem 'Outfit',sans-serif; cursor: pointer; transition: all 0.2s; }
-    .pwd-cancel { background: #FAF7F2; border: 1px solid #E6DDD2; color: var(--muted); }
-    .pwd-cancel:hover { background: #F4EDE4; color: var(--ink); }
-    .pwd-confirm { background: rgba(122,12,24,0.1); border: 1px solid rgba(122,12,24,0.3); color: #7A0C18; }
-    .pwd-confirm:hover { background: #7A0C18; color: #FFFFFF; }
+    .pwd-cancel { background: #FAF8FA; border: 1px solid #E4DCE4; color: var(--muted); }
+    .pwd-cancel:hover { background: #F3EFF3; color: var(--ink); }
+    .pwd-confirm { background: rgba(194,24,91,0.1); border: 1px solid rgba(194,24,91,0.3); color: #C2185B; }
+    .pwd-confirm:hover { background: #C2185B; color: #FFFFFF; }
 
     .model-info-box {
-      background: #FAF7F2;
-      border: 1px solid #E6DDD2;
+      background: #FAF8FA;
+      border: 1px solid #E4DCE4;
       border-radius: var(--radius-sm);
       padding: 16px;
       font-size: 0.85rem;
@@ -511,7 +511,7 @@
     }
     .model-info-box strong { color: var(--ink); }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=3" />
 </head>
 <body>
   <div class="container">
@@ -557,7 +557,7 @@
 
         <!-- Gemini Pro Provider Section -->
         <div class="provider-config-group">
-          <h3 style="font-size: 1rem; color: #7A0C18; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <h3 style="font-size: 1rem; color: #C2185B; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
             <span>🧠</span> Gemini Pro Provider Models
           </h3>
           <div class="input-section" style="margin-bottom: 12px;">
@@ -594,7 +594,7 @@
             <button id="scopeMine" class="active" onclick="setScope('mine')">👤 My Usage</button>
             <button id="scopeAll" onclick="setScope('all')">🌐 All Users</button>
           </div>
-          <span id="allUsersBadge" style="display:none;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(122,12,24,0.08);border:1px solid rgba(122,12,24,0.25);color:#7A0C18;">👥 <span id="uniqueUsersCount">0</span> users</span>
+          <span id="allUsersBadge" style="display:none;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(194,24,91,0.08);border:1px solid rgba(194,24,91,0.25);color:#C2185B;">👥 <span id="uniqueUsersCount">0</span> users</span>
         </div>
 
         <!-- View toggle -->

@@ -11,34 +11,34 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
   <style>
     :root {
-      --red: #7A0C18; --red-soft: rgba(122,12,24,0.08); --red-border: rgba(122,12,24,0.22);
-      --gold: #F25C05; --gold-soft: rgba(242,92,5,0.09); --gold-border: rgba(242,92,5,0.24);
-      --teal: #7A0C18; --teal-soft: rgba(122,12,24,0.08);
-      --surface: #FFFFFF; --surface-hover: #F4EDE4;
-      --border: #E6DDD2; --text-muted: #6E615A; --text-sub: #4E433E;
+      --red: #C2185B; --red-soft: rgba(194,24,91,0.08); --red-border: rgba(194,24,91,0.22);
+      --gold: #1E3A5F; --gold-soft: rgba(30,58,95,0.09); --gold-border: rgba(30,58,95,0.24);
+      --teal: #C2185B; --teal-soft: rgba(194,24,91,0.08);
+      --surface: #FFFFFF; --surface-hover: #F3EFF3;
+      --border: #E4DCE4; --text-muted: #6E615A; --text-sub: #4E433E;
     }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Manrope',sans-serif; background:#FAF7F2; color:#1D1715; min-height:100vh; }
+    body { font-family:'Manrope',sans-serif; background:#FAF8FA; color:#1D1715; min-height:100vh; }
 
     /* ══ TOPBAR ══ */
-    .admin-topbar { position:sticky; top:0; z-index:100; height:64px; background:rgba(255,255,255,0.96); backdrop-filter:blur(12px); border-bottom:1px solid #E6DDD2; display:flex; align-items:center; padding:0 24px; gap:14px; }
+    .admin-topbar { position:sticky; top:0; z-index:100; height:64px; background:rgba(255,255,255,0.96); backdrop-filter:blur(12px); border-bottom:1px solid #E4DCE4; display:flex; align-items:center; padding:0 24px; gap:14px; }
     .topbar-brand { display:flex; align-items:center; gap:10px; flex-shrink:0; }
-    .topbar-brand img { width:34px; height:34px; border-radius:10px; object-fit:cover; border:1px solid #E6DDD2; }
+    .topbar-brand img { width:34px; height:34px; border-radius:10px; object-fit:cover; border:1px solid #E4DCE4; }
     .topbar-brand-text { font-family:'Outfit',sans-serif; font-weight:800; font-size:1rem; color:#1D1715; }
     .topbar-brand-text span { color:var(--red); }
 
-    .inst-pill { display:inline-flex; align-items:center; gap:7px; background:var(--gold-soft); border:1px solid var(--gold-border); border-radius:999px; padding:5px 14px; font-size:.72rem; font-weight:800; color:#D44B00; letter-spacing:.05em; text-transform:uppercase; cursor:default; flex-shrink:0; }
-    .inst-dot { width:6px; height:6px; background:#F25C05; border-radius:50%; animation:blink 1.5s ease infinite; }
+    .inst-pill { display:inline-flex; align-items:center; gap:7px; background:var(--gold-soft); border:1px solid var(--gold-border); border-radius:999px; padding:5px 14px; font-size:.72rem; font-weight:800; color:#162C49; letter-spacing:.05em; text-transform:uppercase; cursor:default; flex-shrink:0; }
+    .inst-dot { width:6px; height:6px; background:#1E3A5F; border-radius:50%; animation:blink 1.5s ease infinite; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
 
-    .admin-badge-top { display:inline-flex; align-items:center; gap:6px; background:var(--red-soft); border:1px solid var(--red-border); border-radius:999px; padding:4px 12px; font-size:.7rem; font-weight:800; color:#7A0C18; letter-spacing:.06em; text-transform:uppercase; flex-shrink:0; }
+    .admin-badge-top { display:inline-flex; align-items:center; gap:6px; background:var(--red-soft); border:1px solid var(--red-border); border-radius:999px; padding:4px 12px; font-size:.7rem; font-weight:800; color:#C2185B; letter-spacing:.06em; text-transform:uppercase; flex-shrink:0; }
     .topbar-spacer { flex:1; }
     .topbar-right { display:flex; align-items:center; gap:10px; flex-shrink:0; }
     .topbar-email { font-size:.78rem; color:var(--text-sub); display:none; }
     @media(min-width:700px){ .topbar-email { display:block; } }
-    .topbar-time { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--text-muted); background:#FAF7F2; border:1px solid var(--border); border-radius:8px; padding:4px 10px; }
-    .logout-btn { background:var(--red-soft); border:1px solid var(--red-border); border-radius:10px; color:#7A0C18; font-family:inherit; font-size:.78rem; font-weight:700; padding:6px 13px; cursor:pointer; transition:all .2s; }
-    .logout-btn:hover { background:#7A0C18; color:#FFFFFF; }
+    .topbar-time { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--text-muted); background:#FAF8FA; border:1px solid var(--border); border-radius:8px; padding:4px 10px; }
+    .logout-btn { background:var(--red-soft); border:1px solid var(--red-border); border-radius:10px; color:#C2185B; font-family:inherit; font-size:.78rem; font-weight:700; padding:6px 13px; cursor:pointer; transition:all .2s; }
+    .logout-btn:hover { background:#C2185B; color:#FFFFFF; }
 
     /* ══ LAYOUT ══ */
     .admin-layout { display:flex; min-height:calc(100vh - 64px); }
@@ -46,35 +46,35 @@
     .sidebar-label { font-size:.63rem; font-weight:800; color:var(--text-muted); letter-spacing:.1em; text-transform:uppercase; padding:0 8px; margin:14px 0 5px; }
     .sidebar-label:first-child { margin-top:0; }
     .nav-item { display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:10px; cursor:pointer; font-size:.83rem; font-weight:600; color:var(--text-sub); transition:all .2s; border:1px solid transparent; text-decoration:none; margin-bottom:2px; }
-    .nav-item:hover { background:#FAF7F2; color:#7A0C18; }
-    .nav-item.active { background:var(--red-soft); border-color:var(--red-border); color:#7A0C18; font-weight:700; }
+    .nav-item:hover { background:#FAF8FA; color:#C2185B; }
+    .nav-item.active { background:var(--red-soft); border-color:var(--red-border); color:#C2185B; font-weight:700; }
     .nav-item svg { width:15px; height:15px; flex-shrink:0; }
     .nav-badge { margin-left:auto; background:var(--red); color:#fff; font-size:.62rem; font-weight:800; padding:2px 7px; border-radius:999px; min-width:18px; text-align:center; }
 
-    .admin-main { flex:1; overflow-x:hidden; padding:26px; background:#FAF7F2; }
+    .admin-main { flex:1; overflow-x:hidden; padding:26px; background:#FAF8FA; }
 
     /* ══ INSTITUTION BANNER ══ */
-    .inst-banner { background:#FFFFFF; border:1px solid var(--border); border-left:4px solid #7A0C18; border-radius:18px; padding:18px 24px; margin-bottom:24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; box-shadow:0 8px 24px rgba(29,23,21,0.05); }
+    .inst-banner { background:#FFFFFF; border:1px solid var(--border); border-left:4px solid #C2185B; border-radius:18px; padding:18px 24px; margin-bottom:24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; box-shadow:0 8px 24px rgba(29,23,21,0.05); }
     .inst-banner-icon { font-size:2rem; flex-shrink:0; }
     .inst-banner-body { flex:1; }
     .inst-banner-title { font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:900; color:#1D1715; margin-bottom:3px; }
-    .inst-banner-title span { color:#7A0C18; }
+    .inst-banner-title span { color:#C2185B; }
     .inst-banner-sub { font-size:.8rem; color:var(--text-muted); }
-    .inst-banner-badge { display:inline-flex; align-items:center; gap:6px; background:var(--gold-soft); border:1px solid var(--gold-border); border-radius:999px; padding:5px 14px; font-family:'JetBrains Mono',monospace; font-size:.8rem; font-weight:700; color:#D44B00; letter-spacing:.04em; }
+    .inst-banner-badge { display:inline-flex; align-items:center; gap:6px; background:var(--gold-soft); border:1px solid var(--gold-border); border-radius:999px; padding:5px 14px; font-family:'JetBrains Mono',monospace; font-size:.8rem; font-weight:700; color:#162C49; letter-spacing:.04em; }
 
     /* ══ PAGE HEADER ══ */
     .page-header { margin-bottom:22px; }
     .page-header h1 { font-family:'Outfit',sans-serif; font-size:clamp(1.3rem,3vw,1.9rem); font-weight:900; color:#1D1715; margin-bottom:5px; }
-    .page-header h1 span { color:#7A0C18; }
+    .page-header h1 span { color:#C2185B; }
     .page-header p { color:var(--text-muted); font-size:.88rem; }
 
     /* ══ STAT CARDS ══ */
     .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:24px; }
     .stat-card { background:#FFFFFF; border:1px solid var(--border); border-radius:18px; padding:18px; position:relative; overflow:hidden; transition:transform .25s,border-color .25s; box-shadow:0 6px 18px rgba(29,23,21,0.04); }
-    .stat-card:hover { transform:translateY(-3px); border-color:#7A0C18; }
+    .stat-card:hover { transform:translateY(-3px); border-color:#C2185B; }
     .stat-icon { font-size:1.5rem; margin-bottom:10px; display:block; }
-    .stat-value { font-family:'Outfit',sans-serif; font-size:1.9rem; font-weight:900; color:#7A0C18; line-height:1; margin-bottom:3px; }
-    .stat-card.gold .stat-value, .stat-card.purple .stat-value { color:#D44B00; }
+    .stat-value { font-family:'Outfit',sans-serif; font-size:1.9rem; font-weight:900; color:#C2185B; line-height:1; margin-bottom:3px; }
+    .stat-card.gold .stat-value, .stat-card.purple .stat-value { color:#162C49; }
     .stat-label { font-size:.76rem; color:var(--text-muted); font-weight:600; }
 
     /* ══ PANELS ══ */
@@ -83,60 +83,60 @@
     .panel-title { display:flex; align-items:center; gap:9px; font-family:'Outfit',sans-serif; font-size:.95rem; font-weight:800; color:#1D1715; }
     .panel-title svg { color:var(--red); }
     .panel-actions { display:flex; gap:6px; flex-wrap:wrap; }
-    .panel-btn { background:#FAF7F2; border:1px solid var(--border); border-radius:9px; color:var(--text-sub); font-family:inherit; font-size:.73rem; font-weight:700; padding:5px 11px; cursor:pointer; transition:all .2s; }
-    .panel-btn:hover { background:#F4EDE4; color:#7A0C18; }
-    .panel-btn.active { background:var(--red-soft); border-color:var(--red-border); color:#7A0C18; }
-    .panel-search { background:#FAF7F2; border:1px solid var(--border); border-radius:9px; color:#1D1715; font-family:inherit; font-size:.78rem; outline:none; padding:5px 10px; width:160px; }
-    .panel-search:focus { border-color:#7A0C18; }
+    .panel-btn { background:#FAF8FA; border:1px solid var(--border); border-radius:9px; color:var(--text-sub); font-family:inherit; font-size:.73rem; font-weight:700; padding:5px 11px; cursor:pointer; transition:all .2s; }
+    .panel-btn:hover { background:#F3EFF3; color:#C2185B; }
+    .panel-btn.active { background:var(--red-soft); border-color:var(--red-border); color:#C2185B; }
+    .panel-search { background:#FAF8FA; border:1px solid var(--border); border-radius:9px; color:#1D1715; font-family:inherit; font-size:.78rem; outline:none; padding:5px 10px; width:160px; }
+    .panel-search:focus { border-color:#C2185B; }
     .panel-search::placeholder { color:var(--text-muted); }
-    .refresh-btn { display:flex; align-items:center; gap:5px; background:#FAF7F2; border:1px solid var(--border); border-radius:9px; color:var(--text-sub); font-family:inherit; font-size:.73rem; font-weight:700; padding:5px 11px; cursor:pointer; transition:all .2s; }
-    .refresh-btn:hover { background:#F4EDE4; color:#7A0C18; }
+    .refresh-btn { display:flex; align-items:center; gap:5px; background:#FAF8FA; border:1px solid var(--border); border-radius:9px; color:var(--text-sub); font-family:inherit; font-size:.73rem; font-weight:700; padding:5px 11px; cursor:pointer; transition:all .2s; }
+    .refresh-btn:hover { background:#F3EFF3; color:#C2185B; }
     .refresh-btn svg { transition:transform .3s; }
     .refresh-btn.spinning svg { animation:spin .7s linear infinite; }
     @keyframes spin { to{ transform:rotate(360deg); } }
 
     /* ══ TABLES ══ */
     .data-table { width:100%; border-collapse:collapse; }
-    .data-table th { padding:10px 14px; text-align:left; font-size:.68rem; font-weight:800; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; border-bottom:1px solid var(--border); background:#FAF7F2; }
-    .data-table td { padding:11px 14px; font-size:.83rem; color:#1D1715; border-bottom:1px solid #EFE8DF; vertical-align:middle; }
+    .data-table th { padding:10px 14px; text-align:left; font-size:.68rem; font-weight:800; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; border-bottom:1px solid var(--border); background:#FAF8FA; }
+    .data-table td { padding:11px 14px; font-size:.83rem; color:#1D1715; border-bottom:1px solid #EAE3EA; vertical-align:middle; }
     .data-table tr:last-child td { border-bottom:none; }
     .data-table tbody tr { transition:background .15s; }
-    .data-table tbody tr:hover { background:#FAF7F2; }
+    .data-table tbody tr:hover { background:#FAF8FA; }
 
     .user-cell { display:flex; align-items:center; gap:9px; }
     .user-avatar { width:32px; height:32px; border-radius:9px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; }
-    .avatar-teacher { background:var(--gold-soft); color:#D44B00; border:1px solid var(--gold-border); }
-    .avatar-student { background:var(--red-soft); color:#7A0C18; border:1px solid var(--red-border); }
+    .avatar-teacher { background:var(--gold-soft); color:#162C49; border:1px solid var(--gold-border); }
+    .avatar-student { background:var(--red-soft); color:#C2185B; border:1px solid var(--red-border); }
     .user-name { font-weight:700; color:#1D1715; font-size:.83rem; }
     .user-email { font-size:.7rem; color:var(--text-muted); }
 
     .badge { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:.68rem; font-weight:800; letter-spacing:.03em; }
-    .badge-teacher  { background:var(--gold-soft); color:#D44B00; border:1px solid var(--gold-border); }
-    .badge-student  { background:var(--red-soft); color:#7A0C18; border:1px solid var(--red-border); }
-    .badge-team     { background:#F4EDE4; color:#1D1715; border:1px solid var(--border); }
-    .badge-indiv    { background:var(--gold-soft); color:#D44B00; border:1px solid var(--gold-border); }
-    .badge-active   { background:var(--red-soft); color:#7A0C18; border:1px solid var(--red-border); }
-    .badge-pass     { background:var(--red-soft); color:#7A0C18; border:1px solid var(--red-border); }
-    .badge-fail     { background:var(--gold-soft); color:#D44B00; border:1px solid var(--gold-border); }
-    .badge-pdf      { background:var(--gold-soft); color:#D44B00; border:1px solid var(--gold-border); }
-    .badge-video    { background:var(--red-soft); color:#7A0C18; border:1px solid var(--red-border); }
-    .badge-file     { background:#F4EDE4; color:#1D1715; border:1px solid var(--border); }
+    .badge-teacher  { background:var(--gold-soft); color:#162C49; border:1px solid var(--gold-border); }
+    .badge-student  { background:var(--red-soft); color:#C2185B; border:1px solid var(--red-border); }
+    .badge-team     { background:#F3EFF3; color:#1D1715; border:1px solid var(--border); }
+    .badge-indiv    { background:var(--gold-soft); color:#162C49; border:1px solid var(--gold-border); }
+    .badge-active   { background:var(--red-soft); color:#C2185B; border:1px solid var(--red-border); }
+    .badge-pass     { background:var(--red-soft); color:#C2185B; border:1px solid var(--red-border); }
+    .badge-fail     { background:var(--gold-soft); color:#162C49; border:1px solid var(--gold-border); }
+    .badge-pdf      { background:var(--gold-soft); color:#162C49; border:1px solid var(--gold-border); }
+    .badge-video    { background:var(--red-soft); color:#C2185B; border:1px solid var(--red-border); }
+    .badge-file     { background:#F3EFF3; color:#1D1715; border:1px solid var(--border); }
 
     .score-bar { display:flex; align-items:center; gap:7px; }
     .score-track { flex:1; height:5px; background:#EDE4DA; border-radius:999px; overflow:hidden; }
-    .score-fill { height:100%; border-radius:999px; background:#7A0C18; }
+    .score-fill { height:100%; border-radius:999px; background:#C2185B; }
     .score-text { font-size:.73rem; font-weight:700; font-family:'JetBrains Mono',monospace; min-width:34px; color:#1D1715; }
     .time-ago { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--text-muted); }
 
     /* ══ ACTIVITY ══ */
     .activity-feed { padding:6px 0; }
-    .activity-item { display:flex; align-items:flex-start; gap:12px; padding:11px 20px; border-bottom:1px solid #EFE8DF; transition:background .15s; }
+    .activity-item { display:flex; align-items:flex-start; gap:12px; padding:11px 20px; border-bottom:1px solid #EAE3EA; transition:background .15s; }
     .activity-item:last-child { border-bottom:none; }
-    .activity-item:hover { background:#FAF7F2; }
+    .activity-item:hover { background:#FAF8FA; }
     .activity-icon { width:34px; height:34px; border-radius:9px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:.95rem; }
     .act-login, .act-test  { background:var(--red-soft); border:1px solid var(--red-border); }
     .act-upload { background:var(--gold-soft); border:1px solid var(--gold-border); }
-    .act-logout { background:#F4EDE4; border:1px solid var(--border); }
+    .act-logout { background:#F3EFF3; border:1px solid var(--border); }
     .activity-body { flex:1; }
     .activity-title { font-size:.82rem; font-weight:600; color:#4E433E; line-height:1.4; }
     .activity-title strong { color:#1D1715; }
@@ -147,18 +147,18 @@
     .table-footer { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; border-top:1px solid var(--border); font-size:.76rem; color:var(--text-muted); }
 
     .loading-row td { text-align:center; padding:36px; color:var(--text-muted); }
-    .spinner-inline { display:inline-block; width:18px; height:18px; border:2px solid #E6DDD2; border-top-color:var(--red); border-radius:50%; animation:spin .7s linear infinite; }
+    .spinner-inline { display:inline-block; width:18px; height:18px; border:2px solid #E4DCE4; border-top-color:var(--red); border-radius:50%; animation:spin .7s linear infinite; }
     .empty-state { text-align:center; padding:44px 20px; color:var(--text-muted); }
     .empty-state .empty-icon { font-size:2.2rem; margin-bottom:10px; display:block; opacity:.5; }
 
-    .toast { position:fixed; bottom:22px; right:22px; z-index:999; background:#FFFFFF; border:1.5px solid #7A0C18; border-radius:14px; padding:13px 17px; display:flex; align-items:center; gap:11px; box-shadow:0 20px 50px rgba(29,23,21,0.16); transform:translateY(70px); opacity:0; transition:all .3s cubic-bezier(.34,1.56,.64,1); pointer-events:none; max-width:300px; }
+    .toast { position:fixed; bottom:22px; right:22px; z-index:999; background:#FFFFFF; border:1.5px solid #C2185B; border-radius:14px; padding:13px 17px; display:flex; align-items:center; gap:11px; box-shadow:0 20px 50px rgba(29,23,21,0.16); transform:translateY(70px); opacity:0; transition:all .3s cubic-bezier(.34,1.56,.64,1); pointer-events:none; max-width:300px; }
     .toast.show { transform:translateY(0); opacity:1; }
     .toast-icon { font-size:1.1rem; flex-shrink:0; }
     .toast-text { font-size:.82rem; font-weight:600; color:#1D1715; }
 
     @media(max-width:768px){ .admin-sidebar { display:none; } .admin-main { padding:14px; } .stats-grid { grid-template-columns:1fr 1fr; } }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=3" />
 </head>
 <body>
 
@@ -261,23 +261,23 @@
       <div style="background:linear-gradient(135deg,rgba(251,191,36,0.07),rgba(220,38,38,0.04));border:1px solid rgba(251,191,36,0.22);border-radius:18px;padding:20px 24px;margin-bottom:24px;">
         <div style="font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:800;color:#1D1715;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
           📢 Share These Codes With Your Staff
-          <span style="font-size:.68rem;font-weight:700;background:rgba(242,92,5,0.1);border:1px solid rgba(242,92,5,0.25);border-radius:999px;padding:2px 10px;color:#B44300;">Required to register</span>
+          <span style="font-size:.68rem;font-weight:700;background:rgba(30,58,95,0.1);border:1px solid rgba(30,58,95,0.25);border-radius:999px;padding:2px 10px;color:#162C49;">Required to register</span>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
 
           <!-- School Code -->
           <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(251,191,36,0.2);border-radius:13px;padding:14px 16px;">
             <div style="font-size:.68rem;font-weight:800;color:#94a3b8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">🔖 School / Institution Code</div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#7A0C18;letter-spacing:.04em;margin-bottom:6px;" id="shareSchoolCode">—</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#C2185B;letter-spacing:.04em;margin-bottom:6px;" id="shareSchoolCode">—</div>
             <div style="font-size:.71rem;color:#64748b;margin-bottom:10px;">Share with <strong style="color:#94a3b8;">teachers AND students</strong> when they register.</div>
-            <button onclick="copyCode('shareSchoolCode','schoolCopyBtn')" id="schoolCopyBtn" style="background:rgba(242,92,5,0.1);border:1px solid rgba(242,92,5,0.25);border-radius:8px;color:#B44300;font-family:inherit;font-size:.72rem;font-weight:700;padding:5px 12px;cursor:pointer;transition:all .2s;">📋 Copy Code</button>
+            <button onclick="copyCode('shareSchoolCode','schoolCopyBtn')" id="schoolCopyBtn" style="background:rgba(30,58,95,0.1);border:1px solid rgba(30,58,95,0.25);border-radius:8px;color:#162C49;font-family:inherit;font-size:.72rem;font-weight:700;padding:5px 12px;cursor:pointer;transition:all .2s;">📋 Copy Code</button>
           </div>
 
           <!-- Teacher Code (click to reveal \u2014 share privately with teachers) -->
           <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(139,92,246,0.2);border-radius:13px;padding:14px 16px;">
             <div style="font-size:.68rem;font-weight:800;color:#94a3b8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">🔑 Teacher Registration Code</div>
             <div id="teacherCodeBlur" style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#c4b5fd;letter-spacing:.04em;margin-bottom:6px;filter:blur(5px);user-select:none;transition:filter .3s;" onclick="revealTeacherCode()" title="Click to reveal">••••••••••</div>
-            <div style="font-size:.71rem;color:#6E615A;margin-bottom:10px;">Share with <strong style="color:#1D1715;">teachers only</strong> — <button onclick="revealTeacherCode()" id="revealCodeBtn" style="background:none;border:none;color:#7A0C18;font-size:.71rem;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">Click to reveal</button></div>
+            <div style="font-size:.71rem;color:#6E615A;margin-bottom:10px;">Share with <strong style="color:#1D1715;">teachers only</strong> — <button onclick="revealTeacherCode()" id="revealCodeBtn" style="background:none;border:none;color:#C2185B;font-size:.71rem;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">Click to reveal</button></div>
             <button onclick="copyCode('teacherCodeDisplay','teacherCopyBtn')" id="teacherCopyBtn" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);border-radius:8px;color:#c4b5fd;font-family:inherit;font-size:.72rem;font-weight:700;padding:5px 12px;cursor:pointer;transition:all .2s;">📋 Copy Code</button>
             <span id="teacherCodeDisplay" style="display:none;">DRAIMSS2024</span>
           </div>
@@ -875,7 +875,7 @@ function renderAdminIdCards() {
       </div>
       <div style="font-weight:800;font-size:.98rem;color:#1D1715;">${DrPlatform.escHtml(u.fullName || u.email)}</div>
       <div style="font-size:.76rem;color:#94a3b8;margin:3px 0 8px;">${u.role==='student' ? `Class ${u.classLevel||'—'}` : (u.department||'Faculty/Staff')} · ${DrPlatform.escHtml(u.institutionId||'DRAIMSS01')}</div>
-      <div style="font-family:monospace;font-size:.78rem;color:#7A0C18;background:#FAF7F2;border:1px solid #E6DDD2;padding:6px 8px;border-radius:7px;">${DrPlatform.escHtml(u.admissionId)}</div>
+      <div style="font-family:monospace;font-size:.78rem;color:#C2185B;background:#FAF8FA;border:1px solid #E4DCE4;padding:6px 8px;border-radius:7px;">${DrPlatform.escHtml(u.admissionId)}</div>
     </div>`).join('') : '<div class="empty-state">No ID cards generated yet.</div>';
 }
 
@@ -885,7 +885,7 @@ function renderAdminCourses() {
     <tr>
       <td><strong>${DrPlatform.escHtml(c.title)}</strong><br><span style="font-size:.7rem;color:#64748b;">${DrPlatform.escHtml(c.department||'')}</span></td>
       <td>${DrPlatform.escHtml((c.eligibleClasses||[]).join(', ') || 'All')}</td>
-      <td style="color:#B44300;font-weight:700;">${DrPlatform.formatINR(c.monthlyFee)}</td>
+      <td style="color:#162C49;font-weight:700;">${DrPlatform.formatINR(c.monthlyFee)}</td>
       <td style="color:#4ade80;font-weight:800;">${DrPlatform.formatINR(c.yearlyFee)}</td>
       <td>${DrPlatform.formatINR(c.yearlyDiscount||0)}</td>
       <td><span class="badge ${c.active!==false?'badge-pass':'badge-fail'}">${c.active!==false?'Active':'Disabled'}</span></td>
@@ -1010,11 +1010,11 @@ function renderAdminAwards() {
   const lb = DrPlatform.getMonthlyLeaderboard();
   document.getElementById('adminAwardsLbBody').innerHTML = lb.map(r => `
     <tr>
-      <td style="font-weight:900;color:#B44300;">#${r.rank}</td>
+      <td style="font-weight:900;color:#162C49;">#${r.rank}</td>
       <td><strong>${DrPlatform.escHtml(r.fullName)}</strong><br><span style="font-size:.7rem;color:#64748b;">${DrPlatform.escHtml(r.admissionId)}</span></td>
       <td>${r.avgPct}%</td>
       <td>${r.learningHours}h</td>
-      <td style="color:#7A0C18;font-weight:800;">${r.compositeScore}</td>
+      <td style="color:#C2185B;font-weight:800;">${r.compositeScore}</td>
       <td><span class="badge" style="background:${r.tier.bg};color:${r.tier.color};">${r.tier.label}</span></td>
       <td><button class="panel-btn active" onclick="announceWinnerFromAdmin('${r.userId}',${r.rank})">🏆 Announce Award</button></td>
     </tr>`).join('');
@@ -1162,18 +1162,18 @@ async function renderBreakdown() {
 
     box.innerHTML = `
       <div style="margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:.78rem;color:#6E615A;font-weight:600;">Individual Teacher Logins</span><span style="font-size:.78rem;color:#D44B00;font-weight:800;">${individual}</span></div>
-        ${bar(individual,'#F25C05')}
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:.78rem;color:#6E615A;font-weight:600;">Individual Teacher Logins</span><span style="font-size:.78rem;color:#162C49;font-weight:800;">${individual}</span></div>
+        ${bar(individual,'#1E3A5F')}
       </div>
       <div style="margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:.78rem;color:#6E615A;font-weight:600;">Team Teacher Logins</span><span style="font-size:.78rem;color:#7A0C18;font-weight:800;">${team}</span></div>
-        ${bar(team,'#7A0C18')}
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:.78rem;color:#6E615A;font-weight:600;">Team Teacher Logins</span><span style="font-size:.78rem;color:#C2185B;font-weight:800;">${team}</span></div>
+        ${bar(team,'#C2185B')}
       </div>
       <div style="margin-bottom:4px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:.78rem;color:#6E615A;font-weight:600;">Student Logins</span><span style="font-size:.78rem;color:#7A0C18;font-weight:800;">${student}</span></div>
-        ${bar(student,'linear-gradient(90deg,#7A0C18,#F25C05)')}
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:.78rem;color:#6E615A;font-weight:600;">Student Logins</span><span style="font-size:.78rem;color:#C2185B;font-weight:800;">${student}</span></div>
+        ${bar(student,'linear-gradient(90deg,#C2185B,#1E3A5F)')}
       </div>
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E6DDD2;display:flex;justify-content:space-between;font-size:.76rem;color:#6E615A;">
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E4DCE4;display:flex;justify-content:space-between;font-size:.76rem;color:#6E615A;">
         <span>Total login events (your institution)</span>
         <span style="color:#1D1715;font-weight:800;">${individual+team+student}</span>
       </div>
@@ -1336,7 +1336,7 @@ function renderTeachers() {
         <div><div class="user-name">${t.full_name||t.email?.split('@')[0]||'—'}</div><div class="user-email">${t.email||'—'}</div></div>
       </div></td>
       <td>${loginTypeBadge}</td>
-      <td style="color:#B44300;font-size:.82rem;font-weight:700;">${dept}</td>
+      <td style="color:#162C49;font-size:.82rem;font-weight:700;">${dept}</td>
       <td><span class="time-ago">${fmtDate(t.created_at)}</span></td>
       <td><span class="time-ago">${t._lastLogin?timeAgo(t._lastLogin.created_at):'—'}</span></td>
       <td><span class="badge badge-active">● Active</span></td>
@@ -1445,7 +1445,7 @@ function renderStudents() {
         <div class="user-avatar avatar-student">${initials(s.email)}</div>
         <div><div class="user-name">${s.email?.split('@')[0]||'—'}</div><div class="user-email">${s.email||'—'}</div></div>
       </div></td>
-      <td><span style="color:#7A0C18;font-size:.8rem;font-weight:700;">${board}</span></td>
+      <td><span style="color:#C2185B;font-size:.8rem;font-weight:700;">${board}</span></td>
       <td><span style="color:#67e8f9;font-size:.8rem;font-weight:700;">${clsLabel}</span></td>
       <td><span class="time-ago">${fmtDate(s.created_at)}</span></td>
       <td><span class="time-ago">${s._lastLogin?timeAgo(s._lastLogin):'—'}</span></td>
@@ -1539,7 +1539,7 @@ function renderFiles() {
       <td style="color:#94a3b8;font-size:.8rem;">${meta.teamName||f.team_name||'—'}</td>
       <td><span class="time-ago">${fmtDate(f.created_at)}</span></td>
       <td style="color:#64748b;font-size:.76rem;">${fmtSize(f.size||f.file_size)}</td>
-      <td>${url!=='#'?`<a href="${url}" target="_blank" style="color:#7A0C18;font-size:.76rem;font-weight:700;text-decoration:none;">View →</a>`:'<span style="color:#6E615A;font-size:.73rem;">—</span>'}</td>
+      <td>${url!=='#'?`<a href="${url}" target="_blank" style="color:#C2185B;font-size:.76rem;font-weight:700;text-decoration:none;">View →</a>`:'<span style="color:#6E615A;font-size:.73rem;">—</span>'}</td>
     </tr>`;
   }).join('');
 }

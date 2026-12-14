@@ -219,7 +219,7 @@
       border: 1px solid rgba(245,158,11,0.35);
       border-radius: 999px;
       padding: 9px 22px;
-      font-weight: 800; font-size: 0.92rem; color: #B44300;
+      font-weight: 800; font-size: 0.92rem; color: #162C49;
       cursor: pointer;
       transition: transform .2s, box-shadow .2s;
     }
@@ -298,7 +298,7 @@
     /* ── Cashback history item ── */
     .history-item .cash-amount { color: #f59e0b !important; }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=3" />
 </head>
 <body>
   <header class="topbar"><div class="container nav"><a class="brand" href="index.html"><img src="assets/images/logo.jpg" alt="Dr.AIMSS Logo" class="brand-logo" /><span>Dr.AIMSS EDUCATIONAL ACADEMY</span></a><nav class="nav-links"><a href="student-dashboard.html">Dashboard</a></nav></div></header>
@@ -307,7 +307,7 @@
     <aside class="portal-side" id="portalSidebar">
       <div class="sidebar-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:36px;height:36px;background:#7A0C18;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:bold;">DA</div>
+          <div style="width:36px;height:36px;background:#C2185B;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:bold;">DA</div>
           <span style="font-size:1.1rem;font-weight:800;font-family:'Outfit',sans-serif;">Dr.AIMSS</span>
         </div>
         <button id="sidebarCloseBtn" class="btn btn-soft" style="padding:4px 8px;border:none;display:none;">
@@ -410,9 +410,9 @@
           <div class="stat-num" id="statBadges">0</div>
           <div class="stat-label">Badges Earned</div>
         </div>
-        <div class="stat-box glass" style="border-color: rgba(242,92,5,0.35); background: rgba(242,92,5,0.06);">
-          <div class="stat-num" id="statCashback" style="color: #B44300;">₹ 0</div>
-          <div class="stat-label" style="color: #7A0C18;">💰 Cashback Earned</div>
+        <div class="stat-box glass" style="border-color: rgba(30,58,95,0.35); background: rgba(30,58,95,0.06);">
+          <div class="stat-num" id="statCashback" style="color: #162C49;">₹ 0</div>
+          <div class="stat-label" style="color: #C2185B;">💰 Cashback Earned</div>
         </div>
       </div>
 
@@ -497,7 +497,7 @@
             <tbody>
               ${rows.map(r => `
                 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
-                  <td style="padding:10px 8px;font-weight:900;color:#B44300;">#${r.rank}</td>
+                  <td style="padding:10px 8px;font-weight:900;color:#162C49;">#${r.rank}</td>
                   <td style="padding:10px 8px;"><strong>${DrPlatform.escHtml(r.fullName)}</strong><br><span style="font-size:.72rem;color:var(--muted);">${DrPlatform.escHtml(r.admissionId)}</span></td>
                   <td style="padding:10px 8px;color:var(--muted);">${DrPlatform.escHtml(r.courseTitle)}</td>
                   <td style="padding:10px 8px;font-weight:700;">${r.avgPct}%</td>
@@ -514,7 +514,7 @@
           <div class="history-item">
             <div class="history-icon">🏆</div>
             <div>
-              <div class="history-label"><strong style="color:#B44300;">#${a.rank} ${DrPlatform.escHtml(a.studentName)}</strong> · ${DrPlatform.escHtml(a.prizeTitle)}</div>
+              <div class="history-label"><strong style="color:#162C49;">#${a.rank} ${DrPlatform.escHtml(a.studentName)}</strong> · ${DrPlatform.escHtml(a.prizeTitle)}</div>
               <div class="history-date">${DrPlatform.escHtml(a.yearMonth)} · ${DrPlatform.escHtml(a.courseTitle)} · Avg ${a.avgPct}% · ${a.learningHours}h</div>
             </div>
             <div class="history-pts cash-amount">₹${Number(a.prizeAmount || 0).toLocaleString('en-IN')}</div>
@@ -621,7 +621,7 @@
       { icon:'💎', name:'Diamond Master',  req:1000, color:'#67e8f9', rgb:'103,232,249', desc:'Earn 1000 points' },
       { icon:'🎯', name:'Sharp Shooter',   req:null, special:'first-correct', color:'#4ade80', rgb:'74,222,128', desc:'Get first correct answer' },
       { icon:'🔥', name:'On Fire',         req:null, special:'streak', color:'#fb923c', rgb:'251,146,60', desc:'Answer 5 in a row correctly' },
-      { icon:'🎓', name:'Test Taker',      req:null, special:'test', color:'#7A0C18', rgb:'122,12,24', desc:'Complete first test' },
+      { icon:'🎓', name:'Test Taker',      req:null, special:'test', color:'#C2185B', rgb:'194,24,91', desc:'Complete first test' },
       { icon:'⚡', name:'Speed Demon',     req:null, special:'fast', color:'#facc15', rgb:'250,204,21', desc:'Complete a test in under 2 min' },
     ];
     let earnedBadges = 0;

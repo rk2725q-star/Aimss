@@ -14,28 +14,28 @@
     .stu-panel { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:var(--shadow); }
     .stu-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:.74rem; font-weight:800; }
     .timer-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:10px; }
-    .timer-clock { font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:#7A0C18; letter-spacing:.03em; }
+    .timer-clock { font-family:'Outfit',sans-serif; font-size:2rem; font-weight:900; color:#C2185B; letter-spacing:.03em; }
     .timer-bar { height:10px; border-radius:999px; background:#EDE4DA; overflow:hidden; margin:12px 0 8px; position:relative; }
-    .timer-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#7A0C18,#F25C05); transition:width .4s ease; }
+    .timer-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#C2185B,#1E3A5F); transition:width .4s ease; }
     .timer-days { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:12px; }
     .timer-day { padding:6px 4px; border-radius:9px; text-align:center; font-size:.68rem; font-weight:700; background:var(--bg); border:1px solid var(--line); color:var(--muted); }
-    .timer-day.met { background:rgba(122,12,24,0.08); border-color:rgba(122,12,24,0.28); color:#7A0C18; }
+    .timer-day.met { background:rgba(194,24,91,0.08); border-color:rgba(194,24,91,0.28); color:#C2185B; }
     .slab-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 16px; }
     .slab-tab { padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--muted); font:700 .78rem 'Manrope',sans-serif; cursor:pointer; }
-    .slab-tab.active { background:rgba(122,12,24,0.08); border-color:#7A0C18; color:#7A0C18; }
+    .slab-tab.active { background:rgba(194,24,91,0.08); border-color:#C2185B; color:#C2185B; }
     .slab-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
     .slab-card { background:var(--surface-2); border:1.5px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:8px; transition:transform .15s, border-color .2s; }
-    .slab-card.unlocked:hover { border-color:#7A0C18; transform:translateY(-2px); }
+    .slab-card.unlocked:hover { border-color:#C2185B; transform:translateY(-2px); }
     .slab-card.locked { opacity:.65; border-style:dashed; }
-    .slab-card.passed { border-color:rgba(122,12,24,0.4); }
+    .slab-card.passed { border-color:rgba(194,24,91,0.4); }
     .slab-modal-overlay { position:fixed; inset:0; z-index:9900; background:rgba(29,23,21,0.55); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:16px; }
     .slab-modal-overlay.open { display:flex; }
-    .slab-modal { width:100%; max-width:620px; background:#FFFFFF; border:1.5px solid #7A0C18; border-radius:20px; padding:24px; color:#1D1715; box-shadow:0 24px 60px rgba(29,23,21,0.18); max-height:90vh; overflow-y:auto; }
+    .slab-modal { width:100%; max-width:620px; background:#FFFFFF; border:1.5px solid #C2185B; border-radius:20px; padding:24px; color:#1D1715; box-shadow:0 24px 60px rgba(29,23,21,0.18); max-height:90vh; overflow-y:auto; }
     .perf-4grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
     @media(max-width:720px){ .perf-4grid{grid-template-columns:repeat(2,1fr);} }
     .perf-pill { padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--bg); font-size:.76rem; }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=3" />
 </head>
 <body>
   <header class="topbar"><div class="container nav"><a class="brand" href="index.html"><img src="assets/images/logo.jpg" alt="Dr.AIMSS Logo" class="brand-logo" /><span>Dr.AIMSS EDUCATIONAL ACADEMY</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="admission.html">Admission</a><a href="id-card.html">ID Card</a><a href="courses.html">Courses</a><a href="#" data-logout id="navLogout">Logout</a></nav></div></header>
@@ -44,7 +44,7 @@
     <aside class="portal-side" id="portalSidebar">
       <div class="sidebar-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width:36px; height:36px; background:#7A0C18; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-weight:bold;">DA</div>
+          <div style="width:36px; height:36px; background:#C2185B; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-weight:bold;">DA</div>
           <span style="font-size: 1.1rem; font-weight: 800; font-family:'Outfit',sans-serif;">Dr.AIMSS</span>
         </div>
         <button id="sidebarCloseBtn" class="btn btn-soft" style="padding: 4px 8px; border: none; display: none;">
@@ -155,7 +155,7 @@
         <div class="stu-panel" id="admissionSubCard">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <strong style="font-family:'Outfit',sans-serif;font-size:1.05rem;">🪪 Admission &amp; Course Enrollment</strong>
-            <span class="stu-badge" id="subStatusPill" style="background:rgba(122,12,24,0.08);color:#7A0C18;">Checking…</span>
+            <span class="stu-badge" id="subStatusPill" style="background:rgba(194,24,91,0.08);color:#C2185B;">Checking…</span>
           </div>
           <div id="subDetailBody" style="margin-top:12px;font-size:.86rem;color:var(--muted);line-height:1.6;"></div>
         </div>
@@ -163,7 +163,7 @@
         <div class="stu-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-family:'Outfit',sans-serif;font-size:1.05rem;">⏱️ Daily Learning Schedule (1–3h Target)</strong>
-            <span class="stu-badge" id="dailyGoalBadge" style="background:rgba(242,92,5,0.10);color:#D44B00;">Min 60m/day</span>
+            <span class="stu-badge" id="dailyGoalBadge" style="background:rgba(30,58,95,0.10);color:#162C49;">Min 60m/day</span>
           </div>
           <div class="timer-row">
             <div>
@@ -203,19 +203,19 @@
             <h3 style="margin:0;font-size:1.15rem;">📊 My 4-Tier Performance Classification</h3>
             <p style="color:var(--muted);font-size:.82rem;margin:4px 0 0;" id="perfSummaryText">Evaluating test scores &amp; weak topics…</p>
           </div>
-          <span class="stu-badge" id="myPerfTierBadge" style="background:rgba(122,12,24,0.08);color:#7A0C18;">—</span>
+          <span class="stu-badge" id="myPerfTierBadge" style="background:rgba(194,24,91,0.08);color:#C2185B;">—</span>
         </div>
         <div class="perf-4grid">
-          <div class="perf-pill" style="border-color:rgba(122,12,24,0.3);"><strong style="color:#7A0C18;">Below 40%</strong><br><span style="color:var(--muted);">Needs Improvement</span></div>
-          <div class="perf-pill" style="border-color:rgba(242,92,5,0.3);"><strong style="color:#D44B00;">40% – 59%</strong><br><span style="color:var(--muted);">Average</span></div>
-          <div class="perf-pill" style="border-color:rgba(122,12,24,0.25);"><strong style="color:#7A0C18;">60% – 79%</strong><br><span style="color:var(--muted);">Good</span></div>
-          <div class="perf-pill" style="border-color:rgba(122,12,24,0.45);background:rgba(122,12,24,0.05);"><strong style="color:#7A0C18;">80% – 100%</strong><br><span style="color:var(--muted);">Excellent</span></div>
+          <div class="perf-pill" style="border-color:rgba(194,24,91,0.3);"><strong style="color:#C2185B;">Below 40%</strong><br><span style="color:var(--muted);">Needs Improvement</span></div>
+          <div class="perf-pill" style="border-color:rgba(30,58,95,0.3);"><strong style="color:#162C49;">40% – 59%</strong><br><span style="color:var(--muted);">Average</span></div>
+          <div class="perf-pill" style="border-color:rgba(194,24,91,0.25);"><strong style="color:#C2185B;">60% – 79%</strong><br><span style="color:var(--muted);">Good</span></div>
+          <div class="perf-pill" style="border-color:rgba(194,24,91,0.45);background:rgba(194,24,91,0.05);"><strong style="color:#C2185B;">80% – 100%</strong><br><span style="color:var(--muted);">Excellent</span></div>
         </div>
         <div id="weakTopicsBox" style="margin-top:12px;font-size:.82rem;color:var(--muted);"></div>
       </div>
 
       <!-- Conversational Search Trigger -->
-      <div id="triggerSearchModal" style="margin-bottom: 24px; padding: 18px 24px; background: var(--surface); border-radius: 999px; border: 1.5px solid var(--line); display: flex; align-items: center; gap: 14px; cursor: pointer; box-shadow: 0 8px 20px rgba(122,12,24,0.06); transition: transform 0.2s ease;">
+      <div id="triggerSearchModal" style="margin-bottom: 24px; padding: 18px 24px; background: var(--surface); border-radius: 999px; border: 1.5px solid var(--line); display: flex; align-items: center; gap: 14px; cursor: pointer; box-shadow: 0 8px 20px rgba(194,24,91,0.06); transition: transform 0.2s ease;">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--accent)" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         <span style="color: var(--ink); font-size: 1.15rem; font-weight: 600;">Ask AI anything about your courses, topics, or formulas...</span>
         <div style="margin-left: auto; padding: 4px 10px; background: var(--bg-2); border-radius: 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line);">CTRL + K</div>
@@ -229,13 +229,13 @@
           <a class="card" href="ai-pdf-generator.html"><h3>Generate ePDF</h3><p>Create AI-assisted revision notes and eBooks.</p></a>
           <a class="card" href="mcq-store.html"><h3>🏆 Monthly Awards &amp; Store</h3><p>Check monthly leaderboard, winners, points &amp; cashback.</p></a>
         </div>
-        <div style="margin-top:16px; padding:16px 18px; background:rgba(122,12,24,0.05); border:1px solid rgba(122,12,24,0.2); border-radius:14px; display:flex; align-items:center; gap:14px; cursor:pointer;" onclick="document.getElementById('chatToggle')?.click(); setTimeout(()=>{const chip=document.querySelector('.cp-mode-chip[data-mode=notes]'); chip&&chip.click();},400);">
+        <div style="margin-top:16px; padding:16px 18px; background:rgba(194,24,91,0.05); border:1px solid rgba(194,24,91,0.2); border-radius:14px; display:flex; align-items:center; gap:14px; cursor:pointer;" onclick="document.getElementById('chatToggle')?.click(); setTimeout(()=>{const chip=document.querySelector('.cp-mode-chip[data-mode=notes]'); chip&&chip.click();},400);">
           <span style="font-size:1.8rem">📚</span>
           <div>
             <div style="font-weight:800; font-size:.95rem; color:var(--accent);">Ask AI from My Notes</div>
             <div style="font-size:.82rem; color:var(--muted); margin-top:2px;">Get answers grounded in your actual class notes uploaded by your teacher</div>
           </div>
-          <div style="margin-left:auto; padding:6px 14px; background:#7A0C18; border-radius:8px; color:#FFFFFF; font-size:.78rem; font-weight:800;">RAG AI</div>
+          <div style="margin-left:auto; padding:6px 14px; background:#C2185B; border-radius:8px; color:#FFFFFF; font-size:.78rem; font-weight:800;">RAG AI</div>
         </div>
       </div>
     </section>
@@ -245,12 +245,12 @@
   <div class="slab-modal-overlay" id="slabModalOverlay">
     <div class="slab-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-        <span class="stu-badge" id="smBadge" style="background:rgba(122,12,24,0.08);color:#7A0C18;">Slab</span>
-        <button type="button" onclick="document.getElementById('slabModalOverlay').classList.remove('open')" style="background:#F4EDE4;border:1px solid #E6DDD2;color:#1D1715;width:32px;height:32px;border-radius:9px;cursor:pointer;">✕</button>
+        <span class="stu-badge" id="smBadge" style="background:rgba(194,24,91,0.08);color:#C2185B;">Slab</span>
+        <button type="button" onclick="document.getElementById('slabModalOverlay').classList.remove('open')" style="background:#F3EFF3;border:1px solid #E4DCE4;color:#1D1715;width:32px;height:32px;border-radius:9px;cursor:pointer;">✕</button>
       </div>
       <h2 id="smTitle" style="font-family:'Outfit',sans-serif;margin:0 0 8px;color:#1D1715;">Topic</h2>
       <p id="smSummary" style="color:#6E615A;font-size:.9rem;line-height:1.6;"></p>
-      <div id="smVideoWrap" style="margin:14px 0;border-radius:12px;overflow:hidden;border:1px solid #E6DDD2;"></div>
+      <div id="smVideoWrap" style="margin:14px 0;border-radius:12px;overflow:hidden;border:1px solid #E4DCE4;"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
         <button type="button" class="btn btn-soft" id="smMarkReadBtn">✓ Mark Study Material Completed</button>
         <a href="mcq-test.html" class="btn" id="smStartTestBtn">📝 Attend Daily Test →</a>
@@ -315,8 +315,8 @@
 
         if (!user.admissionPaid) {
           subPill.textContent = 'Admission Pending';
-          subPill.style.background = 'rgba(242,92,5,0.12)';
-          subPill.style.color = '#D44B00';
+          subPill.style.background = 'rgba(30,58,95,0.12)';
+          subPill.style.color = '#162C49';
           subBody.innerHTML = `
             <p style="margin:0 0 12px;">Pay the one-time <strong>₹99 admission fee</strong> to unlock your Digital ID Card and Course Selection.</p>
             <a href="admission.html" class="btn" style="font-size:.82rem;padding:8px 14px;">Pay ₹99 Admission Now →</a>
@@ -324,8 +324,8 @@
           if (sidePlan) sidePlan.textContent = 'Admission Pending';
         } else if (!enr || enr.isExpired) {
           subPill.textContent = enr?.isExpired ? 'Expired' : 'No Course';
-          subPill.style.background = 'rgba(122,12,24,0.12)';
-          subPill.style.color = '#7A0C18';
+          subPill.style.background = 'rgba(194,24,91,0.12)';
+          subPill.style.color = '#C2185B';
           subBody.innerHTML = `
             <div><strong>Admission ID:</strong> <code>${DrPlatform.escHtml(user.admissionId)}</code></div>
             <p style="margin:6px 0 12px;">${enr?.isExpired ? 'Your subscription has expired. Renew to unlock slabs & tests.' : 'Choose your eligible course (Monthly or Yearly) to start learning.'}</p>
@@ -337,8 +337,8 @@
           if (sidePlan) sidePlan.textContent = enr?.isExpired ? 'Plan Expired' : 'No Course';
         } else {
           subPill.textContent = `Active · ${enr.daysLeft}d left`;
-          subPill.style.background = 'rgba(122,12,24,0.10)';
-          subPill.style.color = '#7A0C18';
+          subPill.style.background = 'rgba(194,24,91,0.10)';
+          subPill.style.color = '#C2185B';
           subBody.innerHTML = `
             <div><strong>Course:</strong> ${DrPlatform.escHtml(enr.courseTitle || enr.courseId)} (${enr.planType.toUpperCase()})</div>
             <div><strong>Admission ID:</strong> <code>${DrPlatform.escHtml(user.admissionId)}</code> · <strong>Expires:</strong> ${new Date(enr.expiresAt).toLocaleDateString('en-IN')}</div>
@@ -359,12 +359,12 @@
         const gBadge = document.getElementById('dailyGoalBadge');
         if (stats.minutes >= 180) {
           gBadge.textContent = '🔥 3h Target Met!';
-          gBadge.style.background = 'rgba(242,92,5,0.12)';
-          gBadge.style.color = '#D44B00';
+          gBadge.style.background = 'rgba(30,58,95,0.12)';
+          gBadge.style.color = '#162C49';
         } else if (stats.goalMet) {
           gBadge.textContent = '✅ 1h Minimum Met';
-          gBadge.style.background = 'rgba(122,12,24,0.10)';
-          gBadge.style.color = '#7A0C18';
+          gBadge.style.background = 'rgba(194,24,91,0.10)';
+          gBadge.style.color = '#C2185B';
         } else {
           gBadge.textContent = `${Math.max(0, 60 - stats.minutes)}m left to 1h min`;
         }
@@ -396,10 +396,10 @@
           const visible = activeSubjectFilter === 'all' ? allSlabs : allSlabs.filter(s => s.subject === activeSubjectFilter);
           slabsWrap.innerHTML = visible.map(s => {
             const pill = s.passed
-              ? `<span class="stu-badge" style="background:rgba(122,12,24,0.10);color:#7A0C18;">✅ Passed (${s.bestPct}%)</span>`
+              ? `<span class="stu-badge" style="background:rgba(194,24,91,0.10);color:#C2185B;">✅ Passed (${s.bestPct}%)</span>`
               : s.unlocked
-                ? `<span class="stu-badge" style="background:rgba(242,92,5,0.10);color:#D44B00;">▶ Unlocked</span>`
-                : `<span class="stu-badge" style="background:#F4EDE4;color:#6E615A;">🔒 Locked</span>`;
+                ? `<span class="stu-badge" style="background:rgba(30,58,95,0.10);color:#162C49;">▶ Unlocked</span>`
+                : `<span class="stu-badge" style="background:#F3EFF3;color:#6E615A;">🔒 Locked</span>`;
 
             return `
               <article class="slab-card ${s.passed ? 'passed' : s.unlocked ? 'unlocked' : 'locked'}">
@@ -428,7 +428,7 @@
         document.getElementById('perfSummaryText').textContent =
           `${perf.attemptsCount} daily test attempt(s) · ${perf.passedCount} passed · ${perf.learningHours}h studied this month`;
         document.getElementById('weakTopicsBox').innerHTML = perf.weakTopics.length
-          ? `⚠️ <strong style="color:#D44B00;">Weak Topics to Revise:</strong> ${perf.weakTopics.map(w => `${DrPlatform.escHtml(w.topic)} (${w.pct}%)`).join(', ')}`
+          ? `⚠️ <strong style="color:#162C49;">Weak Topics to Revise:</strong> ${perf.weakTopics.map(w => `${DrPlatform.escHtml(w.topic)} (${w.pct}%)`).join(', ')}`
           : `✅ No weak topics flagged right now. Keep completing daily tests!`;
       }
 

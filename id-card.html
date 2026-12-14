@@ -9,38 +9,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css" />
   <style>
-    body { background:#FAF7F2; color:#1D1715; min-height:100vh; }
+    body { background:#FAF8FA; color:#1D1715; min-height:100vh; }
     .id-shell { width:min(1040px,92%); margin:32px auto 64px; }
     .id-header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:26px; }
-    .id-header h1 { font-family:'Outfit',sans-serif; font-size:1.9rem; color:#7A0C18; }
+    .id-header h1 { font-family:'Outfit',sans-serif; font-size:1.9rem; color:#C2185B; }
     .id-actions { display:flex; gap:10px; flex-wrap:wrap; }
-    .id-btn { padding:10px 16px; border-radius:10px; border:1px solid #D9CEC2; background:#FFFFFF; color:#7A0C18; font:700 .85rem 'Manrope',sans-serif; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
-    .id-btn.primary { background:#7A0C18; color:#FFFFFF; border:none; }
+    .id-btn { padding:10px 16px; border-radius:10px; border:1px solid #D4C8D4; background:#FFFFFF; color:#C2185B; font:700 .85rem 'Manrope',sans-serif; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
+    .id-btn.primary { background:#C2185B; color:#FFFFFF; border:none; }
     .id-stage { display:grid; grid-template-columns:repeat(2,minmax(300px,1fr)); gap:26px; align-items:start; }
     @media(max-width:780px){ .id-stage{grid-template-columns:1fr;} }
-    .id-card { border-radius:18px; overflow:hidden; background:#FFFFFF; border:1.5px solid #7A0C18; box-shadow:0 20px 50px rgba(122,12,24,0.10); position:relative; }
-    .id-card-top { background:linear-gradient(135deg,#7A0C18,#5E0812); padding:16px 20px; display:flex; align-items:center; gap:12px; color:#FFFFFF; border-bottom:3px solid #F25C05; }
+    .id-card { border-radius:18px; overflow:hidden; background:#FFFFFF; border:1.5px solid #C2185B; box-shadow:0 20px 50px rgba(194,24,91,0.10); position:relative; }
+    .id-card-top { background:linear-gradient(135deg,#C2185B,#9B1148); padding:16px 20px; display:flex; align-items:center; gap:12px; color:#FFFFFF; border-bottom:3px solid #1E3A5F; }
     .id-card-top img { width:40px; height:40px; border-radius:10px; object-fit:cover; border:2px solid #FFFFFF; }
     .id-card-body { padding:22px; }
     .id-profile-row { display:flex; gap:18px; align-items:center; }
-    .id-photo { width:92px; height:106px; border-radius:12px; background:#FAF7F2; border:2px solid #7A0C18; overflow:hidden; display:grid; place-items:center; font-size:2.2rem; flex-shrink:0; }
+    .id-photo { width:92px; height:106px; border-radius:12px; background:#FAF8FA; border:2px solid #C2185B; overflow:hidden; display:grid; place-items:center; font-size:2.2rem; flex-shrink:0; }
     .id-photo img { width:100%; height:100%; object-fit:cover; }
-    .id-role-badge { display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:rgba(242,92,5,0.12); border:1px solid rgba(242,92,5,0.35); color:#D44B00; margin-bottom:6px; }
+    .id-role-badge { display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:rgba(30,58,95,0.12); border:1px solid rgba(30,58,95,0.35); color:#162C49; margin-bottom:6px; }
     .id-name { font-family:'Outfit',sans-serif; font-size:1.35rem; font-weight:800; color:#1D1715; }
-    .id-meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; padding-top:16px; border-top:1px solid #E6DDD2; }
+    .id-meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; padding-top:16px; border-top:1px solid #E4DCE4; }
     .id-meta-lbl { font-size:.68rem; font-weight:800; color:#6E615A; text-transform:uppercase; letter-spacing:.05em; }
     .id-meta-val { font-size:.86rem; font-weight:700; color:#1D1715; margin-top:2px; word-break:break-word; }
-    .id-code-box { margin-top:18px; padding:12px 14px; border-radius:12px; background:#FAF7F2; border:1px solid rgba(122,12,24,0.25); display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .id-qr { width:78px; height:78px; background:#fff; padding:6px; border-radius:10px; border:1px solid #E6DDD2; display:grid; grid-template-columns:repeat(7,1fr); gap:2px; flex-shrink:0; }
+    .id-code-box { margin-top:18px; padding:12px 14px; border-radius:12px; background:#FAF8FA; border:1px solid rgba(194,24,91,0.25); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .id-qr { width:78px; height:78px; background:#fff; padding:6px; border-radius:10px; border:1px solid #E4DCE4; display:grid; grid-template-columns:repeat(7,1fr); gap:2px; flex-shrink:0; }
     .id-qr span { display:block; border-radius:1px; }
-    .id-locked { background:#FFFFFF; border:1.5px solid rgba(122,12,24,0.3); border-radius:18px; padding:28px; text-align:center; }
+    .id-locked { background:#FFFFFF; border:1.5px solid rgba(194,24,91,0.3); border-radius:18px; padding:28px; text-align:center; }
     @media print {
       .topbar, .id-header, .id-footer-cta { display:none !important; }
       body { background:#fff !important; color:#000 !important; }
-      .id-card { box-shadow:none !important; border:2px solid #7A0C18 !important; break-inside:avoid; }
+      .id-card { box-shadow:none !important; border:2px solid #C2185B !important; break-inside:avoid; }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -64,7 +64,7 @@
       <div class="id-actions" id="idActions" style="display:none;">
         <button type="button" class="id-btn" onclick="window.print()">🖨️ Print ID Card</button>
         <button type="button" class="id-btn primary" id="downloadPdfBtn">⬇ Download PDF ID</button>
-        <a href="courses.html" class="id-btn" style="border-color:rgba(242,92,5,0.45);color:#D44B00;">📚 Choose Course →</a>
+        <a href="courses.html" class="id-btn" style="border-color:rgba(30,58,95,0.45);color:#162C49;">📚 Choose Course →</a>
       </div>
     </div>
 
@@ -104,17 +104,17 @@
 
           <div class="id-code-box">
             <div>
-              <div class="id-meta-lbl" style="color:#7A0C18;">UNIQUE ADMISSION ID</div>
+              <div class="id-meta-lbl" style="color:#C2185B;">UNIQUE ADMISSION ID</div>
               <div style="font-family:monospace;font-size:1rem;font-weight:800;color:#1D1715;margin-top:2px;" id="cardAdmId">—</div>
             </div>
-            <span style="font-size:.74rem;font-weight:800;color:#7A0C18;">✓ VERIFIED</span>
+            <span style="font-size:.74rem;font-weight:800;color:#C2185B;">✓ VERIFIED</span>
           </div>
         </div>
       </article>
 
       <!-- Back Card -->
       <article class="id-card">
-        <div class="id-card-top" style="background:linear-gradient(135deg,#7A0C18,#5E0812);color:#FFFFFF;border-bottom:3px solid #F25C05;">
+        <div class="id-card-top" style="background:linear-gradient(135deg,#C2185B,#9B1148);color:#FFFFFF;border-bottom:3px solid #1E3A5F;">
           <div>
             <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:.95rem;">INSTITUTION VERIFICATION &amp; COURSE ACCESS</div>
             <div style="font-size:.72rem;color:rgba(255,255,255,0.82);">Scan or quote Admission ID at Academy Desk</div>
@@ -129,8 +129,8 @@
               <div><strong>Valid Until:</strong> <span id="cardSubExpiry">—</span></div>
             </div>
           </div>
-          <div style="margin-top:18px;padding:12px 14px;border-radius:12px;background:#FAF7F2;border:1px solid #E6DDD2;font-size:.76rem;color:#6E615A;line-height:1.6;">
-            <strong style="color:#7A0C18;">Terms:</strong> This digital card grants restricted access only to your enrolled department and active paid course slabs. Daily test completion is required to unlock successive topics.
+          <div style="margin-top:18px;padding:12px 14px;border-radius:12px;background:#FAF8FA;border:1px solid #E4DCE4;font-size:.76rem;color:#6E615A;line-height:1.6;">
+            <strong style="color:#C2185B;">Terms:</strong> This digital card grants restricted access only to your enrolled department and active paid course slabs. Daily test completion is required to unlock successive topics.
           </div>
           <div class="id-footer-cta" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
             <a href="courses.html" class="id-btn primary" style="font-size:.8rem;padding:8px 14px;">Manage Course Plan</a>

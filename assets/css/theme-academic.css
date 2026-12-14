@@ -2,19 +2,19 @@
    Dr.AIMSS EDUCATIONAL ACADEMY — Minimalist Academic 2-Color Design System
    Inspired by Official Brand Identity (Educate | Train | Achieve)
 
-   Strict 2-Color Brand Palette on Warm Ivory Neutral Canvas:
-     • Primary Color 1 : Academy Maroon    (#7A0C18 / hover #5E0812)
-     • Accent  Color 2 : Saffron Orange    (#F25C05 / tint rgba(242,92,5,0.09))
-     • Neutral Canvas  : Warm Ivory Paper  (#FAF7F2) & Crisp White (#FFFFFF)
-     • Neutral Ink     : Deep Charcoal     (#1D1715) & Warm Muted (#5E524C)
+   Strict 2-Color Medium-Dark Academic Palette on Neutral Light Canvas:
+     • Primary Color 1 : Berry Rose Pink   (#C2185B / hover #9B1148)
+     • Accent  Color 2 : Oxford Navy       (#1E3A5F / hover #162C49)
+     • Neutral Canvas  : Clean Cool-Ivory  (#FAF8FA) & Crisp White (#FFFFFF)
+     • Neutral Ink     : Deep Charcoal     (#1D1715) & Muted Slate (#6E615A)
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg: #FAF7F2;
-  --bg-2: #F4EDE4;
+  --bg: #FAF8FA;
+  --bg-2: #F3EFF3;
   --surface: #FFFFFF;
-  --surface-2: #F7F2EB;
-  --surface-3: #EFE7DC;
+  --surface-2: #F5F1F5;
+  --surface-3: #EAE3EA;
 
   --ink: #1D1715;
   --fg: #1D1715;
@@ -24,41 +24,41 @@
   --muted: #6E615A;
   --muted-2: #8C7E76;
 
-  /* ── Brand Color 1: Academy Maroon ── */
-  --primary: #7A0C18;
-  --primary-hover: #5E0812;
-  --primary-soft: rgba(122, 12, 24, 0.08);
-  --primary-border: rgba(122, 12, 24, 0.22);
+  /* ── Brand Color 1: Berry Rose Pink (Medium-Dark) ── */
+  --primary: #C2185B;
+  --primary-hover: #9B1148;
+  --primary-soft: rgba(194, 24, 91, 0.08);
+  --primary-border: rgba(194, 24, 91, 0.22);
 
-  /* ── Brand Color 2: Saffron Orange ── */
-  --accent: #F25C05;
-  --accent-dim: #D44B00;
-  --accent-glow: rgba(242, 92, 5, 0.22);
-  --accent-gradient: linear-gradient(135deg, #7A0C18 0%, #9E1422 100%);
-  --accent-gradient-v: linear-gradient(180deg, #7A0C18 0%, #F25C05 100%);
+  /* ── Brand Color 2: Oxford Navy (Medium-Dark) ── */
+  --accent: #1E3A5F;
+  --accent-dim: #162C49;
+  --accent-glow: rgba(30, 58, 95, 0.22);
+  --accent-gradient: linear-gradient(135deg, #C2185B 0%, #C2185B 100%);
+  --accent-gradient-v: linear-gradient(180deg, #C2185B 0%, #1E3A5F 100%);
 
   /* Keep legacy variable aliases mapped strictly to the 2-color system */
-  --gold: #F25C05;
-  --gold-dim: #D44B00;
-  --gold-glow: rgba(242, 92, 5, 0.2);
-  --gold-gradient: linear-gradient(135deg, #F25C05 0%, #D44B00 100%);
-  --violet: #7A0C18;
-  --violet-gradient: linear-gradient(135deg, #7A0C18 0%, #5E0812 100%);
-  --red: #7A0C18;
-  --red-soft: rgba(122, 12, 24, 0.08);
-  --red-border: rgba(122, 12, 24, 0.24);
-  --tp-accent: #7A0C18;
+  --gold: #1E3A5F;
+  --gold-dim: #162C49;
+  --gold-glow: rgba(30, 58, 95, 0.2);
+  --gold-gradient: linear-gradient(135deg, #1E3A5F 0%, #162C49 100%);
+  --violet: #C2185B;
+  --violet-gradient: linear-gradient(135deg, #C2185B 0%, #9B1148 100%);
+  --red: #C2185B;
+  --red-soft: rgba(194, 24, 91, 0.08);
+  --red-border: rgba(194, 24, 91, 0.24);
+  --tp-accent: #C2185B;
 
   /* ── Structural Hairlines & Subtle Tinted Shadows ── */
-  --line: #E6DDD2;
-  --line-gold: rgba(242, 92, 5, 0.25);
-  --line-hard: rgba(122, 12, 24, 0.28);
-  --border: #E6DDD2;
-  --border-hover: rgba(122, 12, 24, 0.3);
+  --line: #E4DCE4;
+  --line-gold: rgba(30, 58, 95, 0.25);
+  --line-hard: rgba(194, 24, 91, 0.28);
+  --border: #E4DCE4;
+  --border-hover: rgba(194, 24, 91, 0.3);
   --glass-bg: #FFFFFF;
-  --shadow: 0 10px 30px rgba(122, 12, 24, 0.06), 0 1px 3px rgba(29, 23, 21, 0.05);
-  --shadow-gold: 0 10px 28px rgba(242, 92, 5, 0.12);
-  --glow-lg: 0 16px 40px rgba(122, 12, 24, 0.10);
+  --shadow: 0 10px 30px rgba(194, 24, 91, 0.06), 0 1px 3px rgba(29, 23, 21, 0.05);
+  --shadow-gold: 0 10px 28px rgba(30, 58, 95, 0.12);
+  --glow-lg: 0 16px 40px rgba(194, 24, 91, 0.10);
 
   --radius-lg: 16px;
   --radius-md: 12px;
@@ -95,7 +95,7 @@ h1, h2, h3, h4, h5 {
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   border-bottom: 2px solid var(--primary) !important;
-  box-shadow: 0 4px 20px rgba(122, 12, 24, 0.06) !important;
+  box-shadow: 0 4px 20px rgba(194, 24, 91, 0.06) !important;
 }
 
 .brand, .brand span, .topbar-brand-text {
@@ -110,7 +110,7 @@ h1, h2, h3, h4, h5 {
 
 .brand-logo, .topbar-brand img {
   border: 2px solid var(--primary) !important;
-  box-shadow: 0 2px 10px rgba(122, 12, 24, 0.14) !important;
+  box-shadow: 0 2px 10px rgba(194, 24, 91, 0.14) !important;
   filter: none !important;
 }
 
@@ -149,7 +149,7 @@ h1, h2, h3, h4, h5 {
   color: #FFFFFF !important;
   border: 1px solid var(--primary) !important;
   border-radius: 10px !important;
-  box-shadow: 0 4px 14px rgba(122, 12, 24, 0.18) !important;
+  box-shadow: 0 4px 14px rgba(194, 24, 91, 0.18) !important;
   font-weight: 700 !important;
   filter: none !important;
 }
@@ -158,7 +158,7 @@ h1, h2, h3, h4, h5 {
 .btn-primary:hover {
   background: var(--primary-hover) !important;
   border-color: var(--primary-hover) !important;
-  box-shadow: 0 8px 22px rgba(122, 12, 24, 0.24) !important;
+  box-shadow: 0 8px 22px rgba(194, 24, 91, 0.24) !important;
   transform: translateY(-1px);
   filter: none !important;
 }
@@ -182,23 +182,23 @@ h1, h2, h3, h4, h5 {
   background: var(--accent) !important;
   color: #FFFFFF !important;
   border: 1px solid var(--accent) !important;
-  box-shadow: 0 4px 14px rgba(242, 92, 5, 0.22) !important;
+  box-shadow: 0 4px 14px rgba(30, 58, 95, 0.22) !important;
 }
 
 .btn-gold:hover {
   background: var(--accent-dim) !important;
-  box-shadow: 0 8px 22px rgba(242, 92, 5, 0.28) !important;
+  box-shadow: 0 8px 22px rgba(30, 58, 95, 0.28) !important;
 }
 
 /* ── Hero Section & Cards (Editorial Warm Ivory + Clean White Cards) ── */
 .hero {
-  background: radial-gradient(circle at 82% 18%, rgba(242, 92, 5, 0.08), transparent 46%),
-              radial-gradient(circle at 12% 75%, rgba(122, 12, 24, 0.05), transparent 42%);
+  background: radial-gradient(circle at 82% 18%, rgba(30, 58, 95, 0.08), transparent 46%),
+              radial-gradient(circle at 12% 75%, rgba(194, 24, 91, 0.05), transparent 42%);
 }
 
 .eyebrow, .hero-eyebrow {
-  background: rgba(242, 92, 5, 0.10) !important;
-  border: 1px solid rgba(242, 92, 5, 0.30) !important;
+  background: rgba(30, 58, 95, 0.10) !important;
+  border: 1px solid rgba(30, 58, 95, 0.30) !important;
   color: var(--primary) !important;
   box-shadow: none !important;
 }
@@ -266,7 +266,7 @@ h1, h2, h3, h4, h5 {
 
 .card:hover, .exam-cat-card:hover, .gfg-card:hover, .role-card:hover, .crs-card:hover {
   border-color: var(--primary-border) !important;
-  box-shadow: 0 14px 34px rgba(122, 12, 24, 0.09) !important;
+  box-shadow: 0 14px 34px rgba(194, 24, 91, 0.09) !important;
 }
 
 /* ── Index Specific Sections (Dark blocks converted to Crisp Ivory / Maroon / Saffron) ── */
@@ -291,7 +291,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .stats-ring-wrap .ring-bg {
-  stroke: rgba(122, 12, 24, 0.12) !important;
+  stroke: rgba(194, 24, 91, 0.12) !important;
 }
 
 .ring-label span {
@@ -304,13 +304,13 @@ h1, h2, h3, h4, h5 {
 }
 
 .board-link-card.cbse {
-  background: linear-gradient(135deg, #7A0C18 0%, #5B0811 100%) !important;
-  border: 1px solid #7A0C18 !important;
+  background: linear-gradient(135deg, #C2185B 0%, #9B1148 100%) !important;
+  border: 1px solid #C2185B !important;
 }
 
 .board-link-card.sb {
-  background: linear-gradient(135deg, #F25C05 0%, #C94600 100%) !important;
-  border: 1px solid #F25C05 !important;
+  background: linear-gradient(135deg, #1E3A5F 0%, #162C49 100%) !important;
+  border: 1px solid #1E3A5F !important;
 }
 
 .board-link-card h3,
@@ -321,14 +321,14 @@ h1, h2, h3, h4, h5 {
 
 .board-link-card .cls-pill {
   background: #FFFFFF !important;
-  color: #7A0C18 !important;
+  color: #C2185B !important;
   border: 1px solid rgba(255, 255, 255, 0.75) !important;
   font-weight: 800 !important;
   box-shadow: 0 2px 6px rgba(29, 23, 21, 0.12) !important;
 }
 
 .board-link-card.sb .cls-pill {
-  color: #B34000 !important;
+  color: #162C49 !important;
 }
 
 /* ── Portal Sidebar & Admin Sidebar (Clean Academic White Rail) ── */
@@ -363,7 +363,7 @@ h1, h2, h3, h4, h5 {
   background: var(--primary) !important;
   color: #FFFFFF !important;
   border-color: var(--primary) !important;
-  box-shadow: 0 4px 12px rgba(122, 12, 24, 0.18) !important;
+  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.18) !important;
 }
 
 .portal-link.active svg,
@@ -383,13 +383,13 @@ input, select, textarea,
 .panel-search, .mcq-class-select, .modal-input {
   background: #FFFFFF !important;
   color: var(--ink) !important;
-  border: 1px solid #D9CEC2 !important;
+  border: 1px solid #D4C8D4 !important;
 }
 
 input:focus, select:focus, textarea:focus,
 .field:focus, .panel-search:focus, .mcq-class-select:focus {
   border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(122, 12, 24, 0.10) !important;
+  box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.10) !important;
 }
 
 label, .tp-label, .adm-field label {
@@ -405,11 +405,11 @@ label, .tp-label, .adm-field label {
 
 .data-table td, .tp-table td, .file-table td, .mcq-review-table td {
   color: var(--ink) !important;
-  border-bottom: 1px solid #EFE7DC !important;
+  border-bottom: 1px solid #EAE3EA !important;
 }
 
 .data-table tbody tr:hover, .tp-table tbody tr:hover {
-  background: #FAF5EE !important;
+  background: #F5F0F5 !important;
 }
 
 /* ── Pills, Tabs, Badges & Stat Values ── */
@@ -447,7 +447,7 @@ label, .tp-label, .adm-field label {
 }
 
 .inst-banner, .fee-summary {
-  background: linear-gradient(135deg, rgba(122, 12, 24, 0.05), rgba(242, 92, 5, 0.06)) !important;
+  background: linear-gradient(135deg, rgba(194, 24, 91, 0.05), rgba(30, 58, 95, 0.06)) !important;
   border: 1px solid var(--primary-border) !important;
 }
 
@@ -479,7 +479,7 @@ label, .tp-label, .adm-field label {
   background: var(--primary) !important;
   color: #FFFFFF !important;
   border: 2px solid #FFFFFF !important;
-  box-shadow: 0 10px 28px rgba(122, 12, 24, 0.35) !important;
+  box-shadow: 0 10px 28px rgba(194, 24, 91, 0.35) !important;
 }
 
 .chat-panel {
@@ -539,7 +539,7 @@ label, .tp-label, .adm-field label {
 }
 
 .footer a {
-  color: #FFE4D1 !important;
+  color: #FCE4EC !important;
 }
 
 /* ── Hide legacy dark-mode toggle if still shown or ensure readable light theme ── */
@@ -556,7 +556,7 @@ body.dark {
 }
 
 .id-card-top {
-  background: linear-gradient(135deg, #7A0C18 0%, #9E1422 100%) !important;
+  background: linear-gradient(135deg, #C2185B 0%, #C2185B 100%) !important;
   color: #FFFFFF !important;
 }
 
@@ -601,7 +601,7 @@ body.dark {
 .login-card, .portal-card {
   background: #FFFFFF !important;
   border: 1px solid var(--line) !important;
-  box-shadow: 0 20px 50px rgba(122, 12, 24, 0.08) !important;
+  box-shadow: 0 20px 50px rgba(194, 24, 91, 0.08) !important;
   color: var(--ink) !important;
 }
 
@@ -637,7 +637,7 @@ body.dark {
 .auth-tab.active {
   background: var(--primary) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(122, 12, 24, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.2) !important;
 }
 
 .login-field-label {
@@ -646,14 +646,14 @@ body.dark {
 
 .login-field {
   background: #FFFFFF !important;
-  border: 1px solid #D9CEC2 !important;
+  border: 1px solid #D4C8D4 !important;
   color: var(--ink) !important;
 }
 
 .login-field:focus {
   border-color: var(--primary) !important;
   background: #FFFFFF !important;
-  box-shadow: 0 0 0 3px rgba(122, 12, 24, 0.10) !important;
+  box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.10) !important;
 }
 
 .login-field option {
@@ -664,7 +664,7 @@ body.dark {
 .login-btn {
   background: var(--primary) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 8px 20px rgba(122, 12, 24, 0.22) !important;
+  box-shadow: 0 8px 20px rgba(194, 24, 91, 0.22) !important;
 }
 
 .login-btn:hover:not(:disabled) {
@@ -672,8 +672,8 @@ body.dark {
 }
 
 .inst-hint {
-  background: rgba(242, 92, 5, 0.08) !important;
-  border: 1px solid rgba(242, 92, 5, 0.24) !important;
+  background: rgba(30, 58, 95, 0.08) !important;
+  border: 1px solid rgba(30, 58, 95, 0.24) !important;
   color: var(--primary) !important;
 }
 
@@ -817,7 +817,7 @@ body.dark {
 .cp-input-group select,
 .cp-rag-select {
   background: var(--bg) !important;
-  border: 1px solid #D9CEC2 !important;
+  border: 1px solid #D4C8D4 !important;
 }
 
 .cp-input-group select option,
@@ -868,7 +868,7 @@ body.dark {
 
 .admin-sidebar .nav-item.active .nav-badge {
   background: #FFFFFF !important;
-  color: #7A0C18 !important;
+  color: #C2185B !important;
 }
 
 .msg.bot .ai-msg-md,
@@ -924,8 +924,8 @@ body.dark {
 
 .mobile-nav-links a.mobile-nav-tile-logout {
   background: #FEF2F2 !important;
-  border-color: rgba(122, 12, 24, 0.25) !important;
-  color: #7A0C18 !important;
+  border-color: rgba(194, 24, 91, 0.25) !important;
+  color: #C2185B !important;
 }
 
 /* ── MCQ Feedback & Catalog Filters Contrast Fix ── */
@@ -937,20 +937,20 @@ body.dark {
 }
 
 .mcq-correct-card {
-  border: 2px solid #7A0C18 !important;
+  border: 2px solid #C2185B !important;
 }
 
 .mcq-wrong-card {
-  border: 2px solid #F25C05 !important;
+  border: 2px solid #1E3A5F !important;
 }
 
 .mcq-correct-text {
-  color: #7A0C18 !important;
+  color: #C2185B !important;
   text-shadow: none !important;
 }
 
 .mcq-wrong-text {
-  color: #B44300 !important;
+  color: #162C49 !important;
   text-shadow: none !important;
 }
 
@@ -982,7 +982,7 @@ body.dark {
 [style*="color: #ffd700"],
 [style*="color:#fde68a"],
 [style*="color: #fde68a"] {
-  color: #B44300 !important;
+  color: #162C49 !important;
 }
 
 [style*="color:#f87171"],
@@ -995,7 +995,7 @@ body.dark {
 /* Exception: keep warm cream/gold text crisp inside the dark maroon footer & ID top bar */
 .footer [style*="color:#"],
 .id-card-top [style*="color:#"] {
-  color: #FFE4D1 !important;
+  color: #FCE4EC !important;
 }
 
 /* Ensure subtle warm accents for highlights instead of neon cyan/purple */
@@ -1006,9 +1006,9 @@ body.dark {
 }
 
 .badge-team, .badge-indiv {
-  background: rgba(242, 92, 5, 0.10) !important;
-  color: #C94600 !important;
-  border: 1px solid rgba(242, 92, 5, 0.25) !important;
+  background: rgba(30, 58, 95, 0.10) !important;
+  color: #162C49 !important;
+  border: 1px solid rgba(30, 58, 95, 0.25) !important;
 }
 
 .badge-fail {
@@ -1018,9 +1018,9 @@ body.dark {
 }
 
 .price-save, .tier-tag {
-  background: rgba(242, 92, 5, 0.12) !important;
-  color: #C94600 !important;
-  border: 1px solid rgba(242, 92, 5, 0.28) !important;
+  background: rgba(30, 58, 95, 0.12) !important;
+  color: #162C49 !important;
+  border: 1px solid rgba(30, 58, 95, 0.28) !important;
 }
 
 /* ── AI Settings & RAG Upload Standalone Headers ── */

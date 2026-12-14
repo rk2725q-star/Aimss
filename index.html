@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Dr.AIMSS EDUCATIONAL ACADEMY | NEET Coaching Excellence</title>
-  <meta name="description" content="Dr.AIMSS Educational Academy – 25+ years of legacy, 1500+ future doctors mentored, 99% pass rate. World-class NEET coaching for Class 6 to 12."/>
+  <title>Dr.AIMSS EDUCATIONAL ACADEMY | Competitive, School &amp; College Programs</title>
+  <meta name="description" content="Dr.AIMSS Educational Academy provides world-class Competitive Exams training (NEET, JEE, TNPSC, UPSC, NDA, MNS, CLAT, GATE, Banking, Railway, Police, CA, CMA, CS), School Education (6th–12th State Board &amp; CBSE), and College Education Programs."/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -114,6 +114,25 @@
 
     /* ── Eyebrow override for Competitive section ── */
     #competitive-programs .eyebrow{background:rgba(242,92,5,0.09);border-color:rgba(242,92,5,0.25);color:#D44B00;box-shadow:none;}
+
+    /* ── Academic Pillars (Asymmetric Showcase) ── */
+    .pillars-section{padding:36px 0 48px;}
+    .pillars-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:stretch;}
+    .pillars-stack{display:flex;flex-direction:column;gap:20px;}
+    .pillar-card{background:#FFFFFF;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 28px rgba(122,12,24,0.06);position:relative;overflow:hidden;}
+    .pillar-card.primary{border-top:4px solid #7A0C18;}
+    .pillar-card.accent{border-top:4px solid #F25C05;}
+    .pillar-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:rgba(122,12,24,0.08);color:#7A0C18;border:1px solid rgba(122,12,24,0.2);}
+    .pillar-card.accent .pillar-tag{background:rgba(242,92,5,0.10);color:#B34000;border-color:rgba(242,92,5,0.28);}
+    .pillar-card h3{margin:0;font-size:1.32rem;font-weight:800;color:#1D1715;line-height:1.25;}
+    .pillar-card p{margin:0;font-size:.94rem;color:var(--text-muted);line-height:1.65;max-width:65ch;}
+    .pillar-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+    .pillar-chip{background:#FAF7F2;color:#7A0C18;border:1px solid #E6DDD2;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:800;letter-spacing:.02em;transition:all .2s;}
+    .pillar-chip:hover{background:#7A0C18;color:#FFFFFF;border-color:#7A0C18;}
+    .pillar-card.accent .pillar-chip{color:#9A3400;}
+    .pillar-card.accent .pillar-chip:hover{background:#F25C05;color:#FFFFFF;border-color:#F25C05;}
+    .pillar-footer{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    @media(max-width:860px){.pillars-grid{grid-template-columns:1fr;}}
 
     /* ── Free Resources Mega Menu ── */
     .nav-mega-wrap{position:relative;}
@@ -505,7 +524,7 @@
 
                 <!-- Stateboard Section -->
                 <div>
-                  <div class="fv-section-title" style="color:#10b981; border-color:rgba(16,185,129,0.2);">📚 Stateboard (Class 6 - 12)</div>
+                  <div class="fv-section-title" style="color:#7A0C18; border-color:rgba(122,12,24,0.2);">📚 Stateboard (Class 6 - 12)</div>
                   <div class="fv-grid" style="grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 0;">
                     
                     <div class="fv-col">
@@ -571,20 +590,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="reveal">
-          <span class="eyebrow">Educate | Train | Achieve · Class 1–12, CBSE, ICSE, JEE &amp; NEET</span>
-          <h1>Empowering the Next Generation of Medical Professionals</h1>
-          <p>Dr.AIMSS EDUCATIONAL ACADEMY provides world-class NEET coaching, combining expert faculty, rigorous testing, and comprehensive study materials from Class 6 to 12.</p>
+          <span class="eyebrow">Educate | Train | Achieve · Competitive · School (6th–12th) · College</span>
+          <h1>World-Class Competitive, School &amp; College Education</h1>
+          <p>Dr. AIMSS Educational Academy provides world-class training programs across all Competitive Exams (NEET, JEE, TNPSC, UPSC, NDA, MNS, CLAT, GATE, Banking, Railway, Police, CA, CMA, CS), School Education (6th to 12th State Board &amp; CBSE), and College Education Programs.</p>
           <div class="hero-actions">
-            <a class="btn" href="#programs">Explore Programs</a>
-            <a class="btn btn-soft" href="login.html">Student &amp; Teacher Portal</a>
+            <a class="btn" href="#programs-pillars">Explore All Programs</a>
+            <a class="btn btn-soft" href="admission.html">Apply for Admission</a>
           </div>
         </div>
         <aside class="glass hero-panel reveal">
-          <h3>Upcoming Assessments</h3>
-          <div class="panel-item"><span>NEET Mock Exam</span><strong>Saturday</strong></div>
-          <div class="panel-item"><span>Class 12 Physics Test</span><strong>Monday</strong></div>
-          <div class="panel-item"><span>Biology Revision</span><strong>Wednesday</strong></div>
-          <div class="panel-item"><span>Doubt Clearing</span><strong>Daily</strong></div>
+          <h3>Three Academic Wings</h3>
+          <div class="panel-item"><span>Competitive Exams</span><strong>14+ Tracks</strong></div>
+          <div class="panel-item"><span>School Education</span><strong>6th–12th CBSE &amp; SB</strong></div>
+          <div class="panel-item"><span>College Programs</span><strong>MBBS · Engg · AI · Law</strong></div>
+          <div class="panel-item"><span>Doubt &amp; Testing</span><strong>Daily AI + Tests</strong></div>
         </aside>
       </div>
 
@@ -594,6 +613,78 @@
         <div class="metric-card"><h3 data-count="99" data-suffix="%">0</h3><p>Pass Rate</p></div>
         <div class="metric-card"><h3 data-count="300" data-suffix="+">0</h3><p>Top Percentile Rankers</p></div>
         <div class="metric-card"><h3 data-count="24" data-suffix="/7">0</h3><p>Academic Support</p></div>
+      </div>
+    </section>
+
+    <!-- ── ACADEMIC PROGRAMS OVERVIEW (COMPETITIVE · SCHOOL · COLLEGE) ── -->
+    <section id="programs-pillars" class="pillars-section">
+      <div class="container">
+        <div class="section-title reveal" style="margin-bottom:28px;">
+          <h2>Programs Offered at Dr. AIMSS Educational Academy</h2>
+          <p>Structured coaching and academic mentorship from school foundations to national competitive exams and professional college degrees.</p>
+        </div>
+        <div class="pillars-grid reveal">
+          <!-- Primary Featured Card: Competitive Exams -->
+          <article class="pillar-card primary">
+            <span class="pillar-tag">Wing 01 · Competitive Exams</span>
+            <h3>All Competitive Exams Training Programs</h3>
+            <p>Dr. AIMSS Educational Academy provides world-class training programs across medical, engineering, civil services, defence, banking, law, and finance examinations.</p>
+            <div class="pillar-chips">
+              <span class="pillar-chip">NEET</span>
+              <span class="pillar-chip">JEE</span>
+              <span class="pillar-chip">TNPSC</span>
+              <span class="pillar-chip">UPSC</span>
+              <span class="pillar-chip">NDA</span>
+              <span class="pillar-chip">MNS</span>
+              <span class="pillar-chip">CLAT</span>
+              <span class="pillar-chip">GATE</span>
+              <span class="pillar-chip">BANKING</span>
+              <span class="pillar-chip">RAILWAY</span>
+              <span class="pillar-chip">POLICE</span>
+              <span class="pillar-chip">CA</span>
+              <span class="pillar-chip">CMA</span>
+              <span class="pillar-chip">CS</span>
+            </div>
+            <div class="pillar-footer">
+              <a class="btn" href="admission.html">Enroll in Exam Coaching →</a>
+              <a class="btn btn-soft" href="#competitive-programs">View Batches</a>
+            </div>
+          </article>
+
+          <!-- Right Column: School + College Programs -->
+          <div class="pillars-stack">
+            <article class="pillar-card accent">
+              <span class="pillar-tag">Wing 02 · School Education</span>
+              <h3>School Education Program (6th to 12th)</h3>
+              <p>Dedicated academic coaching with daily learning schedules and slab-based tests for State Board and CBSE students.</p>
+              <div class="pillar-chips">
+                <span class="pillar-chip">6th – 12th State Board</span>
+                <span class="pillar-chip">6th – 12th CBSE</span>
+              </div>
+              <div class="pillar-footer">
+                <a class="btn btn-gold" href="courses.html">Explore School Plans →</a>
+              </div>
+            </article>
+
+            <article class="pillar-card primary">
+              <span class="pillar-tag">Wing 03 · College Education</span>
+              <h3>College Education Program</h3>
+              <p>Specialized guidance and academic support for undergraduate &amp; professional degree aspirants and scholars.</p>
+              <div class="pillar-chips">
+                <span class="pillar-chip">MBBS</span>
+                <span class="pillar-chip">Engineering</span>
+                <span class="pillar-chip">Nursing</span>
+                <span class="pillar-chip">AI</span>
+                <span class="pillar-chip">LAW</span>
+                <span class="pillar-chip">Agricultural</span>
+                <span class="pillar-chip">Veterinary Science</span>
+              </div>
+              <div class="pillar-footer">
+                <a class="btn btn-soft" href="admission.html">Register / Enquire →</a>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 

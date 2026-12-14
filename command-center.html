@@ -188,7 +188,7 @@
     }
     .upload-queue li:last-child { border-bottom: none; }
     .upload-queue .uq-icon { font-size: 1rem; flex-shrink: 0; }
-    .upload-queue .uq-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-weight: 500; }
+    .upload-queue .uq-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1D1715; font-weight: 500; }
     .upload-queue .uq-size { font-size: .7rem; color: var(--muted); flex-shrink: 0; }
     .upload-queue .uq-state { font-size: .7rem; font-weight: 700; flex-shrink: 0; min-width: 70px; text-align: right; }
     .upload-queue .uq-state.queued  { color: var(--muted); }
@@ -475,6 +475,7 @@
       .move-folder-list { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=1" />
 </head>
 <body>
   <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
@@ -760,25 +761,25 @@
             <span id="aiIndexStatus">🧠 Indexing for AI…</span>
             <span id="aiIndexPct">0%</span>
           </div>
-          <div class="upload-progress-bar"><div class="upload-progress-fill" id="aiIndexFill" style="width:0%;background:linear-gradient(90deg,#00e5cc,#7b61ff);"></div></div>
+          <div class="upload-progress-bar"><div class="upload-progress-fill" id="aiIndexFill" style="width:0%;background:linear-gradient(90deg,#7A0C18,#F25C05);"></div></div>
         </div>
       </div>
 
       <!-- ══════════════ AI KNOWLEDGE BASE (RAG) ══════════════ -->
       <div class="glass card" id="ragCard" style="padding:24px;margin-top:18px;margin-bottom:18px;display:none;">
         <!-- Gradient top border -->
-        <div style="position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#00e5cc,#7b61ff);pointer-events:none;"></div>
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#7A0C18,#F25C05);pointer-events:none;"></div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#00e5cc22,#7b61ff22);border:1px solid rgba(0,229,204,0.3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🧠</div>
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(122,12,24,0.08);border:1px solid rgba(122,12,24,0.22);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🧠</div>
             <div>
               <h2 style="margin:0;font-size:1.05rem;">AI Knowledge Base</h2>
               <p style="margin:0;color:var(--muted);font-size:.76rem;">Index this material so the AI assistant can answer student questions from it</p>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span id="ragIndexedBadge" style="padding:4px 12px;border-radius:999px;background:rgba(0,229,204,0.1);border:1px solid rgba(0,229,204,0.25);color:var(--accent);font-size:.74rem;font-weight:700;">— docs indexed</span>
+            <span id="ragIndexedBadge" style="padding:4px 12px;border-radius:999px;background:rgba(122,12,24,0.08);border:1px solid rgba(122,12,24,0.22);color:#7A0C18;font-size:.74rem;font-weight:700;">— docs indexed</span>
             <a href="rag-upload.html" target="_blank" class="tool-btn" style="white-space:nowrap;">↗ Full RAG Manager</a>
           </div>
         </div>
@@ -847,7 +848,7 @@
             </div>
 
             <!-- Action button -->
-            <button id="ragIndexBtn" disabled style="width:100%;padding:11px 18px;border:none;border-radius:10px;background:linear-gradient(135deg,#00e5cc,#7b61ff);color:#000;font:700 .88rem 'Outfit',sans-serif;cursor:pointer;opacity:.45;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;">
+            <button id="ragIndexBtn" disabled style="width:100%;padding:11px 18px;border:none;border-radius:10px;background:#7A0C18;color:#FFFFFF;font:700 .88rem 'Outfit',sans-serif;cursor:pointer;opacity:.45;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               Index for AI Assistant
             </button>
@@ -1365,7 +1366,7 @@
                 <div style="flex:1;min-width:0;">
                   <div style="font-weight:700;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${doc.title}">${doc.title}</div>
                   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
-                    ${doc.subject ? `<span style="padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:rgba(123,97,255,.12);color:#a78bfa;border:1px solid rgba(123,97,255,.25);">${doc.subject}</span>` : ''}
+                    ${doc.subject ? `<span style="padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:rgba(242,92,5,.10);color:#D44B00;border:1px solid rgba(242,92,5,.25);">${doc.subject}</span>` : ''}
                     <span style="padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:rgba(0,229,204,.08);color:var(--accent);border:1px solid rgba(0,229,204,.2);">${chunks} chunk${chunks!==1?'s':''}</span>
                     ${date ? `<span style="font-size:.65rem;color:var(--muted);align-self:center;">${date}</span>` : ''}
                   </div>
@@ -2418,7 +2419,7 @@
             </select>
             <div style="display:flex;gap:10px;">
               <button id="aiPickCancel" style="flex:1;padding:10px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font:600 .88rem 'Outfit',sans-serif;">Cancel</button>
-              <button id="aiPickConfirm" style="flex:1;padding:10px;border-radius:9px;border:none;background:linear-gradient(135deg,#00e5cc,#7b61ff);color:#000;cursor:pointer;font:700 .88rem 'Outfit',sans-serif;">🧠 Index Now</button>
+              <button id="aiPickConfirm" style="flex:1;padding:10px;border-radius:9px;border:none;background:#7A0C18;color:#FFFFFF;cursor:pointer;font:700 .88rem 'Outfit',sans-serif;">🧠 Index Now</button>
             </div>
           </div>`;
         document.body.appendChild(overlay);
@@ -2446,7 +2447,7 @@
           <span class="ai-toast-pct" style="font-size:.74rem;font-weight:700;color:var(--accent);">0%</span>
         </div>
         <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
-          <div class="ai-toast-fill" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00e5cc,#7b61ff);transition:width .4s;"></div>
+          <div class="ai-toast-fill" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#7A0C18,#F25C05);transition:width .4s;"></div>
         </div>`;
       return div;
     }

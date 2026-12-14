@@ -49,27 +49,13 @@ function initThemeToggle() {
   const body = document.body;
   const btns = document.querySelectorAll('[data-theme-toggle]');
 
-  const applyTheme = (mode) => {
-    if (mode === 'dark') body.classList.add('dark'); else body.classList.remove('dark');
-    btns.forEach((btn) => {
-      btn.textContent = body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
-    });
+  const applyTheme = () => {
+    body.classList.remove('dark');
+    btns.forEach((btn) => { btn.style.display = 'none'; });
   };
 
-  const saved = localStorage.getItem(key);
-  if (saved === 'light' || saved === 'dark') {
-    applyTheme(saved);
-  } else {
-    applyTheme('light');
-  }
-
-  btns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = body.classList.contains('dark') ? 'light' : 'dark';
-      applyTheme(next);
-      localStorage.setItem(key, next);
-    });
-  });
+  localStorage.setItem(key, 'light');
+  applyTheme();
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -294,7 +280,7 @@ const CHAT_MODES = {
 
   general: {
 
-    key: 'general', label: 'General', icon: '🎓', color: '#a78bfa',
+    key: 'general', label: 'General', icon: '🎓', color: '#7A0C18',
     placeholder: 'Ask anything about NEET, CBSE, Matric…',
     maxTokens: 4096,
     welcome: "Hi! I'm Dr.AIMSS AI. Click a mode chip below or ask me anything! 🎓",
@@ -363,7 +349,7 @@ FORMAT RULES:
 
   /* ── RAG NOTES MODE: answers grounded in uploaded class notes ── */
   notes: {
-    key: 'notes', label: 'My Notes', icon: '📚', color: '#00e5cc',
+    key: 'notes', label: 'My Notes', icon: '📚', color: '#F25C05',
     placeholder: 'Ask a doubt about your class notes (e.g. "Explain Newton\'s 3rd Law from my notes")…',
     maxTokens: 4096,
     welcome: '📚 Notes Mode! I will answer your doubts using the actual class notes your teacher uploaded. Select your Class and Subject first, then ask any question!',
@@ -538,8 +524,8 @@ function initFloatingChat() {
     if (instId)   filters.institution_id = instId;
     const hasCtx = await window.RAGEngine.hasRAGContext(filters).catch(() => false);
     ragStatusLine.innerHTML = hasCtx
-      ? `<span style="color:#00e5cc">✅ Notes available — AI will use your class material</span>`
-      : `<span style="color:#f59e0b">⚠️ No notes found for these filters. <a href="rag-upload.html" target="_blank" style="color:var(--accent)">Upload notes &rarr;</a></span>`;
+      ? `<span style="color:#7A0C18">✅ Notes available — AI will use your class material</span>`
+      : `<span style="color:#D44B00">⚠️ No notes found for these filters. <a href="rag-upload.html" target="_blank" style="color:var(--accent)">Upload notes &rarr;</a></span>`;
   };
 
   const applyMode = (modeKey) => {
@@ -1101,7 +1087,7 @@ Requirements:
               <option value="cbse">CBSE</option>
               <option value="tnpsc">TNPSC</option>
             </select>
-            <button id="mcqChatUploadBtn" style="background:linear-gradient(135deg,#4ade80,#16a34a);border:none;border-radius:8px;padding:6px 14px;color:#000;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;">📤 Upload to Class</button>
+            <button id="mcqChatUploadBtn" style="background:#7A0C18;border:none;border-radius:8px;padding:6px 14px;color:#FFFFFF;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;">📤 Upload to Class</button>
             <span id="mcqChatUploadStatus" style="font-size:.78rem;color:var(--accent);"></span>
           `;
           uploadRow.querySelector('#mcqChatUploadBtn').addEventListener('click', () => {
@@ -1121,7 +1107,7 @@ Requirements:
             const finalClassId = board ? `${classId}-${board}` : classId;
             saveMcqBank(finalClassId, `${topicGuess} — ${finalClassId.toUpperCase().replace('-',' ')}`, qs);
             renderMcqBankManager && renderMcqBankManager();
-            statusEl.innerHTML = `<span style="color:#4ade80">✅ Published ${qs.length} Qs!</span>`;
+            statusEl.innerHTML = `<span style="color:#7A0C18">✅ Published ${qs.length} Qs!</span>`;
             showMcqToast && showMcqToast(`✅ ${qs.length} MCQs published to ${finalClassId.toUpperCase().replace('-',' ')}`);
           });
           bubble.appendChild(uploadRow);
@@ -1650,7 +1636,7 @@ Keep it concise and exam oriented.`;
 
 /** Spawn floating confetti particles */
 function spawnConfetti(count) {
-  const colors = ['#4ade80','#00e5cc','#f59e0b','#a78bfa','#fb923c','#67e8f9','#fde68a'];
+  const colors = ['#7A0C18','#F25C05','#9E1B2A','#FF7B29','#5E0812','#D44B00'];
   for (let i = 0; i < count; i++) {
     const p = document.createElement('div');
     p.className = 'mcq-confetti-piece';
@@ -2166,10 +2152,10 @@ function renderMcqBankManager() {
     return;
   }
   const classColors = {
-    '6': '#06b6d4', '7': '#8b5cf6', '8': '#f59e0b', '9': '#10b981', '10': '#ef4444',
-    '11': '#00e5cc', '12': '#ffd700', 'neet': '#f97316', 'jee': '#a78bfa',
-    'ncert': '#ec4899', 'nda': '#34d399', 'upsc': '#3b82f6', 'tnpsc': '#fb7185', 'tnspc': '#fb7185',
-    'cute': '#6366f1', 'programming': '#10b981'
+    '6': '#7A0C18', '7': '#F25C05', '8': '#7A0C18', '9': '#F25C05', '10': '#7A0C18',
+    '11': '#7A0C18', '12': '#F25C05', 'neet': '#7A0C18', 'jee': '#F25C05',
+    'ncert': '#7A0C18', 'nda': '#F25C05', 'upsc': '#7A0C18', 'tnpsc': '#F25C05', 'tnspc': '#F25C05',
+    'cute': '#7A0C18', 'programming': '#F25C05'
   };
   wrap.innerHTML = `
     <table class="file-table" style="margin-top:4px">
@@ -2181,7 +2167,7 @@ function renderMcqBankManager() {
           <tr>
             <td><div class="file-name-cell"><span style="font-size:1.1rem">📝</span><span class="file-name-text" title="${b.title}">${b.title}</span></div></td>
             <td>
-              <span style="background:${classColors[b.classId.split('-')[0]]||'#00e5cc'}22;border:1px solid ${classColors[b.classId.split('-')[0]]||'#00e5cc'}44;color:${classColors[b.classId.split('-')[0]]||'#00e5cc'};padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:800">
+              <span style="background:${classColors[b.classId.split('-')[0]]||'#7A0C18'}18;border:1px solid ${classColors[b.classId.split('-')[0]]||'#7A0C18'}44;color:${classColors[b.classId.split('-')[0]]||'#7A0C18'};padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:800">
                 ${isNaN(b.classId.split('-')[0]) ? b.classId.toUpperCase() : 'Class ' + b.classId.toUpperCase().replace('-',' ')}
               </span>
             </td>
@@ -2202,7 +2188,7 @@ function showMcqToast(msg) {
   if (!toast) {
     toast = document.createElement('div');
     toast.id = 'mcqToast';
-    toast.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(60px);background:linear-gradient(135deg,#080810,#0d0d18);border:1px solid var(--line-hard);border-radius:12px;padding:12px 22px;font-size:.88rem;font-weight:700;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,0.8);z-index:99999;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;white-space:nowrap';
+    toast.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(60px);background:#FFFFFF;border:1.5px solid #7A0C18;border-radius:12px;padding:12px 22px;font-size:.88rem;font-weight:700;color:#1D1715;box-shadow:0 16px 40px rgba(122,12,24,0.14);z-index:99999;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;white-space:nowrap';
     document.body.appendChild(toast);
   }
   toast.textContent = msg;

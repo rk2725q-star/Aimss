@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #030307;
-      --surface: rgba(13, 13, 24, 0.7);
-      --surface-card: rgba(20, 20, 35, 0.5);
-      --line: rgba(0, 229, 204, 0.15);
-      --line-glow: rgba(0, 229, 204, 0.3);
-      --accent: #00e5cc;
-      --accent-gradient: linear-gradient(135deg, #00e5cc, #7b61ff);
-      --ink: #ffffff;
-      --muted: #a0aec0;
-      --muted-dark: #4a5568;
-      --success: #10b981;
-      --error: #ef4444;
-      --warning: #f59e0b;
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-card: #FFFFFF;
+      --line: #E6DDD2;
+      --line-glow: rgba(122, 12, 24, 0.28);
+      --accent: #7A0C18;
+      --accent-gradient: linear-gradient(135deg, #7A0C18, #F25C05);
+      --ink: #1D1715;
+      --muted: #6E615A;
+      --muted-dark: #4E433E;
+      --success: #7A0C18;
+      --error: #7A0C18;
+      --warning: #F25C05;
       --radius: 20px;
       --radius-sm: 10px;
     }
@@ -38,10 +38,6 @@
       font-family: 'Outfit', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(0, 229, 204, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(123, 97, 255, 0.08) 0%, transparent 50%);
-      background-attachment: fixed;
       display: flex;
       flex-direction: column;
     }
@@ -177,11 +173,11 @@
 
     select {
       width: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--line);
+      background: #FFFFFF;
+      border: 1px solid #D9CEC2;
       border-radius: var(--radius-sm);
       padding: 12px 16px;
-      color: #fff;
+      color: var(--ink);
       font-size: 0.9rem;
       font-family: inherit;
       outline: none;
@@ -191,18 +187,18 @@
 
     select:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 10px rgba(0, 229, 204, 0.25);
+      box-shadow: 0 0 0 3px rgba(122, 12, 24, 0.12);
     }
 
     select option {
-      background: #0a0a14;
-      color: #fff;
+      background: #FFFFFF;
+      color: var(--ink);
       padding: 12px;
     }
 
     .btn-action {
-      background: var(--accent-gradient);
-      color: #000;
+      background: #7A0C18;
+      color: #FFFFFF;
       border: none;
       border-radius: var(--radius-sm);
       padding: 12px 20px;
@@ -220,20 +216,21 @@
     }
 
     .btn-action:hover {
-      box-shadow: 0 0 20px rgba(0, 229, 204, 0.4);
+      background: #5E0812;
+      box-shadow: 0 8px 20px rgba(122, 12, 24, 0.22);
       transform: translateY(-1.5px);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--line);
-      color: #fff;
+      background: #FAF7F2;
+      border: 1px solid #D9CEC2;
+      color: #7A0C18;
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: #F4EDE4;
       border-color: var(--accent);
-      color: var(--accent);
+      color: #5E0812;
     }
 
     .status-msg {
@@ -313,13 +310,13 @@
 
     .meter-fill-prompt {
       height: 100%;
-      background: #7b61ff;
+      background: #7A0C18;
       transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .meter-fill-comp {
       height: 100%;
-      background: #00e5cc;
+      background: #F25C05;
       transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -341,8 +338,8 @@
       height: 8px;
       border-radius: 50%;
     }
-    .legend-dot.prompt { background: #7b61ff; }
-    .legend-dot.comp { background: #00e5cc; }
+    .legend-dot.prompt { background: #7A0C18; }
+    .legend-dot.comp { background: #F25C05; }
 
     .usage-footer {
       display: flex;
@@ -482,11 +479,11 @@
       transform: scale(0.94); transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
     }
     .pwd-overlay.open .pwd-modal { transform: scale(1); }
-    .pwd-modal h3 { font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .pwd-modal h3 { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .pwd-modal p  { font-size: 0.83rem; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
     .pwd-input {
-      width: 100%; background: rgba(0,0,0,0.5); border: 1px solid rgba(239,68,68,0.3);
-      border-radius: 10px; padding: 12px 16px; color: #fff; font: 700 1.1rem 'Outfit',sans-serif;
+      width: 100%; background: #FFFFFF; border: 1px solid #D9CEC2;
+      border-radius: 10px; padding: 12px 16px; color: var(--ink); font: 700 1.1rem 'Outfit',sans-serif;
       letter-spacing: 0.3em; text-align: center; outline: none; font-family: inherit;
       transition: border-color 0.2s;
     }
@@ -498,22 +495,23 @@
     .pwd-error { font-size: 0.78rem; color: var(--error); font-weight: 700; min-height: 18px; margin-top: 8px; text-align: center; }
     .pwd-actions { display: flex; gap: 10px; margin-top: 18px; }
     .pwd-actions button { flex: 1; padding: 10px; border-radius: 8px; font: 700 0.85rem 'Outfit',sans-serif; cursor: pointer; transition: all 0.2s; }
-    .pwd-cancel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--muted); }
-    .pwd-cancel:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    .pwd-confirm { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: var(--error); }
-    .pwd-confirm:hover { background: var(--error); color: #fff; }
+    .pwd-cancel { background: #FAF7F2; border: 1px solid #E6DDD2; color: var(--muted); }
+    .pwd-cancel:hover { background: #F4EDE4; color: var(--ink); }
+    .pwd-confirm { background: rgba(122,12,24,0.1); border: 1px solid rgba(122,12,24,0.3); color: #7A0C18; }
+    .pwd-confirm:hover { background: #7A0C18; color: #FFFFFF; }
 
     .model-info-box {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: #FAF7F2;
+      border: 1px solid #E6DDD2;
       border-radius: var(--radius-sm);
       padding: 16px;
       font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.5;
     }
-    .model-info-box strong { color: #fff; }
+    .model-info-box strong { color: var(--ink); }
   </style>
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=1" />
 </head>
 <body>
   <div class="container">
@@ -559,7 +557,7 @@
 
         <!-- Gemini Pro Provider Section -->
         <div class="provider-config-group">
-          <h3 style="font-size: 1rem; color: #7b61ff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <h3 style="font-size: 1rem; color: #7A0C18; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
             <span>🧠</span> Gemini Pro Provider Models
           </h3>
           <div class="input-section" style="margin-bottom: 12px;">
@@ -596,7 +594,7 @@
             <button id="scopeMine" class="active" onclick="setScope('mine')">👤 My Usage</button>
             <button id="scopeAll" onclick="setScope('all')">🌐 All Users</button>
           </div>
-          <span id="allUsersBadge" style="display:none;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,229,204,0.1);border:1px solid rgba(0,229,204,0.25);color:#00e5cc;">👥 <span id="uniqueUsersCount">0</span> users</span>
+          <span id="allUsersBadge" style="display:none;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(122,12,24,0.08);border:1px solid rgba(122,12,24,0.25);color:#7A0C18;">👥 <span id="uniqueUsersCount">0</span> users</span>
         </div>
 
         <!-- View toggle -->

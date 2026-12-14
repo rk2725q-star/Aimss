@@ -45,7 +45,7 @@
     .ebook-config-title .ai-badge {
       font-size: .65rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #7c3aed, #fb923c);
+      background: linear-gradient(135deg, #7A0C18, #F25C05);
       color: white;
       padding: 2px 8px;
       border-radius: 999px;
@@ -76,7 +76,7 @@
     }
     .ebook-field:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
+      box-shadow: 0 0 0 3px rgba(122,12,24,0.12);
     }
     .ebook-field::placeholder { color: var(--muted); }
     select.ebook-field { cursor: pointer; }
@@ -101,13 +101,13 @@
     .quick-topic:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(139,92,246,0.08);
+      background: rgba(122,12,24,0.08);
     }
 
     /* Generate button */
     .ebook-gen-btn {
       width: 100%;
-      background: linear-gradient(135deg, #7c3aed, #a78bfa 50%, #fb923c);
+      background: linear-gradient(135deg, #7A0C18 0%, #5E0812 50%, #F25C05 100%);
       background-size: 200% auto;
       color: #fff;
       border: none;
@@ -181,7 +181,7 @@
       display: none;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, #059669, #34d399);
+      background: #F25C05;
       color: #fff;
       border: none;
       border-radius: 10px;
@@ -190,10 +190,10 @@
       font-size: .88rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(5,150,105,0.35);
+      box-shadow: 0 4px 16px rgba(242,92,5,0.28);
       transition: transform .2s, box-shadow .2s;
     }
-    .ebook-dl-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(5,150,105,0.4); }
+    .ebook-dl-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(242,92,5,0.36); }
     .ebook-dl-btn.visible { display: flex; }
 
     /* Chat log */
@@ -262,7 +262,7 @@
     }
     .ebook-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #7c3aed, #a78bfa, #fb923c);
+      background: linear-gradient(90deg, #7A0C18, #F25C05);
       background-size: 200%;
       border-radius: 8px;
       transition: width .5s ease;
@@ -441,6 +441,7 @@
       .ebook-header-info h2 { font-size: .9rem; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=1" />
 </head>
 <body>
   <div class="grid-noise"></div>

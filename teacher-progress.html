@@ -257,7 +257,7 @@
       .tp-stats-row { grid-template-columns: repeat(2,1fr); }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=1" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
 </head>
 <body>
   <header class="topbar"><div class="container nav"><a class="brand" href="index.html"><img src="assets/images/logo.jpg" alt="Dr.AIMSS Logo" class="brand-logo" /><span>Dr.AIMSS EDUCATIONAL ACADEMY</span></a><nav class="nav-links"><a href="command-center.html">Main Page</a><a href="#" data-logout>Logout</a></nav></div></header>
@@ -618,7 +618,7 @@
 
                 <!-- Student Summary Table -->
                 <div id="rptStudentSummaryWrap" style="display:none;margin-top:24px;">
-                  <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#ffd700;margin-bottom:12px;">👥 Student-wise Summary</div>
+                  <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#7A0C18;margin-bottom:12px;">👥 Student-wise Summary</div>
                   <div class="tp-table-wrap">
                     <table class="tp-table">
                       <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Board</th><th>Present</th><th>Absent</th><th>Total Days</th><th>% Attendance</th></tr></thead>
@@ -1041,7 +1041,7 @@
       <div class="att-chip total">👥 Total: ${total}</div>
       <div class="att-chip present">✅ Present: ${present}</div>
       <div class="att-chip absent">❌ Absent: ${absent}</div>
-      ${total > 0 ? `<div class="att-chip" style="border-color:rgba(251,191,36,.3);color:#fbbf24;">📊 ${total > 0 ? Math.round((present/total)*100) : 0}% Attendance</div>` : ''}
+      ${total > 0 ? `<div class="att-chip" style="border-color:rgba(242,92,5,.3);color:#B44300;">📊 ${total > 0 ? Math.round((present/total)*100) : 0}% Attendance</div>` : ''}
     `;
   }
 
@@ -1289,7 +1289,7 @@
       const rowCls = isP ? 'att-report-row-present' : 'att-report-row-absent';
       const badge  = isP
         ? '<span class="tp-badge" style="background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.25);">✅ Present</span>'
-        : '<span class="tp-badge" style="background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.25);">❌ Absent</span>';
+        : '<span class="tp-badge" style="background:rgba(153,27,27,.10);color:#991B1B;border:1px solid rgba(153,27,27,.25);">❌ Absent</span>';
       const cls  = s.class_id ? `Class ${s.class_id.toUpperCase()}` : '—';
       return `<tr class="${rowCls}">
         <td style="color:var(--muted);font-size:.8rem;">${i+1}</td>

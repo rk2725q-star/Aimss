@@ -35,7 +35,7 @@
     .crs-cta.secondary { background:#FFFFFF; color:#7A0C18; border:1px solid rgba(122,12,24,0.28); }
     .btn-mini { padding:8px 13px; border-radius:9px; border:1px solid #D9CEC2; background:#FFFFFF; color:#7A0C18; font:700 .78rem 'Manrope',sans-serif; cursor:pointer; text-decoration:none; }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=1" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -94,7 +94,7 @@
           gateEl.innerHTML = `
             <div class="sub-banner locked">
               <div>
-                <strong style="color:#fbbf24;font-size:.96rem;">🔒 ₹99 Admission Required Before Course Enrollment</strong>
+                <strong style="color:#B44300;font-size:.96rem;">🔒 ₹99 Admission Required Before Course Enrollment</strong>
                 <div style="font-size:.83rem;color:#6E615A;margin-top:3px;">Complete your admission form and ₹99 verification first to unlock course checkout.</div>
               </div>
               <a href="admission.html" class="btn-mini" style="background:#ffd700;color:#041218;border:none;font-weight:800;">Pay ₹99 Admission →</a>
@@ -112,7 +112,7 @@
           subEl.innerHTML = `
             <div class="sub-banner expired">
               <div>
-                <strong style="color:#f87171;font-size:.96rem;">⚠️ Subscription Expired — ${DrPlatform.escHtml(enr.courseTitle || enr.courseId)}</strong>
+                <strong style="color:#991B1B;font-size:.96rem;">⚠️ Subscription Expired — ${DrPlatform.escHtml(enr.courseTitle || enr.courseId)}</strong>
                 <div style="font-size:.83rem;color:#6E615A;margin-top:3px;">Expired on ${new Date(enr.expiresAt).toLocaleDateString('en-IN')}. Renew below to regain access to your slabs and daily tests.</div>
               </div>
               <button type="button" class="btn-mini" onclick="window._renewActive()">Renew Now</button>

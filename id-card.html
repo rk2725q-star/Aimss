@@ -40,7 +40,7 @@
       .id-card { box-shadow:none !important; border:2px solid #7A0C18 !important; break-inside:avoid; }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=1" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -182,7 +182,7 @@
         const course = DrPlatform.getCourses(true).find(c => c.id === enr.courseId);
         document.getElementById('cardCourse').textContent = course?.title || enr.courseTitle || enr.courseId;
         document.getElementById('cardSubStatus').innerHTML = enr.isExpired
-          ? '<span style="color:#f87171;font-weight:800;">Expired</span>'
+          ? '<span style="color:#991B1B;font-weight:800;">Expired</span>'
           : `<span style="color:#4ade80;font-weight:800;">Active (${enr.daysLeft}d left)</span>`;
         document.getElementById('cardSubExpiry').textContent = new Date(enr.expiresAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       } else {

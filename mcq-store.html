@@ -219,7 +219,7 @@
       border: 1px solid rgba(245,158,11,0.35);
       border-radius: 999px;
       padding: 9px 22px;
-      font-weight: 800; font-size: 0.92rem; color: #fde68a;
+      font-weight: 800; font-size: 0.92rem; color: #B44300;
       cursor: pointer;
       transition: transform .2s, box-shadow .2s;
     }
@@ -298,7 +298,7 @@
     /* ── Cashback history item ── */
     .history-item .cash-amount { color: #f59e0b !important; }
   </style>
-  <link rel="stylesheet" href="assets/css/theme-academic.css?v=1" />
+  <link rel="stylesheet" href="assets/css/theme-academic.css?v=2" />
 </head>
 <body>
   <header class="topbar"><div class="container nav"><a class="brand" href="index.html"><img src="assets/images/logo.jpg" alt="Dr.AIMSS Logo" class="brand-logo" /><span>Dr.AIMSS EDUCATIONAL ACADEMY</span></a><nav class="nav-links"><a href="student-dashboard.html">Dashboard</a></nav></div></header>
@@ -410,9 +410,9 @@
           <div class="stat-num" id="statBadges">0</div>
           <div class="stat-label">Badges Earned</div>
         </div>
-        <div class="stat-box glass" style="border-color: rgba(245,158,11,0.35); background: linear-gradient(180deg, rgba(245,158,11,0.10), transparent);">
-          <div class="stat-num" id="statCashback" style="background: linear-gradient(135deg, #fde68a, #f59e0b, #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">₹ 0</div>
-          <div class="stat-label" style="color: #fde68a;">💰 Cashback Earned</div>
+        <div class="stat-box glass" style="border-color: rgba(242,92,5,0.35); background: rgba(242,92,5,0.06);">
+          <div class="stat-num" id="statCashback" style="color: #B44300;">₹ 0</div>
+          <div class="stat-label" style="color: #7A0C18;">💰 Cashback Earned</div>
         </div>
       </div>
 
@@ -497,7 +497,7 @@
             <tbody>
               ${rows.map(r => `
                 <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
-                  <td style="padding:10px 8px;font-weight:900;color:#ffd700;">#${r.rank}</td>
+                  <td style="padding:10px 8px;font-weight:900;color:#B44300;">#${r.rank}</td>
                   <td style="padding:10px 8px;"><strong>${DrPlatform.escHtml(r.fullName)}</strong><br><span style="font-size:.72rem;color:var(--muted);">${DrPlatform.escHtml(r.admissionId)}</span></td>
                   <td style="padding:10px 8px;color:var(--muted);">${DrPlatform.escHtml(r.courseTitle)}</td>
                   <td style="padding:10px 8px;font-weight:700;">${r.avgPct}%</td>
@@ -514,7 +514,7 @@
           <div class="history-item">
             <div class="history-icon">🏆</div>
             <div>
-              <div class="history-label"><strong style="color:#ffd700;">#${a.rank} ${DrPlatform.escHtml(a.studentName)}</strong> · ${DrPlatform.escHtml(a.prizeTitle)}</div>
+              <div class="history-label"><strong style="color:#B44300;">#${a.rank} ${DrPlatform.escHtml(a.studentName)}</strong> · ${DrPlatform.escHtml(a.prizeTitle)}</div>
               <div class="history-date">${DrPlatform.escHtml(a.yearMonth)} · ${DrPlatform.escHtml(a.courseTitle)} · Avg ${a.avgPct}% · ${a.learningHours}h</div>
             </div>
             <div class="history-pts cash-amount">₹${Number(a.prizeAmount || 0).toLocaleString('en-IN')}</div>

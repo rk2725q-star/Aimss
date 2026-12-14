@@ -313,8 +313,22 @@ h1, h2, h3, h4, h5 {
   border: 1px solid #F25C05 !important;
 }
 
-.board-link-card h3, .board-link-card p, .board-link-card .cls-pill {
+.board-link-card h3,
+.board-link-card p,
+.board-link-card .board-arrow {
   color: #FFFFFF !important;
+}
+
+.board-link-card .cls-pill {
+  background: #FFFFFF !important;
+  color: #7A0C18 !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 6px rgba(29, 23, 21, 0.12) !important;
+}
+
+.board-link-card.sb .cls-pill {
+  color: #B34000 !important;
 }
 
 /* ── Portal Sidebar & Admin Sidebar (Clean Academic White Rail) ── */
@@ -709,23 +723,279 @@ body.dark {
   color: var(--text-muted) !important;
 }
 
-/* Keep crisp white text ONLY on filled primary/accent elements */
-.btn:not(.btn-soft), .btn:not(.btn-soft) *,
-.btn-gold, .btn-gold *,
+/* Keep crisp white text ONLY on filled primary/accent elements (never force white onto white child pills) */
+.btn:not(.btn-soft),
+.btn-gold,
 .btn-pay,
-.portal-link.active, .portal-link.active *,
+.portal-link.active,
 .admin-sidebar .nav-item.active,
 .auth-tab.active,
-.cprog-tab.active, .cprog-tab.active *,
-.footer, .footer *,
-.id-card-top, .id-card-top *,
-.board-link-card, .board-link-card * {
+.cprog-tab.active,
+.cprog-tab.active .cprog-tab-label span,
+.cprog-tab.active .cprog-tab-label strong,
+.footer,
+.footer p,
+.footer span,
+.footer strong,
+.id-card-top,
+.id-card-top div,
+.id-card-top span {
   color: #FFFFFF !important;
 }
 
 .btn-soft, .btn-soft *,
 .btn-sec, .btn-sec * {
   color: var(--primary) !important;
+}
+
+/* ── AI Chat Popup, Model Switcher, Settings & Search Contrast Safety ── */
+.chat-panel,
+.cp-settings-panel,
+.cp-model-switcher-bar {
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+}
+
+.cp-header, .cp-header strong, .cp-header span, .cp-header .cp-close {
+  color: #FFFFFF !important;
+}
+
+.cp-header .cp-maximize,
+.cp-header .cp-settings-btn,
+.cp-header .cp-close {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.cp-model-switcher-bar {
+  background: var(--bg-2) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.cp-model-switcher-title,
+.cp-settings-section-title,
+.cp-token-stat-lbl,
+.cp-token-info,
+.cp-status,
+.ai-img-loading {
+  color: var(--text-muted) !important;
+}
+
+.cp-model-toggle-track {
+  background: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+}
+
+.cp-model-opt {
+  color: var(--text-sub) !important;
+}
+
+.cp-model-opt.active {
+  color: #FFFFFF !important;
+}
+
+.cp-token-stat-val,
+.cp-pass-wrap input,
+.cp-input-group select,
+.cp-input-row input,
+.cp-rag-select,
+.cp-ebook-prog-label,
+.cp-ebook-done {
+  color: var(--ink) !important;
+}
+
+.cp-input-row,
+.cp-chip-row,
+.cp-rag-bar {
+  background: #FFFFFF !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.cp-input-row input,
+.cp-pass-wrap input,
+.cp-input-group select,
+.cp-rag-select {
+  background: var(--bg) !important;
+  border: 1px solid #D9CEC2 !important;
+}
+
+.cp-input-group select option,
+.cp-rag-select option {
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+}
+
+.cp-token-stat-item {
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.cp-btn-secondary:hover {
+  background: var(--bg-2) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+.cp-input-row input::placeholder,
+.ai-search-input::placeholder {
+  color: var(--muted-2) !important;
+}
+
+.cp-chip.cp-mode-chip,
+.cp-mode-reset,
+.cp-img-mode-btn {
+  background: var(--bg-2) !important;
+  color: var(--text-sub) !important;
+  border-color: var(--line) !important;
+}
+
+.cp-chip.cp-mode-chip:hover,
+.cp-mode-reset:hover,
+.cp-img-mode-btn:hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.cp-chip.cp-mode-chip.active,
+.cp-img-mode-btn.active,
+.ai-prov-btn.active {
+  background: var(--primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--primary) !important;
+}
+
+.admin-sidebar .nav-item.active .nav-badge {
+  background: #FFFFFF !important;
+  color: #7A0C18 !important;
+}
+
+.msg.bot .ai-msg-md,
+.msg.bot .ai-msg-md p,
+.msg.bot .ai-msg-md li,
+.msg.bot .ai-msg-md td,
+.msg.bot .ai-msg-md strong {
+  color: var(--ink) !important;
+}
+
+.msg.user,
+.msg.user * {
+  color: #FFFFFF !important;
+}
+
+.ai-search-input {
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.ai-search-result {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.ai-search-result strong {
+  color: var(--primary) !important;
+}
+
+/* ── Mobile Drawer Contrast Fix ── */
+.mobile-nav-head {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.mobile-nav-head strong {
+  color: var(--primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--primary) !important;
+}
+
+.mobile-nav-close {
+  background: var(--bg-2) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+}
+
+.mobile-nav-links .mobile-nav-tile-meta {
+  color: var(--text-muted) !important;
+}
+
+.mobile-nav-links a.mobile-nav-tile-logout {
+  background: #FEF2F2 !important;
+  border-color: rgba(122, 12, 24, 0.25) !important;
+  color: #7A0C18 !important;
+}
+
+/* ── MCQ Feedback & Catalog Filters Contrast Fix ── */
+.mcq-correct-card,
+.mcq-wrong-card {
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+  box-shadow: 0 24px 60px rgba(29, 23, 21, 0.22) !important;
+}
+
+.mcq-correct-card {
+  border: 2px solid #7A0C18 !important;
+}
+
+.mcq-wrong-card {
+  border: 2px solid #F25C05 !important;
+}
+
+.mcq-correct-text {
+  color: #7A0C18 !important;
+  text-shadow: none !important;
+}
+
+.mcq-wrong-text {
+  color: #B44300 !important;
+  text-shadow: none !important;
+}
+
+.mcq-correct-sub,
+.mcq-wrong-sub {
+  color: var(--text-muted) !important;
+}
+
+.hero-panel {
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.catalog-filter {
+  color: var(--ink) !important;
+}
+
+.catalog-filter.active,
+.catalog-filter.active * {
+  background: var(--primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* ── Soften any lingering neon-yellow or pale-pink inline colors on light cards ── */
+[style*="color:#fbbf24"],
+[style*="color: #fbbf24"],
+[style*="color:#ffd700"],
+[style*="color: #ffd700"],
+[style*="color:#fde68a"],
+[style*="color: #fde68a"] {
+  color: #B44300 !important;
+}
+
+[style*="color:#f87171"],
+[style*="color: #f87171"],
+[style*="color:#fca5a5"],
+[style*="color: #fca5a5"] {
+  color: #991B1B !important;
+}
+
+/* Exception: keep warm cream/gold text crisp inside the dark maroon footer & ID top bar */
+.footer [style*="color:#"],
+.id-card-top [style*="color:#"] {
+  color: #FFE4D1 !important;
 }
 
 /* Ensure subtle warm accents for highlights instead of neon cyan/purple */

@@ -44,7 +44,7 @@
   const SUPABASE_URL  = 'https://pgrjzsqylhchmelmwhkv.supabase.co';
   const SUPABASE_KEY  = 'sb_publishable_iw8Pmvpylj0rGyl5Bs_19w_SEdfUdYh';
   const BUCKET        = 'material';
-  const CHUNK_SIZE_MB = 6;                  // 6 MB per chunk for reliable mobile & desktop transfers
+  const CHUNK_SIZE_MB = 2;                  // 2 MB per chunk for reliable mobile & desktop transfers
   const CHUNK_SIZE    = CHUNK_SIZE_MB * 1024 * 1024;
   const CHUNKS_FOLDER = '__chunks__';        // virtual folder name
 
@@ -329,7 +329,7 @@
 
     const role = await _getRole();
     if (!role) throw new Error('Not logged in.');
-    if (role !== 'teacher') throw new Error('Only teachers can create folders.');
+    if (!['teacher', 'admin'].includes(role)) throw new Error('Only teachers or admins can create folders.');
 
     const normPath = folderPath.replace(/\/+$/, '');
     const placeholderPath = normPath + '/.emptyFolderPlaceholder';
@@ -391,7 +391,7 @@
 
     const role = await _getRole();
     if (!role) throw new Error('Not logged in. Please refresh or sign in again.');
-    if (role !== 'teacher') throw new Error('Only teachers can upload files.');
+    if (!['teacher', 'admin'].includes(role)) throw new Error('Only teachers or admins can upload files.');
 
     // ── Security: validate file type before upload ──
     if (window.DrAuth?.validateFile) {
@@ -419,11 +419,11 @@
     });
   }
 
-  /* ─── Single file upload (≤ 6 MB) ─── */
+  /* ─── Single file upload (≤ 2 MB) ─── */
   async function _uploadSingle(client, file, prefix, onProgress) {
-    // Detect real MIME type from magic bytes — fixes files uploaded without
-    // an extension (e.g. a PDF named "Class_9_Mathematics_English").
-    const firstBytes  = await _readFirstBytes(file, 16);
+    // Detect real MIME type from magic bytes (scan first 1024 bytes for %PDF-) —
+    // fixes extensionless files (e.g. "6_NCERT_MATHS" or "7_NCERT_SCIENCE").
+    const firstBytes  = await _readFirstBytes(file, 1024);
     const detected    = _detectTypeFromBytes(firstBytes);
     let   contentType = (file.type && file.type !== 'application/octet-stream')
       ? file.type
@@ -437,15 +437,18 @@
 
     const safeName = storedName.replace(/[^a-zA-Z0-9._\-() ]/g, '_');
     const filePath = prefix ? `${prefix}/${Date.now()}_${safeName}` : `${Date.now()}_${safeName}`;
+    // Ensure the uploaded Blob's MIME type matches our detected contentType
+    // (Android content:// URIs often report empty/wrong file.type).
+    const payload = (file.type === contentType) ? file : new Blob([file], { type: contentType });
 
     if (onProgress) onProgress(15);
 
     await _retryWithBackoff(async () => {
       return await client.storage
         .from(BUCKET)
-        .upload(filePath, file, {
+        .upload(filePath, payload, {
           cacheControl: '3600',
-          upsert: true,
+          upsert: false,
           contentType: contentType
         });
     }, 3, 1000);
@@ -459,7 +462,7 @@
     };
   }
 
-  /* ─── Chunked upload (> 6 MB) ─── */
+  /* ─── Chunked upload (> 2 MB) ─── */
   async function _uploadChunked(client, file, prefix, onProgress) {
     const chunkId   = _makeChunkId(file);
     const groupPath = prefix
@@ -470,7 +473,7 @@
 
     // Detect real MIME + fix filename BEFORE uploading so meta.json has
     // correct values — this is the root-cause fix for "Unsupported file type".
-    const firstBytes  = await _readFirstBytes(file, 16);
+    const firstBytes  = await _readFirstBytes(file, 1024);
     const detected    = _detectTypeFromBytes(firstBytes);
     let   contentType = (file.type && file.type !== 'application/octet-stream')
       ? file.type
@@ -484,11 +487,11 @@
 
     if (onProgress) onProgress(2);
 
-    // Upload each chunk with retry
+    // Upload each chunk with retry (upsert: false avoids needing UPDATE RLS policy)
     for (let i = 0; i < totalChunks; i++) {
       const start  = i * CHUNK_SIZE;
       const end    = Math.min(start + CHUNK_SIZE, file.size);
-      const blob   = file.slice(start, end);
+      const blob   = file.slice(start, end, 'application/octet-stream');
       const partName = `part_${String(i).padStart(3, '0')}`;
       const partPath = `${groupPath}/${partName}`;
 
@@ -498,14 +501,14 @@
             .from(BUCKET)
             .upload(partPath, blob, {
               cacheControl: '3600',
-              upsert: true,
+              upsert: false,
               contentType: 'application/octet-stream'
             });
         }, 3, 1200);
       } catch (error) {
         // Clean up any already-uploaded chunks
         await _cleanupChunkGroup(client, groupPath, i).catch(() => {});
-        throw new Error(`Chunk ${i + 1}/${totalChunks} upload failed (${error.message}). Please check connection and retry.`);
+        throw new Error(`Chunk ${i + 1}/${totalChunks} upload failed: ${error.message}`);
       }
 
       if (onProgress) {
@@ -533,7 +536,7 @@
         .from(BUCKET)
         .upload(`${groupPath}/meta.json`, metaBlob, {
           cacheControl: '3600',
-          upsert: true,
+          upsert: false,
           contentType: 'application/json'
         });
     }, 3, 1000);
@@ -749,7 +752,7 @@
     if (!client) throw new Error('Supabase not loaded.');
     const role = await _getRole();
     if (!role) throw new Error('Not logged in.');
-    if (role !== 'teacher') throw new Error('Only teachers can delete files.');
+    if (!['teacher', 'admin'].includes(role)) throw new Error('Only teachers or admins can delete files.');
 
     // Check if this is a chunked file path (contains __chunks__)
     if (path.includes(`/${CHUNKS_FOLDER}/`) || (fileObj && fileObj.isChunked)) {
@@ -809,7 +812,7 @@
     if (!client) throw new Error('Supabase not loaded.');
     const role = await _getRole();
     if (!role) throw new Error('Not logged in.');
-    if (role !== 'teacher') throw new Error('Only teachers can delete folders.');
+    if (!['teacher', 'admin'].includes(role)) throw new Error('Only teachers or admins can delete folders.');
 
     const cleanPrefix = (prefix || '').replace(/\/$/, '');
 
@@ -871,7 +874,7 @@
     if (!client) throw new Error('Supabase not loaded.');
     const role = await _getRole();
     if (!role) throw new Error('Not logged in.');
-    if (role !== 'teacher') throw new Error('Only teachers can move files.');
+    if (!['teacher', 'admin'].includes(role)) throw new Error('Only teachers or admins can move files.');
 
     if (fromPath.includes(`/${CHUNKS_FOLDER}/`) || (fileObj && fileObj.isChunked)) {
       throw new Error('Large chunked files cannot be moved. Please delete and re-upload in the new location.');
@@ -935,9 +938,12 @@
     if (!bytes || bytes.length < 4) return null;
     const b = bytes;
 
-    // PDF: %PDF (25 50 44 46)
-    if (b[0]===0x25&&b[1]===0x50&&b[2]===0x44&&b[3]===0x46)
-      return { mime:'application/pdf', ext:'.pdf' };
+    // PDF: %PDF (scan first 1024 bytes to handle padded/BOM NCERT PDFs)
+    const scanLen = Math.min(b.length - 4, 1024);
+    for (let i = 0; i <= scanLen; i++) {
+      if (b[i]===0x25&&b[i+1]===0x50&&b[i+2]===0x44&&b[i+3]===0x46)
+        return { mime:'application/pdf', ext:'.pdf' };
+    }
 
     // JPEG: FF D8 FF
     if (b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF)

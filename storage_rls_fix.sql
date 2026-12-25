@@ -26,7 +26,7 @@ DROP POLICY IF EXISTS "storage_material_insert"            ON storage.objects;
 DROP POLICY IF EXISTS "storage_material_delete"            ON storage.objects;
 DROP POLICY IF EXISTS "storage_material_update"            ON storage.objects;
 
--- Also drop any wildcard policies that might exist
+-- Also drop any other policies scoped specifically to the 'material' bucket
 DO $$
 DECLARE
   pol RECORD;
@@ -36,21 +36,34 @@ BEGIN
     FROM pg_policies
     WHERE schemaname = 'storage'
       AND tablename  = 'objects'
+      AND (
+        COALESCE(qual, '') ILIKE '%material%'
+        OR COALESCE(with_check, '') ILIKE '%material%'
+      )
   LOOP
     EXECUTE format('DROP POLICY IF EXISTS %I ON storage.objects', pol.policyname);
   END LOOP;
 END $$;
 
--- ── Step 2: Make sure RLS is enabled on storage.objects ──────────
-ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+-- ── Step 2: Ensure bucket supports chunked parts, meta.json, and up to 50 MB ──
+--    (Blocks dangerous extensions client-side via DrAuth.validateFile;
+--     NULL allowed_mime_types prevents rejection of chunk parts / extensionless PDFs.)
+UPDATE storage.buckets
+SET file_size_limit = 52428800,
+    allowed_mime_types = NULL
+WHERE id = 'material';
 
--- ── Step 3: SELECT — any authenticated user can read/list files in 'material' ──
+-- ── Step 3: Note on RLS ──────────────────────────────────────────
+--    Supabase manages RLS on storage.objects (owned by supabase_storage_admin)
+--    and keeps it enabled by default — running ALTER TABLE here fails with 42501.
+
+-- ── Step 4: SELECT — any authenticated user can read/list files in 'material' ──
 CREATE POLICY "storage_material_select"
 ON storage.objects FOR SELECT
 TO authenticated
 USING ( bucket_id = 'material' );
 
--- ── Step 4: INSERT — only teachers can upload to 'material' ──────
+-- ── Step 5: INSERT — teachers & admins can upload to 'material' ──────
 CREATE POLICY "storage_material_insert"
 ON storage.objects FOR INSERT
 TO authenticated
@@ -58,10 +71,10 @@ WITH CHECK (
   bucket_id = 'material'
   AND (
     SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1
-  ) = 'teacher'
+  ) IN ('teacher', 'admin')
 );
 
--- ── Step 5: DELETE — only teachers can delete from 'material' ────
+-- ── Step 6: DELETE — teachers & admins can delete from 'material' ────
 CREATE POLICY "storage_material_delete"
 ON storage.objects FOR DELETE
 TO authenticated
@@ -69,10 +82,10 @@ USING (
   bucket_id = 'material'
   AND (
     SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1
-  ) = 'teacher'
+  ) IN ('teacher', 'admin')
 );
 
--- ── Step 6: UPDATE — only teachers can update/move files in 'material' ──
+-- ── Step 7: UPDATE — teachers & admins can update/move files in 'material' ──
 CREATE POLICY "storage_material_update"
 ON storage.objects FOR UPDATE
 TO authenticated
@@ -80,13 +93,13 @@ USING (
   bucket_id = 'material'
   AND (
     SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1
-  ) = 'teacher'
+  ) IN ('teacher', 'admin')
 )
 WITH CHECK (
   bucket_id = 'material'
   AND (
     SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1
-  ) = 'teacher'
+  ) IN ('teacher', 'admin')
 );
 
 -- ── Step 7: Verify the policies were created ─────────────────────

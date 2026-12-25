@@ -18,29 +18,20 @@
 const NVIDIA_URL   = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const NVIDIA_MODEL = 'z-ai/glm-5.1';
 
-// Primary key → branded as NVIDIA
-const NVIDIA_KEY_PRIMARY  = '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';
-// Fallback key → branded as Gemini Pro (same NVIDIA endpoint, different key)
-const NVIDIA_KEY_FALLBACK = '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';
-
+// Server proxy (/api/ai) injects process.env.NVIDIA_API_KEY securely;
+// never embed live API keys or forward secrets to third-party public proxies.
 const AI_PROVIDERS = {
   nvidia: {
-    label: 'NVIDIA', icon: '⚡',
-    key: NVIDIA_KEY_PRIMARY
+    label: 'NVIDIA', icon: '⚡'
   },
   geminipro: {
-    label: 'Gemini Pro', icon: '🧠',
-    key: NVIDIA_KEY_FALLBACK
+    label: 'Gemini Pro', icon: '🧠'
   }
 };
 
-// CORS proxy chain (tried in order)
+// Server proxy first; direct NVIDIA URL only allowed when user enters their own custom key
 const CORS_PROXIES = [
-  (url) => '/api/ai',                                                            // 1. Local backend proxy (100% CORS-safe)
-  (url) => url,                                                                  // 2. Direct
-  (url) => 'https://corsproxy.io/?' + encodeURIComponent(url),                  // 3. corsproxy.io
-  (url) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),     // 4. allorigins
-  (url) => 'https://thingproxy.freeboard.io/fetch/' + url,                      // 5. thingproxy
+  () => '/api/ai',
 ];
 
 
@@ -274,13 +265,8 @@ function getSelectedModel(providerId) {
 }
 
 async function _callNvidiaEndpoint(providerId, messages, maxTokens) {
-  let apiKey  = AI_PROVIDERS[providerId].key;
-  if (providerId === 'nvidia') {
-    const customKey = localStorage.getItem('aimss-custom-nvidia-key');
-    if (customKey && customKey.trim()) {
-      apiKey = customKey.trim();
-    }
-  }
+  const customKey = (localStorage.getItem('aimss-custom-nvidia-key') || '').trim();
+  const hasCustomKey = customKey.startsWith('nvapi-') && customKey.length > 20;
   const breaker = CIRCUIT_BREAKERS[providerId];
 
   if (!breaker.isAvailable()) {
@@ -313,12 +299,16 @@ async function _callNvidiaEndpoint(providerId, messages, maxTokens) {
   const payload = JSON.stringify(payloadObj);
 
   const authHeaders = {
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${apiKey}`
+    'Content-Type': 'application/json'
   };
+  if (hasCustomKey) {
+    authHeaders['Authorization'] = `Bearer ${customKey}`;
+  }
+
+  const endpoints = hasCustomKey ? [() => '/api/ai', (u) => u] : CORS_PROXIES;
 
   const result = await withRetry(async (attempt) => {
-    for (const proxyFn of CORS_PROXIES) {
+    for (const proxyFn of endpoints) {
       const url = proxyFn(NVIDIA_URL);
       try {
         const ctrl = new AbortController();
@@ -502,15 +492,13 @@ function getTokenUsageForMonth(yearMonth) {
 }
 
 async function fetchNvidiaModels(customKey = null) {
-  const key = customKey || localStorage.getItem('aimss-custom-nvidia-key') || NVIDIA_KEY_PRIMARY;
-  const authHeaders = {
-    'Authorization': `Bearer ${key}`
-  };
+  const key = (customKey || localStorage.getItem('aimss-custom-nvidia-key') || '').trim();
+  const hasCustomKey = key.startsWith('nvapi-') && key.length > 20;
+  const authHeaders = hasCustomKey ? { 'Authorization': `Bearer ${key}` } : {};
 
-  const endpoints = [
-    '/api/models',
-    'https://integrate.api.nvidia.com/v1/models'
-  ];
+  const endpoints = hasCustomKey
+    ? ['/api/models', 'https://integrate.api.nvidia.com/v1/models']
+    : ['/api/models'];
 
   for (const url of endpoints) {
     try {
@@ -534,8 +522,6 @@ async function fetchNvidiaModels(customKey = null) {
 window.recordTokenUsage = recordTokenUsage;
 window.getTokenUsageForMonth = getTokenUsageForMonth;
 window.fetchNvidiaModels = fetchNvidiaModels;
-window.NVIDIA_KEY_PRIMARY = NVIDIA_KEY_PRIMARY;
-window.NVIDIA_KEY_FALLBACK = NVIDIA_KEY_FALLBACK;
 
 /**
  * Simplified wrapper used by sidebar chat & search (no fromCache / provider info needed).

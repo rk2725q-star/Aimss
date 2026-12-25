@@ -203,11 +203,23 @@ function renderMarkdown(text) {
   return out.join('');
 }
 
+function escHtmlMain(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function safeLinkUrl(u) {
+  const raw = String(u ?? '').trim().replace(/&amp;/g, '&');
+  if (/^(https?:\/\/|\/|#)/i.test(raw)) return escHtmlMain(raw);
+  return '#';
+}
+function safeYtId(id) {
+  const m = String(id ?? '').trim().match(/^[A-Za-z0-9_-]{6,20}$/);
+  return m ? m[0] : '';
+}
+
 /* Inline markdown: bold, italic, code, strikethrough, links */
 function inlineFormat(text) {
   if (!text) return '';
-  return text
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')  // html escape
+  return escHtmlMain(text)  // html escape
     .replace(/\*\*\*(.+?)\*\*\*/gs, '<strong><em>$1</em></strong>')
     .replace(/___(.+?)___/gs, '<strong><em>$1</em></strong>')
     .replace(/\*\*(.+?)\*\*/gs, '<strong>$1</strong>')
@@ -216,7 +228,7 @@ function inlineFormat(text) {
     .replace(/_(.+?)_/gs, '<em>$1</em>')
     .replace(/~~(.+?)~~/gs, '<del>$1</del>')
     .replace(/`([^`]+)`/g, '<code class="md-code">$1</code>')
-    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    .replace(/\[(.+?)\]\((.+?)\)/g, (_, lbl, href) => `<a href="${safeLinkUrl(href)}" target="_blank" rel="noopener noreferrer">${lbl}</a>`);
 }
 
 /* ── Legacy plain-text cleaner (still used for PDF eBook content) ── */
@@ -393,7 +405,7 @@ function initFloatingChat() {
         <span id="cpActiveModelLabel">${isGeminiPro ? '🧠 Gemini Pro' : '⚡ NVIDIA'} &mdash; Active</span>
       </div>
       <div class="cp-header-actions">
-        <a href="ai-settings.html" target="_blank" id="chatSettingsToggle" class="cp-settings-btn" aria-label="Settings" title="API Settings">
+        <a href="ai-settings.html" target="_blank" rel="noopener noreferrer" id="chatSettingsToggle" class="cp-settings-btn" aria-label="Settings" title="API Settings">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -525,7 +537,7 @@ function initFloatingChat() {
     const hasCtx = await window.RAGEngine.hasRAGContext(filters).catch(() => false);
     ragStatusLine.innerHTML = hasCtx
       ? `<span style="color:#C2185B">✅ Notes available — AI will use your class material</span>`
-      : `<span style="color:#162C49">⚠️ No notes found for these filters. <a href="rag-upload.html" target="_blank" style="color:var(--accent)">Upload notes &rarr;</a></span>`;
+      : `<span style="color:#162C49">⚠️ No notes found for these filters. <a href="rag-upload.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Upload notes &rarr;</a></span>`;
   };
 
   const applyMode = (modeKey) => {
@@ -1053,9 +1065,9 @@ Requirements:
         // Sanitize FIRST — strip model scratchpad/self-correction leaks before rendering
         const cleanText = sanitizeAIResponse(result.text);
 
-        // Use full markdown renderer for rich, clean output
+        // Use full markdown renderer for rich, clean output (always HTML-escaped)
         const renderedHTML = ACTIVE_CHAT_MODE === 'mcq'
-          ? `<span class="ai-msg-text">${cleanAIText(cleanText).replace(/\n/g,'<br>')}</span>`
+          ? `<span class="ai-msg-text">${escHtmlMain(cleanAIText(cleanText)).replace(/\n/g,'<br>')}</span>`
           : `<div class="ai-msg-md">${renderMarkdown(cleanText)}</div>`;
 
         // Warning badges (no notes / low confidence) go BEFORE the answer — disclosure first
@@ -1218,7 +1230,7 @@ function initConversationalSearch() {
     const query = input.value.trim();
     if (!query) return;
     
-    results.innerHTML = `<div class="ai-search-result"><strong>Searching AI Knowledge Base...</strong><br/><span style="color:var(--muted)">Analyzing courses and materials for: "${query}"</span></div>`;
+    results.innerHTML = `<div class="ai-search-result"><strong>Searching AI Knowledge Base...</strong><br/><span style="color:var(--muted)">Analyzing courses and materials for: "${escHtmlMain(query)}"</span></div>`;
     input.value = '';
 
     try {
@@ -1238,7 +1250,7 @@ Format as short plain text or bullet points.`;
       }
       
       const cleaned = cleanAIText(answer);
-      const formatted = cleaned.replace(/\n/g, '<br/>');
+      const formatted = escHtmlMain(cleaned).replace(/\n/g, '<br/>');
       results.innerHTML = `
         <div class="ai-search-result">
           <strong style="color:var(--accent);">AI Answer:</strong>
@@ -1622,6 +1634,7 @@ Keep it concise and exam oriented.`;
       if (!text) return;
       const w = window.open('', '_blank');
       if (!w) return;
+      try { w.opener = null; } catch (_) {}
       w.document.write(`<pre style="white-space:pre-wrap;font:16px/1.5 Manrope,sans-serif;padding:24px;">${text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</pre>`);
       w.document.close();
       w.focus();
@@ -2261,7 +2274,7 @@ function initMcqTest() {
     const renderQ = () => {
       locked = false;
       const cur = activeQuestions[idx];
-      box.innerHTML = `<h3 style="margin-bottom:14px">Q${idx + 1}. ${cur.q}</h3>`;
+      box.innerHTML = `<h3 style="margin-bottom:14px">Q${idx + 1}. ${escHtmlMain(cur.q)}</h3>`;
       cur.a.forEach((opt, i) => {
         const b = document.createElement('button');
         b.className = 'mcq-option';
@@ -2370,7 +2383,7 @@ function initMcqTest() {
     const render = () => {
       locked = false;
       const cur = questions[idx];
-      box.innerHTML = `<h3>Q${idx + 1}. ${cur.q}</h3>`;
+      box.innerHTML = `<h3>Q${idx + 1}. ${escHtmlMain(cur.q)}</h3>`;
       cur.a.forEach((opt, i) => {
         const b = document.createElement('button');
         b.className = 'mcq-option';
@@ -2590,7 +2603,7 @@ function initTeacherVideo() {
       grid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--muted);">
           <div style="font-size: 3rem; opacity: 0.3; margin-bottom: 10px;">📂</div>
-          <div style="font-weight: 700; font-size: 1.1rem; color: #fff;">This folder is empty</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: #1D1715;">This folder is empty</div>
           <div style="font-size: 0.9rem; margin-top: 5px;">Create a subfolder or upload a video here.</div>
         </div>
       `;
@@ -2603,30 +2616,39 @@ function initTeacherVideo() {
       card.className = 'drive-card';
       card.innerHTML = `
         <div class="drive-icon">📁</div>
-        <div class="drive-name">${f.name}</div>
-        <div class="drive-card-delete" onclick="event.stopPropagation(); deleteFolder('${f.id}')" title="Delete Folder">🗑</div>
+        <div class="drive-name">${escHtmlMain(f.name)}</div>
+        <div class="drive-card-delete" title="Delete Folder">🗑</div>
       `;
+      card.querySelector('.drive-card-delete').addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteFolder(f.id);
+      });
       card.onclick = () => navigateToPath(currentPath + f.name + '/');
       grid.appendChild(card);
     });
 
     // Render Videos
     videos.forEach(v => {
+      const ytId = safeYtId(v.videoId);
       const card = document.createElement('div');
       card.className = 'drive-card video-card';
       card.innerHTML = `
         <div class="drive-thumb">
-          <img src="https://img.youtube.com/vi/${v.videoId}/mqdefault.jpg" alt="${v.title}" loading="lazy" />
+          <img src="${ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : ''}" alt="${escHtmlMain(v.title)}" loading="lazy" />
           <div class="drive-play">
             <svg viewBox="0 0 52 52"><polygon points="18,12 40,26 18,40" /></svg>
           </div>
         </div>
         <div class="drive-video-info">
-          <div class="drive-video-title">${v.title}</div>
+          <div class="drive-video-title">${escHtmlMain(v.title)}</div>
           <div class="drive-video-meta">${new Date(v.addedAt || Date.now()).toLocaleDateString()}</div>
         </div>
-        <div class="drive-card-delete" onclick="event.stopPropagation(); deleteVideo('${v.id}')" title="Delete Video">🗑</div>
+        <div class="drive-card-delete" title="Delete Video">🗑</div>
       `;
+      card.querySelector('.drive-card-delete').addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteVideo(v.id);
+      });
       card.onclick = () => openPlayer(v);
       grid.appendChild(card);
     });
@@ -2975,8 +2997,10 @@ function initTeacherVideo() {
       const segs = getPathSegments(vid.parentPath);
       playerMeta.textContent = segs.join(' • ');
     }
-    playerFrame.src = `https://www.youtube.com/embed/${vid.videoId}?autoplay=1&rel=0&modestbranding=1`;
-    if (playerYTBtn) playerYTBtn.onclick = () => window.open('https://www.youtube.com/watch?v=' + vid.videoId, '_blank');
+    const safeId = safeYtId(vid.videoId);
+    if (!safeId) return;
+    playerFrame.src = `https://www.youtube.com/embed/${safeId}?autoplay=1&rel=0&modestbranding=1`;
+    if (playerYTBtn) playerYTBtn.onclick = () => window.open('https://www.youtube.com/watch?v=' + safeId, '_blank', 'noopener,noreferrer');
     playerOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
@@ -3340,7 +3364,7 @@ function initStudentVideo() {
       grid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--muted);">
           <div style="font-size: 3rem; opacity: 0.3; margin-bottom: 10px;">📂</div>
-          <div style="font-weight: 700; font-size: 1.1rem; color: #fff;">This folder is empty</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: #1D1715;">This folder is empty</div>
         </div>
       `;
       return;
@@ -3351,24 +3375,25 @@ function initStudentVideo() {
       card.className = 'drive-card';
       card.innerHTML = `
         <div class="drive-icon">📁</div>
-        <div class="drive-name">${f.name}</div>
+        <div class="drive-name">${escHtmlMain(f.name)}</div>
       `;
       card.onclick = () => navigateStudentToPath(currentPath + f.name + '/');
       grid.appendChild(card);
     });
 
     videos.forEach(v => {
+      const ytId = safeYtId(v.videoId);
       const card = document.createElement('div');
       card.className = 'drive-card video-card';
       card.innerHTML = `
         <div class="drive-thumb">
-          <img src="https://img.youtube.com/vi/${v.videoId}/mqdefault.jpg" alt="${v.title}" loading="lazy" />
+          <img src="${ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : ''}" alt="${escHtmlMain(v.title)}" loading="lazy" />
           <div class="drive-play">
             <svg viewBox="0 0 52 52"><polygon points="18,12 40,26 18,40" /></svg>
           </div>
         </div>
         <div class="drive-video-info">
-          <div class="drive-video-title">${v.title}</div>
+          <div class="drive-video-title">${escHtmlMain(v.title)}</div>
           <div class="drive-video-meta">${new Date(v.addedAt || Date.now()).toLocaleDateString()}</div>
         </div>
       `;
@@ -3392,8 +3417,10 @@ function initStudentVideo() {
       const segs = getPathSegments(vid.parentPath);
       playerMeta.textContent = segs.join(' • ');
     }
-    playerFrame.src = `https://www.youtube.com/embed/${vid.videoId}?autoplay=1&rel=0&modestbranding=1`;
-    if (playerYTBtn) playerYTBtn.onclick = () => window.open('https://www.youtube.com/watch?v=' + vid.videoId, '_blank');
+    const safeId = safeYtId(vid.videoId);
+    if (!safeId) return;
+    playerFrame.src = `https://www.youtube.com/embed/${safeId}?autoplay=1&rel=0&modestbranding=1`;
+    if (playerYTBtn) playerYTBtn.onclick = () => window.open('https://www.youtube.com/watch?v=' + safeId, '_blank', 'noopener,noreferrer');
     playerOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
@@ -3478,8 +3505,10 @@ function initGlobalVideoPlayer() {
         meta.textContent = 'Aimss Lecture';
       }
     }
-    if (frame) frame.src = `https://www.youtube.com/embed/${vid.videoId}?autoplay=1&rel=0&modestbranding=1`;
-    if (ytBtn) ytBtn.onclick = () => window.open('https://www.youtube.com/watch?v=' + vid.videoId, '_blank');
+    const safeId = safeYtId(vid.videoId);
+    if (!safeId) return;
+    if (frame) frame.src = `https://www.youtube.com/embed/${safeId}?autoplay=1&rel=0&modestbranding=1`;
+    if (ytBtn) ytBtn.onclick = () => window.open('https://www.youtube.com/watch?v=' + safeId, '_blank', 'noopener,noreferrer');
     if (overlay) {
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';

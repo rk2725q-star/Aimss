@@ -869,7 +869,7 @@
     function showChunkDownload(fileObj, isPreview) {
       const overlay = document.createElement('div');
       overlay.className = 'chunk-overlay';
-      overlay.innerHTML = `<div class="chunk-box"><h3>📦 ${isPreview ? 'Preparing Preview' : 'Downloading'}</h3><p>${fileObj.displayName}</p><div class="chunk-bar"><div class="chunk-fill" id="_cFill"></div></div><div class="chunk-pct" id="_cPct">0%</div></div>`;
+      overlay.innerHTML = `<div class="chunk-box"><h3>📦 ${isPreview ? 'Preparing Preview' : 'Downloading'}</h3><p>${escAttr(fileObj.displayName)}</p><div class="chunk-bar"><div class="chunk-fill" id="_cFill"></div></div><div class="chunk-pct" id="_cPct">0%</div></div>`;
       document.body.appendChild(overlay);
       const fill = overlay.querySelector('#_cFill');
       const pct  = overlay.querySelector('#_cPct');

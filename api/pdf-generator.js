@@ -4,16 +4,23 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { topic, grade } = req.body || {};
-    if (!topic) {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const { topic, grade } = body;
+    if (!topic || typeof topic !== "string" || !topic.trim()) {
       return res.status(400).json({ error: "Topic is required" });
     }
 
-    const apiKey = process.env.NVIDIA_API_KEY || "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";
+    const apiKey = process.env.NVIDIA_API_KEY;
+    if (!apiKey) {
+      return res.status(503).json({ error: "AI service key is not configured on the server" });
+    }
+
+    const safeTopic = topic.trim().slice(0, 200);
+    const safeGrade = typeof grade === "string" && grade.trim() ? grade.trim().slice(0, 40) : "General";
 
     const prompt = `Create clean study notes for students.
-Topic: ${String(topic)}
-Class/Grade: ${String(grade || "General")}
+Topic: ${safeTopic}
+Class/Grade: ${safeGrade}
 Format:
 1) Overview
 2) Core concepts
@@ -38,13 +45,13 @@ Keep it concise and exam oriented.`;
     });
 
     if (!response.ok) {
-      const err = await response.text();
-      return res.status(502).json({ error: `NVIDIA API generation failed: ${err}` });
+      return res.status(502).json({ error: `Upstream AI generation failed with HTTP ${response.status}` });
     }
 
     const data = await response.json();
     return res.status(200).json({ content: data.choices?.[0]?.message?.content || "" });
   } catch (error) {
-    return res.status(500).json({ error: error?.message || "Unexpected server error" });
+    console.error("[api/pdf-generator] Error:", error?.message || error);
+    return res.status(500).json({ error: "Unexpected PDF generation error" });
   }
 }

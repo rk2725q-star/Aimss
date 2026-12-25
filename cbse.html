@@ -152,6 +152,16 @@
   };
 
   
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeYtId(id) {
+    const s = String(id == null ? '' : id).trim();
+    return /^[a-zA-Z0-9_-]{6,20}$/.test(s) ? s : '';
+  }
+
   function renderCourses(filter) {
     const targetContainerId = document.getElementById('cbseCourseContainer') ? 'cbseCourseContainer' : 'sbCourseContainer';
     const finalContainer = document.getElementById(targetContainerId);
@@ -209,14 +219,15 @@
         const learners = (Math.floor(Math.random() * 15) + 2) + 'k+';
         const progress = Math.floor(Math.random() * 60) + 10;
 
+        const vid = safeYtId(c.videoId);
         card.innerHTML = `
           <div class="yt-thumb">
-            <img src="https://img.youtube.com/vi/${c.videoId}/mqdefault.jpg" alt="${c.title}" loading="lazy"/>
+            ${vid ? `<img src="https://img.youtube.com/vi/${vid}/mqdefault.jpg" alt="${escHtml(c.title)}" loading="lazy"/>` : `<div style="width:100%;height:100%;background:#1E3A5F;"></div>`}
             <div class="yt-play"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="26" fill="rgba(255,255,255,0.9)"/><polygon points="21,18 37,26 21,34" fill="#1e3a8a"/></svg></div>
-            <span class="subject-tag" style="background:${color}">${subject}</span>
+            <span class="subject-tag" style="background:${color}">${escHtml(subject)}</span>
           </div>
           <div class="yt-body">
-            <div class="yt-title">${c.title}</div>
+            <div class="yt-title">${escHtml(c.title)}</div>
             <div class="yt-meta">
               <span class="yt-rating">★ ${rating}</span>
               <span>• ${learners} learners</span>
@@ -231,8 +242,8 @@
         card.addEventListener('click', () => {
           if (window.openGlobalPlayer) {
             window.openGlobalPlayer(c);
-          } else {
-            window.open('https://www.youtube.com/watch?v=' + c.videoId, '_blank');
+          } else if (vid) {
+            window.open('https://www.youtube.com/watch?v=' + vid, '_blank', 'noopener,noreferrer');
           }
         });
         grid.appendChild(card);

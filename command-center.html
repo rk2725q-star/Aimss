@@ -548,7 +548,7 @@
         <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         MCQ Tests
       </a>
-      <a class="portal-link" href="mcq-test.html" target="_blank">
+      <a class="portal-link" href="mcq-test.html" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
         Student View
       </a>
@@ -780,7 +780,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span id="ragIndexedBadge" style="padding:4px 12px;border-radius:999px;background:rgba(194,24,91,0.08);border:1px solid rgba(194,24,91,0.22);color:#C2185B;font-size:.74rem;font-weight:700;">— docs indexed</span>
-            <a href="rag-upload.html" target="_blank" class="tool-btn" style="white-space:nowrap;">↗ Full RAG Manager</a>
+            <a href="rag-upload.html" target="_blank" rel="noopener noreferrer" class="tool-btn" style="white-space:nowrap;">↗ Full RAG Manager</a>
           </div>
         </div>
 
@@ -1349,33 +1349,39 @@
             return;
           }
 
-          ragDocList.innerHTML = docs.map(doc => {
+          window._ragDocsList = docs.map(doc => ({
+            source_name: doc.source_name,
+            uploaded_by: doc.uploaded_by,
+            class_level: doc.class_level,
+            subject:     doc.subject,
+            title:       doc.title
+          }));
+          ragDocList.innerHTML = docs.map((doc, idx) => {
             const icon   = doc.file_type === 'pdf' ? '📕' : doc.file_type === 'image' ? '🖼️' : '📝';
             const chunks = doc.total_chunks || 1;
             const date   = doc.created_at ? new Date(doc.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}) : '';
-            const deleteJson = JSON.stringify({
-              source_name: doc.source_name,
-              uploaded_by: doc.uploaded_by,
-              class_level: doc.class_level,
-              subject:     doc.subject,
-              title:       doc.title
-            }).replace(/'/g, '&#39;');
             return `
               <div style="padding:10px 12px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:flex-start;gap:10px;">
                 <span style="font-size:1.3rem;flex-shrink:0;">${icon}</span>
                 <div style="flex:1;min-width:0;">
-                  <div style="font-weight:700;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${doc.title}">${doc.title}</div>
+                  <div style="font-weight:700;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escHtml(doc.title)}">${escHtml(doc.title)}</div>
                   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
-                    ${doc.subject ? `<span style="padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:rgba(30,58,95,.10);color:#162C49;border:1px solid rgba(30,58,95,.25);">${doc.subject}</span>` : ''}
-                    <span style="padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:rgba(0,229,204,.08);color:var(--accent);border:1px solid rgba(0,229,204,.2);">${chunks} chunk${chunks!==1?'s':''}</span>
-                    ${date ? `<span style="font-size:.65rem;color:var(--muted);align-self:center;">${date}</span>` : ''}
+                    ${doc.subject ? `<span style="padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:rgba(30,58,95,.10);color:#162C49;border:1px solid rgba(30,58,95,.25);">${escHtml(doc.subject)}</span>` : ''}
+                    <span style="padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:700;background:rgba(30,58,95,.08);color:var(--accent);border:1px solid rgba(30,58,95,.2);">${Number(chunks)} chunk${chunks!==1?'s':''}</span>
+                    ${date ? `<span style="font-size:.65rem;color:var(--muted);align-self:center;">${escHtml(date)}</span>` : ''}
                   </div>
                 </div>
-                <button onclick="deleteRagDoc(${deleteJson.replace(/"/g,'&quot;')})" style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#f87171;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:.68rem;font-weight:700;white-space:nowrap;flex-shrink:0;">Delete</button>
+                <button type="button" class="rag-del-btn" data-idx="${idx}" style="background:rgba(194,24,91,.08);border:1px solid rgba(194,24,91,.25);color:#9B1148;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:.68rem;font-weight:700;white-space:nowrap;flex-shrink:0;">Delete</button>
               </div>`;
           }).join('');
+          ragDocList.querySelectorAll('.rag-del-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const meta = (window._ragDocsList || [])[Number(btn.dataset.idx)];
+              if (meta) window.deleteRagDoc(meta);
+            });
+          });
         } catch(e) {
-          ragDocList.innerHTML = '<div style="color:#f87171;font-size:.82rem;padding:10px;">⚠️ ' + e.message + '</div>';
+          ragDocList.innerHTML = '<div style="color:#9B1148;font-size:.82rem;padding:10px;">⚠️ ' + escHtml(e.message) + '</div>';
         }
       };
 
@@ -1647,7 +1653,7 @@
       if (mode === 'class' && selectedBoard) {
         const isSB = selectedBoard === 'stateboard';
         const boardBadge = `<span class="board-badge ${isSB?'sb':'cb'}" style="margin-left:8px;">${isSB?'\ud83c\udfeb State Board':'\ud83d\udcd8 CBSE'}</span>`;
-        ttl.innerHTML = (parts.length > 2 ? `\ud83d\udcc2 ${parts[parts.length-1]}` : `\ud83c\udfeb Class ${selectedId}`) + boardBadge;
+        ttl.innerHTML = (parts.length > 2 ? `\ud83d\udcc2 ${escHtml(parts[parts.length-1])}` : `\ud83c\udfeb Class ${escHtml(selectedId)}`) + boardBadge;
       } else {
         ttl.textContent = parts.length > 1 ? `\ud83d\udcc2 ${parts[parts.length - 1]}` : (mode === 'class' ? `\ud83c\udfeb Class ${selectedId}` : `${DrDrive.EXAMS.find(e => e.id === selectedId)?.icon || '\ud83d\udcdd'} ${selectedId.toUpperCase()}`);
       }
@@ -2472,7 +2478,7 @@
       if (f.isChunked) {
         await triggerChunkedDownload(f);
       } else {
-        window.open(DrDrive.getDownloadUrl(f.id), '_blank');
+        window.open(DrDrive.getDownloadUrl(f.id), '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -2499,14 +2505,16 @@
             On mobile? Tap <strong style="color:var(--accent);">Open File</strong> to open it directly.
           </p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <button onclick="window.open('${result.blobUrl}','_blank')" style="padding:9px 20px;background:var(--accent-gradient);border:none;border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:#000;">
+            <button type="button" class="chunk-open-btn" style="padding:9px 20px;background:var(--accent-gradient);border:none;border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:#000;">
               ⇗ Open File
             </button>
-            <button onclick="this.closest('.chunk-dl-overlay').remove()" style="padding:9px 20px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);">
+            <button type="button" onclick="this.closest('.chunk-dl-overlay').remove()" style="padding:9px 20px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);">
               ✕ Close
             </button>
           </div>
         `;
+        const openBtn = box.querySelector('.chunk-open-btn');
+        if (openBtn) openBtn.addEventListener('click', () => window.open(result.blobUrl, '_blank', 'noopener,noreferrer'));
       } catch(err) {
         document.body.removeChild(overlay);
         alert('Download failed: ' + err.message);
@@ -2534,6 +2542,7 @@
           // Mobile: open blob in new tab — lets native apps (PDF viewer, etc.) handle it
           document.body.removeChild(overlay);
           const opened = window.open(blobUrl, '_blank');
+          if (opened) { try { opened.opener = null; } catch (_) {} }
           if (!opened) {
             // Pop-up blocked — show manual open button
             document.body.appendChild(overlay);
@@ -2542,7 +2551,7 @@
               <h3>File Ready</h3>
               <p style="word-break:break-word;margin-bottom:16px;">${escHtml(fileObj.displayName)}</p>
               <div style="display:flex;gap:10px;justify-content:center;">
-                <a href="${blobUrl}" target="_blank" style="padding:9px 20px;background:var(--accent-gradient);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;color:#000;text-decoration:none;">⇗ Open File</a>
+                <a href="${escHtml(blobUrl)}" target="_blank" rel="noopener noreferrer" style="padding:9px 20px;background:var(--accent-gradient);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;color:#000;text-decoration:none;">⇗ Open File</a>
                 <button onclick="this.closest('.chunk-dl-overlay').remove()" style="padding:9px 20px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);">✕ Close</button>
               </div>`;
           }
@@ -2557,7 +2566,7 @@
               <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);gap:10px;">
                 <span style="font-weight:700;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(fileObj.displayName)}</span>
                 <div style="display:flex;gap:8px;flex-shrink:0;">
-                  <a href="${blobUrl}" target="_blank" style="padding:5px 12px;background:rgba(0,229,204,0.1);border:1px solid rgba(0,229,204,0.25);color:var(--accent);border-radius:8px;font:inherit;font-size:.8rem;font-weight:700;text-decoration:none;">⇗ Open</a>
+                  <a href="${escHtml(blobUrl)}" target="_blank" rel="noopener noreferrer" style="padding:5px 12px;background:rgba(30,58,95,0.1);border:1px solid rgba(30,58,95,0.25);color:var(--accent);border-radius:8px;font:inherit;font-size:.8rem;font-weight:700;text-decoration:none;">⇗ Open</a>
                   <button onclick="document.getElementById('previewOverlay').remove()" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit;font-weight:700;">✕ Close</button>
                 </div>
               </div>
@@ -2703,7 +2712,7 @@
     /* ═══════════════════════════════════════
        HELPERS
     ═══════════════════════════════════════ */
-    function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function escHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
     function escAttr(s) { return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
 
     /* ── Init stats on load ── */
@@ -2932,7 +2941,7 @@
       if (f.isChunked) {
         await triggerChunkedDownload(f);
       } else {
-        window.open(DrDrive.getDownloadUrl(f.id), '_blank');
+        window.open(DrDrive.getDownloadUrl(f.id), '_blank', 'noopener,noreferrer');
       }
     }
 

@@ -158,8 +158,13 @@
       document.getElementById('idStage').style.display = 'grid';
 
       const photoEl = document.getElementById('cardPhoto');
-      if (user.photoUrl) {
-        photoEl.innerHTML = `<img src="${user.photoUrl}" alt="Member Photo" />`;
+      const safePhoto = String(user.photoUrl || '').trim();
+      if (safePhoto && (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(safePhoto) || /^https:\/\//i.test(safePhoto))) {
+        const img = document.createElement('img');
+        img.src = safePhoto;
+        img.alt = 'Member Photo';
+        photoEl.textContent = '';
+        photoEl.appendChild(img);
       } else {
         photoEl.textContent = user.role === 'teacher' ? '👨‍🏫' : user.role === 'staff' ? '🪪' : '🎓';
       }

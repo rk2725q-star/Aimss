@@ -698,8 +698,14 @@
       const icons = { pending: '⏳', active: '✍️', done: '✅' };
       const el = document.createElement('div');
       el.className = `ebook-chapter-item ${state}`;
-      el.id = 'ch-' + title.replace(/\W/g,'_');
-      el.innerHTML = `<span class="ch-icon">${icons[state]}</span><span>${title}</span>`;
+      el.id = 'ch-' + String(title || '').replace(/\W/g,'_');
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'ch-icon';
+      iconSpan.textContent = icons[state] || '⏳';
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = String(title || '');
+      el.appendChild(iconSpan);
+      el.appendChild(titleSpan);
       chapterListEl.appendChild(el);
       log.scrollTop = log.scrollHeight;
       return el;
@@ -718,11 +724,19 @@
       if (progressCard) progressCard.remove();
       const card = document.createElement('div');
       card.className = 'ebook-success-card';
-      card.innerHTML = `
-        <h3>🎉 eBook Ready!</h3>
-        <p><strong>"${title}"</strong> — ${chapCount} chapters generated successfully.</p>
-        <p style="margin-top:6px;">Click <strong>Download PDF</strong> in the top right corner.</p>
-      `;
+      const h3 = document.createElement('h3');
+      h3.textContent = '🎉 eBook Ready!';
+      const p1 = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = `"${String(title || '')}"`;
+      p1.appendChild(strong);
+      p1.appendChild(document.createTextNode(` — ${Number(chapCount) || 0} chapters generated successfully.`));
+      const p2 = document.createElement('p');
+      p2.style.marginTop = '6px';
+      p2.innerHTML = 'Click <strong>Download PDF</strong> in the top right corner.';
+      card.appendChild(h3);
+      card.appendChild(p1);
+      card.appendChild(p2);
       log.appendChild(card);
       log.scrollTop = log.scrollHeight;
       document.getElementById('ebookDownloadBtn').classList.add('visible');

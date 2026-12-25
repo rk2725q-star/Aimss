@@ -277,12 +277,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     docCountBadge.textContent = docs.length + ' doc' + (docs.length !== 1 ? 's' : '');
 
-    docList.innerHTML = docs.map(doc => {
+    docList.innerHTML = docs.map((doc, idx) => {
       const icon = DOC_ICONS[doc.file_type] || '📄';
       const date = doc.created_at ? new Date(doc.created_at).toLocaleDateString('en-IN', { day:'2-digit', month:'short' }) : '';
       const chunks = doc.total_chunks || 1;
       return `
-        <div class="doc-item" data-id="${doc.id}">
+        <div class="doc-item" data-id="${escHtml(doc.id)}">
           <div class="doc-item-icon">${icon}</div>
           <div class="doc-item-info">
             <div class="doc-item-title" title="${escHtml(doc.title)}">${escHtml(doc.title)}</div>
@@ -297,16 +297,24 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div class="doc-item-actions">
-            <button class="btn-del" data-doc='${JSON.stringify({source_name:doc.source_name,uploaded_by:doc.uploaded_by,class_level:doc.class_level,subject:doc.subject,title:doc.title})}'>Delete</button>
+            <button class="btn-del" data-idx="${idx}">Delete</button>
           </div>
         </div>
       `;
     }).join('');
 
-    // Wire delete buttons
+    // Wire delete buttons safely by index (avoids JSON attribute quote injection)
     docList.querySelectorAll('.btn-del').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const docMeta = JSON.parse(btn.dataset.doc);
+        const doc = docs[Number(btn.dataset.idx)];
+        if (!doc) return;
+        const docMeta = {
+          source_name: doc.source_name,
+          uploaded_by: doc.uploaded_by,
+          class_level: doc.class_level,
+          subject: doc.subject,
+          title: doc.title
+        };
         if (!confirm(`Delete "${docMeta.title}" and all its chunks from the knowledge base?`)) return;
         btn.textContent = '…';
         btn.disabled = true;

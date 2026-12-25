@@ -109,10 +109,14 @@ USING (
   OR (SELECT role FROM public.profiles WHERE id = auth.uid()) = 'admin'
 );
 
--- All authenticated users can READ
+-- Institution-scoped authenticated reads (+ legacy unscoped docs)
 CREATE POLICY "Users can read rag_documents"
 ON public.rag_documents FOR SELECT TO authenticated
-USING (true);
+USING (
+  upper(trim(coalesce(institution_id, ''))) = upper(trim(coalesce((SELECT institution_id FROM public.profiles WHERE id = auth.uid() LIMIT 1), '')))
+  OR coalesce(trim(institution_id), '') = ''
+  OR uploaded_by = auth.email()
+);
 
 -- ── Step 7: Verify everything ─────────────────────────────────
 SELECT

@@ -14,16 +14,28 @@
 -- But profiles has USING (id = auth.uid()) which ALSO needs to query profiles —
 -- causing a recursive/deadlock issue. Fix: grant anon role-read or use JWT claim.
 
--- Drop the restrictive profile policies that cause the deadlock
+-- Helper prevents recursive deadlock without exposing profiles via USING (true)
+CREATE OR REPLACE FUNCTION public.get_my_role()
+RETURNS TEXT LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+AS $$ SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1; $$;
+
+CREATE OR REPLACE FUNCTION public.get_my_institution()
+RETURNS TEXT LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+AS $$ SELECT institution_id FROM public.profiles WHERE id = auth.uid() LIMIT 1; $$;
+
 DROP POLICY IF EXISTS "Users can read own profile" ON public.profiles;
 DROP POLICY IF EXISTS "Admins can read institution profiles" ON public.profiles;
 
--- Re-create: allow all authenticated users to read their own profile row
--- (needed for the yt_videos RLS to work — it does a subquery on profiles)
 CREATE POLICY "Users can read own profile"
 ON public.profiles FOR SELECT TO authenticated
-USING (true);  -- allow any authenticated user to read all profiles
-               -- (institution scoping is handled at query level in the app)
+USING (id = auth.uid());
+
+CREATE POLICY "Admins can read institution profiles"
+ON public.profiles FOR SELECT TO authenticated
+USING (
+  institution_id = public.get_my_institution()
+  AND public.get_my_role() = 'admin'
+);
 
 -- Keep update/insert policies as before
 DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
@@ -43,26 +55,33 @@ DROP POLICY IF EXISTS "Teachers can delete yt_videos"   ON public.yt_videos;
 DROP POLICY IF EXISTS "Anyone can view yt_videos"       ON public.yt_videos;
 DROP POLICY IF EXISTS "All authenticated can view yt_videos" ON public.yt_videos;
 
--- INSERT: teachers and admins can insert
+-- INSERT: teachers and admins can insert for their own institution
 CREATE POLICY "Teachers can insert yt_videos"
 ON public.yt_videos FOR INSERT TO authenticated
 WITH CHECK (
-  (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) IN ('teacher', 'admin')
+  public.get_my_role() IN ('teacher', 'admin')
+  AND (
+    upper(trim(coalesce(institution_id, ''))) = upper(trim(coalesce(public.get_my_institution(), '')))
+    OR coalesce(trim(institution_id), '') = ''
+  )
 );
 
--- DELETE: teacher can delete their own; admin can delete any
+-- DELETE: teacher can delete their own; admin can delete within their institution
 CREATE POLICY "Teachers can delete yt_videos"
 ON public.yt_videos FOR DELETE TO authenticated
 USING (
   uploaded_by = auth.email()
-  OR (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
+  OR (public.get_my_role() = 'admin' AND upper(trim(coalesce(institution_id, ''))) = upper(trim(coalesce(public.get_my_institution(), ''))))
 );
 
--- SELECT: all authenticated users can read all videos
--- (class/board filtering is done client-side for flexibility)
+-- SELECT: institution-scoped authenticated users (+ legacy unscoped videos)
 CREATE POLICY "Anyone can view yt_videos"
 ON public.yt_videos FOR SELECT TO authenticated
-USING (true);
+USING (
+  upper(trim(coalesce(institution_id, ''))) = upper(trim(coalesce(public.get_my_institution(), '')))
+  OR coalesce(trim(institution_id), '') = ''
+  OR uploaded_by = auth.email()
+);
 
 -- ── Step 3: Verify ─────────────────────────────────────────────
 SELECT 'yt_videos policies:' as info;

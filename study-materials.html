@@ -936,7 +936,7 @@
       if (f.isChunked) {
         triggerChunkedDownload(f);
       } else {
-        window.open(DrDrive.getDownloadUrl(f.id), '_blank');
+        window.open(DrDrive.getDownloadUrl(f.id), '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -962,9 +962,11 @@
             Saved to Downloads. On mobile, tap <strong style="color:var(--accent);">Open File</strong> to open now.
           </p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <button onclick="window.open('${result.blobUrl}','_blank')" style="padding:9px 20px;background:var(--accent-gradient);border:none;border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:#000;">⇗ Open File</button>
-            <button onclick="this.closest('.chunk-dl-overlay').remove()" style="padding:9px 20px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);">✕ Close</button>
+            <button type="button" class="chunk-open-btn" style="padding:9px 20px;background:var(--accent-gradient);border:none;border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:#000;">⇗ Open File</button>
+            <button type="button" onclick="this.closest('.chunk-dl-overlay').remove()" style="padding:9px 20px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);">✕ Close</button>
           </div>`;
+        const openBtn = box.querySelector('.chunk-open-btn');
+        if (openBtn) openBtn.addEventListener('click', () => window.open(result.blobUrl, '_blank', 'noopener,noreferrer'));
       } catch(err) {
         document.body.removeChild(overlay);
         alert('Download failed: ' + err.message);
@@ -991,6 +993,7 @@
           // Open in new tab so device's native app (PDF viewer etc.) handles it
           document.body.removeChild(overlay);
           const opened = window.open(blobUrl, '_blank');
+          if (opened) { try { opened.opener = null; } catch (_) {} }
           if (!opened) {
             // Popup blocked — show manual open button
             document.body.appendChild(overlay);
@@ -999,7 +1002,7 @@
               <h3>File Ready</h3>
               <p style="word-break:break-word;margin-bottom:16px;">${escHtml(fileObj.displayName)}</p>
               <div style="display:flex;gap:10px;justify-content:center;">
-                <a href="${blobUrl}" target="_blank" style="padding:9px 20px;background:var(--accent-gradient);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;color:#000;text-decoration:none;">⇗ Open File</a>
+                <a href="${escHtml(blobUrl)}" target="_blank" rel="noopener noreferrer" style="padding:9px 20px;background:var(--accent-gradient);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;color:#000;text-decoration:none;">⇗ Open File</a>
                 <button onclick="this.closest('.chunk-dl-overlay').remove()" style="padding:9px 20px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--muted);">✕ Close</button>
               </div>`;
           }
@@ -1103,7 +1106,7 @@
     /* ═══════════════════════════════════════
        HELPERS
     ═══════════════════════════════════════ */
-    function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function escHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
     function escAttr(s) { return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
   </script>
 </body>

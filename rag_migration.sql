@@ -76,10 +76,14 @@ USING (
   OR (SELECT role FROM public.profiles WHERE id = auth.uid()) = 'admin'
 );
 
--- ── Step 7: RLS — All authenticated users can READ ───────────
+-- ── Step 7: RLS — Institution-scoped authenticated reads ─────
 CREATE POLICY "Users can read rag_documents"
 ON public.rag_documents FOR SELECT TO authenticated
-USING (true);
+USING (
+  upper(trim(coalesce(institution_id, ''))) = upper(trim(coalesce((SELECT institution_id FROM public.profiles WHERE id = auth.uid() LIMIT 1), '')))
+  OR coalesce(trim(institution_id), '') = ''
+  OR uploaded_by = auth.email()
+);
 
 -- ── Step 8: HIGH-PERFORMANCE INDEXES ─────────────────────────
 

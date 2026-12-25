@@ -45,20 +45,22 @@ RETURNS TABLE (
 )
 LANGUAGE sql
 SECURITY DEFINER
+SET search_path = public
 AS $$
   SELECT
-    year_month,
-    SUM(prompt_tokens)::BIGINT     AS prompt_tokens,
-    SUM(completion_tokens)::BIGINT AS completion_tokens,
-    SUM(total_tokens)::BIGINT      AS total_tokens,
-    SUM(requests)::BIGINT          AS requests,
-    COUNT(DISTINCT user_id)::BIGINT AS unique_users
-  FROM public.token_usage
-  GROUP BY year_month
-  ORDER BY year_month;
+    t.year_month,
+    SUM(t.prompt_tokens)::BIGINT     AS prompt_tokens,
+    SUM(t.completion_tokens)::BIGINT AS completion_tokens,
+    SUM(t.total_tokens)::BIGINT      AS total_tokens,
+    SUM(t.requests)::BIGINT          AS requests,
+    COUNT(DISTINCT t.user_id)::BIGINT AS unique_users
+  FROM public.token_usage t
+  WHERE (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) IN ('admin', 'teacher')
+  GROUP BY t.year_month
+  ORDER BY t.year_month;
 $$;
 
--- Allow any authenticated user to call this RPC
+REVOKE ALL ON FUNCTION public.get_all_users_token_usage() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_all_users_token_usage() TO authenticated;
 
 SELECT '✅ token_usage table + RPC ready!' AS status;

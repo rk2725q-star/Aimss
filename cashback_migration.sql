@@ -53,6 +53,7 @@ RETURNS TABLE (
 )
 LANGUAGE sql
 SECURITY DEFINER
+SET search_path = public
 AS $$
   SELECT
     COALESCE(SUM(amount), 0)::NUMERIC                          AS total_amount,
@@ -62,9 +63,14 @@ AS $$
     COUNT(*) FILTER (WHERE tier = 4)::BIGINT                   AS merit_count,
     COALESCE(SUM(amount) FILTER (WHERE status = 'pending'), 0)::NUMERIC AS pending_amount
   FROM public.student_cashback
-  WHERE user_id = p_user_id;
+  WHERE user_id = p_user_id
+    AND (
+      p_user_id = auth.uid()
+      OR (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
+    );
 $$;
 
+REVOKE ALL ON FUNCTION public.get_student_cashback_summary(UUID) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_student_cashback_summary(UUID) TO authenticated;
 
 -- ═══════════════════════════════════════════════════════════════
@@ -82,19 +88,22 @@ RETURNS TABLE (
 )
 LANGUAGE sql
 SECURITY DEFINER
+SET search_path = public
 AS $$
   SELECT
     user_id,
     SUM(amount)::NUMERIC AS total_amount,
     MAX(pct_at_test)     AS best_pct
   FROM public.student_cashback
-  WHERE institution_id = p_institution_id
+  WHERE upper(trim(institution_id)) = upper(trim(p_institution_id))
+    AND upper(trim(institution_id)) = upper(trim(COALESCE((SELECT institution_id FROM public.profiles WHERE id = auth.uid() LIMIT 1), '')))
     AND class_name     = p_class_name
   GROUP BY user_id
   ORDER BY total_amount DESC, best_pct DESC
   LIMIT 50;
 $$;
 
+REVOKE ALL ON FUNCTION public.get_class_cashback_leaderboard(TEXT, TEXT) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_class_cashback_leaderboard(TEXT, TEXT) TO authenticated;
 
 SELECT '✅ student_cashback table + RPC ready!' AS status;

@@ -30,12 +30,8 @@
   const SUPABASE_URL  = 'https://pgrjzsqylhchmelmwhkv.supabase.co';
   const SUPABASE_KEY  = 'sb_publishable_iw8Pmvpylj0rGyl5Bs_19w_SEdfUdYh';
 
-  /* ── Gate codes — these are validated server-side via Supabase RPC.
-        The client-side check here is just a quick UX guard to avoid
-        unnecessary round-trips for obviously wrong codes.
-        True enforcement is in Supabase (DB function / RLS).       ──*/
-  const _TC = atob('RFJBSU1TUzIwMjQ=');   // teacher registration gate
-  const _AC = atob('QUlNU1MtSEVBRE1BU1RFUi0yMDI0'); // admin (headmaster) registration gate
+  // Teacher & Admin registration codes are verified server-side via Supabase RPC
+  // (verify_registration_code in security_hardening_migration.sql) — zero client secrets.
 
   /* ── Rate Limiting Config ───────────────────────────────────── */
   const MAX_FAILS      = 5;        // lock after this many consecutive failures
@@ -153,33 +149,57 @@
 
     const { teacherCode = '', institutionCode = '', adminCode = '', institutionName = '', extraFields = {} } = opts;
 
-    // ── Admin self-registration ──
+    const instId = (institutionCode || '').trim().toUpperCase();
+
+    // ── Admin self-registration (server-side verified) ──
     if (role === 'admin') {
-      if (!adminCode || adminCode.trim() !== _AC) {
-        return { success: false, error: 'Invalid Headmaster Registration Code. Contact Dr.AIMSS platform support.' };
+      if (!adminCode || adminCode.trim().length < 4) {
+        return { success: false, error: 'Please enter the Headmaster Registration Code.' };
       }
-      if (!institutionCode || institutionCode.trim().length < 3) {
+      if (!instId || instId.length < 3) {
         return { success: false, error: 'Please enter a School Code (min 3 characters).' };
+      }
+      try {
+        const { data: ok, error: rpcErr } = await supabase.rpc('verify_registration_code', {
+          p_role: 'admin',
+          p_code: adminCode.trim(),
+          p_institution_id: instId
+        });
+        if (rpcErr || ok !== true) {
+          return { success: false, error: 'Invalid or unconfigured Headmaster Registration Code.' };
+        }
+      } catch (_) {
+        return { success: false, error: 'Registration code verification failed.' };
       }
     }
 
-    // ── Teacher registration ──
+    // ── Teacher registration (server-side verified) ──
     if (role === 'teacher') {
-      if (!teacherCode || teacherCode.trim().toUpperCase() !== _TC) {
-        return { success: false, error: 'Invalid teacher registration code. Contact the academy admin.' };
+      if (!teacherCode || teacherCode.trim().length < 4) {
+        return { success: false, error: 'Please enter your Teacher Registration Code.' };
+      }
+      try {
+        const { data: ok, error: rpcErr } = await supabase.rpc('verify_registration_code', {
+          p_role: 'teacher',
+          p_code: teacherCode.trim(),
+          p_institution_id: instId
+        });
+        if (rpcErr || ok !== true) {
+          return { success: false, error: 'Invalid teacher registration code. Contact your academy admin.' };
+        }
+      } catch (_) {
+        return { success: false, error: 'Teacher registration verification failed.' };
       }
     }
 
     // Institution code required for teacher + student
-    if (role !== 'admin' && (!institutionCode || institutionCode.trim().length < 3)) {
+    if (role !== 'admin' && (!instId || instId.length < 3)) {
       return { success: false, error: 'Please enter a valid School / Institution Code.' };
     }
 
     if (!['student', 'teacher', 'admin', 'staff'].includes(role)) {
       return { success: false, error: 'Invalid role selected.' };
     }
-
-    const instId = institutionCode.trim().toUpperCase();
 
     // Sign up
     const { data, error } = await supabase.auth.signUp({
@@ -285,17 +305,13 @@
         // Use metadata as the profile for this session
         profile = { role: meta_role, institution_id: meta_inst };
       } else if (!meta_role) {
-        // Truly no role anywhere — legacy account with no metadata at all
-        // Allow login on the portal they're using (trust the portal they chose)
-        try {
-          await supabase.from('profiles').upsert({
-            id:             user.id,
-            role:           expectedRole,
-            institution_id: meta?.institutionCode?.trim().toUpperCase() || '',
-            email:          user.email
-          }, { onConflict: 'id' });
-        } catch(_) { /* non-blocking */ }
-        profile = { role: expectedRole, institution_id: meta?.institutionCode?.trim().toUpperCase() || null };
+        // Security: fail closed — never auto-promote roleless accounts to admin/teacher
+        await supabase.auth.signOut();
+        recordFailedAttempt(expectedRole);
+        return {
+          success: false,
+          error: 'Account role is not provisioned. Contact your academy administrator.'
+        };
       } else {
         // Has metadata role but it doesn't match this portal — wrong portal
         await supabase.auth.signOut();
@@ -416,14 +432,10 @@
         window.location.href = portalMap[meta_role] || loginPage;
         return;
       } else {
-        // Truly no role data — assign expected role (legacy account)
-        try {
-          await supabase.from('profiles').upsert({
-            id: user.id, role: expectedRole,
-            institution_id: '', email: user.email
-          }, { onConflict: 'id' });
-        } catch(_) {}
-        profile = { role: expectedRole, institution_id: null, board: null, class_name: null };
+        // Security: fail closed — never grant dashboard access without a verified DB/JWT role
+        await supabase.auth.signOut();
+        window.location.href = loginPage;
+        return;
       }
     }
 

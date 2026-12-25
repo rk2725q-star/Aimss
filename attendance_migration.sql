@@ -57,7 +57,8 @@ CREATE POLICY "teacher_full_records" ON attendance_records
     )
   );
 
--- Students can read their OWN records only
+-- Students can read attendance records matching their profile email/name in their institution
+DROP POLICY IF EXISTS "student_read_own" ON attendance_records;
 CREATE POLICY "student_read_own" ON attendance_records
   FOR SELECT USING (
     EXISTS (
@@ -66,5 +67,6 @@ CREATE POLICY "student_read_own" ON attendance_records
       WHERE s.id = attendance_records.student_id
         AND p.id = auth.uid()
         AND p.role = 'student'
+        AND lower(coalesce(s.name, '')) = lower(coalesce(p.full_name, p.email, ''))
     )
   );

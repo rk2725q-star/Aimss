@@ -280,6 +280,16 @@
     let allVideos = [];
     let activeCategory = 'all';
 
+    function escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function safeYtId(id) {
+      const s = String(id == null ? '' : id).trim();
+      return /^[a-zA-Z0-9_-]{6,20}$/.test(s) ? s : '';
+    }
+
     async function loadVideos() {
       const grid = document.getElementById('ytGrid');
       try {
@@ -342,7 +352,7 @@
         if (grid) grid.innerHTML = `
           <div class="yt-empty" style="grid-column:1/-1;">
             <div class="e-icon">⚠️</div>
-            <div style="color:#f87171;font-size:.9rem;">Could not load videos.<br><small>${e.message}</small></div>
+            <div style="color:#f87171;font-size:.9rem;">Could not load videos.<br><small>${escHtml(e.message)}</small></div>
           </div>`;
       }
     }
@@ -384,30 +394,31 @@
       const grid = document.getElementById('ytGrid');
       if (!grid) return;
       if (filtered.length === 0) {
-        const label = activeCategory !== 'all' ? ` for <strong>${activeCategory}</strong>` : '';
+        const label = activeCategory !== 'all' ? ` for <strong>${escHtml(activeCategory)}</strong>` : '';
         grid.innerHTML = `<div class="yt-empty" style="grid-column:1/-1;"><div class="e-icon">📭</div><div>No videos found${label}. Ask your teacher to add some!</div></div>`;
         return;
       }
 
       grid.innerHTML = '';
       filtered.forEach(v => {
-        const thumb = `https://img.youtube.com/vi/${v.video_id}/mqdefault.jpg`;
+        const vid = safeYtId(v.video_id);
+        const thumb = vid ? `https://img.youtube.com/vi/${vid}/mqdefault.jpg` : '';
         const card = document.createElement('div');
         card.className = 'yt-card';
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-label', 'Play: ' + v.title);
+        card.setAttribute('aria-label', 'Play: ' + String(v.title || ''));
         card.innerHTML = `
           <div class="yt-thumb">
-            <img src="${thumb}" alt="${v.title}" loading="lazy" onerror="this.parentElement.style.background='#1a1a2e'">
-            <div class="yt-cat-badge">${v.category}</div>
+            ${thumb ? `<img src="${thumb}" alt="${escHtml(v.title)}" loading="lazy" onerror="this.parentElement.style.background='#1a1a2e'">` : `<div style="width:100%;height:100%;background:#1a1a2e;"></div>`}
+            <div class="yt-cat-badge">${escHtml(v.category)}</div>
             <div class="yt-play">
               <svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
             </div>
           </div>
           <div class="yt-info">
-            <div class="yt-title">${v.title}</div>
-            ${v.description ? `<div class="yt-desc">${v.description}</div>` : ''}
+            <div class="yt-title">${escHtml(v.title)}</div>
+            ${v.description ? `<div class="yt-desc">${escHtml(v.description)}</div>` : ''}
           </div>`;
         card.onclick = () => openPlayer(v);
         card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') openPlayer(v); };
@@ -416,13 +427,15 @@
     }
 
     function openPlayer(v) {
+      const vid = safeYtId(v.video_id);
+      if (!vid) return;
       document.getElementById('vidPlayerTitle').textContent = v.title;
       document.getElementById('vidPlayerMeta').textContent =
         v.category + (v.description ? ' · ' + v.description : '');
       document.getElementById('vidPlayerFrame').src =
-        `https://www.youtube.com/embed/${v.video_id}?autoplay=1&rel=0`;
+        `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`;
       document.getElementById('vidPlayerYTBtn').href =
-        `https://www.youtube.com/watch?v=${v.video_id}`;
+        `https://www.youtube.com/watch?v=${vid}`;
       document.getElementById('vidPlayerOverlay').classList.add('open');
       document.body.style.overflow = 'hidden';
     }

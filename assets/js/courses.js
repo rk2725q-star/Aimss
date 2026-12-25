@@ -63,28 +63,44 @@
 
   const subjectEmoji = { physics: '🔬', chemistry: '⚗️', biology: '🧬', mathematics: '📐' };
 
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeYtId(id) {
+    const s = String(id == null ? '' : id).trim();
+    return /^[a-zA-Z0-9_-]{6,20}$/.test(s) ? s : '';
+  }
+
   function createCard(course) {
     const el = document.createElement('article');
     el.className = 'gfg-card';
     el.dataset.class = course.classLevel;
     el.dataset.subject = course.subject;
+    const vid = safeYtId(course.videoId);
+    const thumbStyle = vid
+      ? `background-image: url('https://img.youtube.com/vi/${vid}/mqdefault.jpg');`
+      : `background: linear-gradient(135deg, #1E3A5F, #C2185B);`;
+    const subjRaw = String(course.subject || '');
+    const subjLabel = subjRaw ? subjRaw.charAt(0).toUpperCase() + subjRaw.slice(1) : '';
     el.innerHTML = `
-      <div class="gfg-card-thumb" style="background-image: url('https://img.youtube.com/vi/${course.videoId}/mqdefault.jpg');">
-        ${course.badge ? `<span class="gfg-card-badge${course.badge === 'Bestseller' ? '' : ' free'}">${course.badge}</span>` : ''}
+      <div class="gfg-card-thumb" style="${thumbStyle}">
+        ${course.badge ? `<span class="gfg-card-badge${course.badge === 'Bestseller' ? '' : ' free'}">${escHtml(course.badge)}</span>` : ''}
         <div class="gfg-card-play">
           <svg viewBox="0 0 24 24" width="40" height="40" fill="white"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
         </div>
       </div>
       <div class="gfg-card-body">
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span class="gfg-card-level">${classLabels[course.classLevel] || course.classLevel}</span>
-          <span style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">${subjectEmoji[course.subject] || ''} ${course.subject.charAt(0).toUpperCase() + course.subject.slice(1)}</span>
+          <span class="gfg-card-level">${escHtml(classLabels[course.classLevel] || course.classLevel)}</span>
+          <span style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">${subjectEmoji[course.subject] || ''} ${escHtml(subjLabel)}</span>
         </div>
-        <h3 class="gfg-card-title">${course.title}</h3>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 0.85rem;">${course.instructor}</p>
+        <h3 class="gfg-card-title">${escHtml(course.title)}</h3>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 0.85rem;">${escHtml(course.instructor)}</p>
         <div class="gfg-card-stats">
-          <span class="gfg-rating">${starSVG} ${course.rating}</span>
-          <span>• ${course.learners}+ learners</span>
+          <span class="gfg-rating">${starSVG} ${escHtml(course.rating)}</span>
+          <span>• ${escHtml(course.learners)}+ learners</span>
         </div>
       </div>
       <div class="gfg-card-footer">
@@ -93,7 +109,8 @@
       </div>
     `;
     el.addEventListener('click', () => {
-      window.open(`https://www.youtube.com/watch?v=${course.videoId}`, '_blank');
+      if (!vid) return;
+      window.open(`https://www.youtube.com/watch?v=${vid}`, '_blank', 'noopener,noreferrer');
     });
     return el;
   }

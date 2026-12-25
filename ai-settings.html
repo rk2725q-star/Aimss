@@ -665,7 +665,7 @@
     <div class="pwd-modal">
       <h3>🔒 Admin Authentication</h3>
       <p>Enter the reset password to clear token usage statistics. This action cannot be undone.</p>
-      <input type="password" class="pwd-input" id="pwdInput" placeholder="••••••" maxlength="12" autocomplete="off">
+      <input type="password" class="pwd-input" id="pwdInput" placeholder="Account Password" maxlength="128" autocomplete="current-password">
       <div class="pwd-error" id="pwdError"></div>
       <div class="pwd-actions">
         <button class="pwd-cancel" id="pwdCancel">Cancel</button>
@@ -682,7 +682,6 @@
      TOKEN DASHBOARD v2 — Monthly + Yearly | Supabase | Pwd Reset
   ═══════════════════════════════════════════════════════════════ */
 
-  const RESET_PASSWORD = '200520';
   let CURRENT_VIEW = 'monthly'; // 'monthly' | 'yearly'
   let CURRENT_SCOPE = 'mine';   // 'mine' | 'all'
 
@@ -967,8 +966,7 @@
         refreshNvidiaBtn.disabled = true;
 
         try {
-          const key = window.NVIDIA_KEY_PRIMARY || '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';
-          const models = await fetchNvidiaModels(key);
+          const models = await fetchNvidiaModels();
           if (models && models.length > 0) {
             const currentModel = localStorage.getItem('aimss-selected-nvidia-model') || '';
             populateDropdown(nvidiaModelSelect, models, currentModel);
@@ -1002,8 +1000,7 @@
         refreshGeminiBtn.disabled = true;
 
         try {
-          const key = window.NVIDIA_KEY_FALLBACK || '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';
-          const models = await fetchNvidiaModels(key);
+          const models = await fetchNvidiaModels();
           if (models && models.length > 0) {
             const currentModel = localStorage.getItem('aimss-selected-geminipro-model') || '';
             populateDropdown(geminiModelSelect, models, currentModel);
@@ -1086,14 +1083,26 @@
       });
 
       const doReset = async () => {
-        if (pwdInput.value !== RESET_PASSWORD) {
-          pwdError.textContent = '❌ Wrong password. Access denied.';
+        const enteredPwd = pwdInput.value;
+        if (!enteredPwd) {
+          pwdError.textContent = '❌ Enter your account password to confirm reset.';
+          return;
+        }
+        const sb = window.DrAuth?.getClient?.();
+        const user = sb ? (await sb.auth.getUser()).data?.user : null;
+        if (!sb || !user?.email) {
+          pwdError.textContent = '❌ Sign in with your teacher/admin account to reset remote stats.';
+          return;
+        }
+        const { error: authErr } = await sb.auth.signInWithPassword({ email: user.email, password: enteredPwd });
+        if (authErr) {
+          pwdError.textContent = '❌ Password verification failed. Access denied.';
           pwdInput.classList.add('shake');
           setTimeout(() => pwdInput.classList.remove('shake'), 400);
           pwdInput.value = '';
           return;
         }
-        // ✅ Correct password
+        // ✅ Authenticated password confirmed
         pwdOverlay.classList.remove('open');
         try {
           const allStats = JSON.parse(localStorage.getItem('aimss-token-usage') || '{}');
@@ -1104,12 +1113,7 @@
           } else {
             const year = yearSelect.value;
             Object.keys(allStats).filter(k => k.startsWith(year + '-')).forEach(k => delete allStats[k]);
-            // Delete all months of this year from Supabase
-            const sb = window.DrAuth?.getClient?.();
-            const user = sb ? (await sb.auth.getUser()).data?.user : null;
-            if (sb && user) {
-              await sb.from('token_usage').delete().eq('user_id', user.id).like('year_month', year + '-%');
-            }
+            await sb.from('token_usage').delete().eq('user_id', user.id).like('year_month', year + '-%');
           }
           localStorage.setItem('aimss-token-usage', JSON.stringify(allStats));
           initMonthList();

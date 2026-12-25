@@ -4,15 +4,22 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { message } = req.body || {};
-    if (!message || typeof message !== 'string') {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { message } = body;
+    if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Message is required' });
     }
+    if (message.length > 4000) {
+      return res.status(400).json({ error: 'Message exceeds maximum length' });
+    }
 
-    const apiKey = process.env.NVIDIA_API_KEY || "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";
+    const apiKey = process.env.NVIDIA_API_KEY;
+    if (!apiKey) {
+      return res.status(503).json({ error: 'AI service key is not configured on the server' });
+    }
 
-    const systemPrompt = `You are FutureGen Institute's AI assistant.
-Answer clearly for NEET, Matric, and CBSE students.
+    const systemPrompt = `You are Dr.AIMSS Educational Academy's AI assistant.
+Answer clearly for NEET, Stateboard, and CBSE students.
 Be concise, accurate, and motivating.
 If asked about admissions/fees, ask for class and target year before specific recommendations.`;
 
@@ -26,21 +33,21 @@ If asked about admissions/fees, ask for class and target year before specific re
         model: 'meta/llama-3.1-8b-instruct',
         messages: [
           { role: 'system', content: systemPrompt },
-          { role: 'user', content: message }
+          { role: 'user', content: message.trim() }
         ],
         max_tokens: 280
       })
     });
 
     if (!response.ok) {
-      const errText = await response.text();
-      return res.status(502).json({ error: `NVIDIA API request failed: ${errText}` });
+      return res.status(502).json({ error: `Upstream AI service returned HTTP ${response.status}` });
     }
 
     const data = await response.json();
     const text = data.choices?.[0]?.message?.content || 'I am here to help. Please ask your question again.';
     return res.status(200).json({ reply: text });
   } catch (err) {
-    return res.status(500).json({ error: err.message || 'Unexpected server error' });
+    console.error('[api/chat] Error:', err?.message || err);
+    return res.status(500).json({ error: 'Unexpected AI chat error' });
   }
 }

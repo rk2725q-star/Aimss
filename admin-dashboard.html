@@ -273,13 +273,14 @@
             <button onclick="copyCode('shareSchoolCode','schoolCopyBtn')" id="schoolCopyBtn" style="background:rgba(30,58,95,0.1);border:1px solid rgba(30,58,95,0.25);border-radius:8px;color:#162C49;font-family:inherit;font-size:.72rem;font-weight:700;padding:5px 12px;cursor:pointer;transition:all .2s;">📋 Copy Code</button>
           </div>
 
-          <!-- Teacher Code (click to reveal \u2014 share privately with teachers) -->
-          <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(139,92,246,0.2);border-radius:13px;padding:14px 16px;">
-            <div style="font-size:.68rem;font-weight:800;color:#94a3b8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">🔑 Teacher Registration Code</div>
-            <div id="teacherCodeBlur" style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#c4b5fd;letter-spacing:.04em;margin-bottom:6px;filter:blur(5px);user-select:none;transition:filter .3s;" onclick="revealTeacherCode()" title="Click to reveal">••••••••••</div>
-            <div style="font-size:.71rem;color:#6E615A;margin-bottom:10px;">Share with <strong style="color:#1D1715;">teachers only</strong> — <button onclick="revealTeacherCode()" id="revealCodeBtn" style="background:none;border:none;color:#C2185B;font-size:.71rem;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">Click to reveal</button></div>
-            <button onclick="copyCode('teacherCodeDisplay','teacherCopyBtn')" id="teacherCopyBtn" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);border-radius:8px;color:#c4b5fd;font-family:inherit;font-size:.72rem;font-weight:700;padding:5px 12px;cursor:pointer;transition:all .2s;">📋 Copy Code</button>
-            <span id="teacherCodeDisplay" style="display:none;">DRAIMSS2024</span>
+          <!-- Teacher Code — managed server-side in Supabase registration_codes -->
+          <div style="background:#FAF8FA;border:1px solid #E4DCE4;border-radius:13px;padding:14px 16px;">
+            <div style="font-size:.68rem;font-weight:800;color:#6E615A;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">🔑 Teacher Registration Code (Server-Managed)</div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+              <input id="newTeacherCodeInput" type="password" placeholder="Set / Rotate teacher code (min 6 chars)" autocomplete="off" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #D4C8D4;font-size:.78rem;" />
+              <button onclick="saveServerTeacherCode()" id="saveTeacherCodeBtn" style="background:#C2185B;border:none;border-radius:8px;color:#FFFFFF;font-family:inherit;font-size:.74rem;font-weight:700;padding:7px 12px;cursor:pointer;">Save Code</button>
+            </div>
+            <div id="teacherCodeStatus" style="font-size:.71rem;color:#6E615A;">Stored securely hashed in Supabase (<code style="color:#C2185B;">registration_codes</code>). Never exposed in client source.</div>
           </div>
 
         </div>
@@ -581,7 +582,7 @@
         <div class="panel-header">
           <div class="panel-title">Registered Users &amp; Admission Status</div>
           <div class="panel-actions">
-            <a href="admission.html" target="_blank" class="panel-btn active">+ New Admission UI</a>
+            <a href="admission.html" target="_blank" rel="noopener noreferrer" class="panel-btn active">+ New Admission UI</a>
           </div>
         </div>
         <div style="overflow-x:auto;">
@@ -594,7 +595,7 @@
     <div id="section-idcards" class="section-area" style="display:none;">
       <div class="page-header"><h1>🎴 Digital <span>ID Cards</span></h1><p>Generate, inspect, and manage institutional identity cards.</p></div>
       <div class="section-panel">
-        <div class="panel-header"><div class="panel-title">Issued Identity Cards</div><a href="id-card.html" target="_blank" class="panel-btn active">Open ID Card Viewer</a></div>
+        <div class="panel-header"><div class="panel-title">Issued Identity Cards</div><a href="id-card.html" target="_blank" rel="noopener noreferrer" class="panel-btn active">Open ID Card Viewer</a></div>
         <div style="padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;" id="idCardsAdminGrid"></div>
       </div>
     </div>
@@ -754,22 +755,26 @@ function updateClock() {
 
 function doLogout() { DrAuth.signOut(); }
 
-// Reveal teacher code only on explicit click (blurred by default for security)
-function revealTeacherCode() {
-  const el  = document.getElementById('teacherCodeBlur');
-  const btn = document.getElementById('revealCodeBtn');
-  if (!el) return;
-  el.style.filter = 'none';
-  el.style.userSelect = 'text';
-  el.textContent = 'DRAIMSS2024';
-  if (btn) btn.textContent = 'Hide';
-  btn.onclick = () => {
-    el.style.filter = 'blur(5px)';
-    el.style.userSelect = 'none';
-    el.textContent = '••••••••••';
-    btn.textContent = 'Click to reveal';
-    btn.onclick = revealTeacherCode;
-  };
+function esc(v) { return window.DrPlatform ? DrPlatform.escHtml(v) : String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function safeHttpUrl(u) { return /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '#'; }
+
+async function saveServerTeacherCode() {
+  const input = document.getElementById('newTeacherCodeInput');
+  const status = document.getElementById('teacherCodeStatus');
+  const code = (input?.value || '').trim();
+  if (code.length < 6) {
+    if (status) status.textContent = '⚠️ Teacher code must be at least 6 characters.';
+    return;
+  }
+  try {
+    const { data, error } = await _supabase.rpc('set_institution_teacher_code', { p_code: code });
+    if (error || data !== true) throw new Error(error?.message || 'Ensure security_hardening_migration.sql is applied');
+    input.value = '';
+    if (status) status.textContent = '✅ Teacher registration code rotated & hashed in Supabase.';
+    showToast('✅', 'Teacher code saved securely');
+  } catch (err) {
+    if (status) status.textContent = '❌ ' + err.message;
+  }
 }
 
 // ════════════════════════════════════════════════════
@@ -1331,12 +1336,12 @@ function renderTeachers() {
       ? `<span class="badge ${t._meta.loginType==='team'?'badge-team':'badge-indiv'}">${t._meta.loginType==='team'?'👥 Team':'🧑 Individual'}</span>`
       : '<span style="color:#475569;font-size:.73rem;">—</span>';
     const dept = t._meta.teamName || t.department || '—';
-    return `<tr data-dept="${dept}" data-type="${t._meta.loginType||''}"><td><div class="user-cell">
-        <div class="user-avatar avatar-teacher">${initials(t.email)}</div>
-        <div><div class="user-name">${t.full_name||t.email?.split('@')[0]||'—'}</div><div class="user-email">${t.email||'—'}</div></div>
+    return `<tr data-dept="${esc(dept)}" data-type="${esc(t._meta.loginType||'')}"><td><div class="user-cell">
+        <div class="user-avatar avatar-teacher">${esc(initials(t.email))}</div>
+        <div><div class="user-name">${esc(t.full_name||t.email?.split('@')[0]||'—')}</div><div class="user-email">${esc(t.email||'—')}</div></div>
       </div></td>
       <td>${loginTypeBadge}</td>
-      <td style="color:#162C49;font-size:.82rem;font-weight:700;">${dept}</td>
+      <td style="color:#162C49;font-size:.82rem;font-weight:700;">${esc(dept)}</td>
       <td><span class="time-ago">${fmtDate(t.created_at)}</span></td>
       <td><span class="time-ago">${t._lastLogin?timeAgo(t._lastLogin.created_at):'—'}</span></td>
       <td><span class="badge badge-active">● Active</span></td>
@@ -1441,12 +1446,12 @@ function renderStudents() {
     const cls   = s.class_name || '—';
     const board = s.board || '—';
     const clsLabel = cls!=='—' ? `Class ${cls}` : '—';
-    return `<tr data-class="${cls}" data-board="${board}"><td><div class="user-cell">
-        <div class="user-avatar avatar-student">${initials(s.email)}</div>
-        <div><div class="user-name">${s.email?.split('@')[0]||'—'}</div><div class="user-email">${s.email||'—'}</div></div>
+    return `<tr data-class="${esc(cls)}" data-board="${esc(board)}"><td><div class="user-cell">
+        <div class="user-avatar avatar-student">${esc(initials(s.email))}</div>
+        <div><div class="user-name">${esc(s.email?.split('@')[0]||'—')}</div><div class="user-email">${esc(s.email||'—')}</div></div>
       </div></td>
-      <td><span style="color:#C2185B;font-size:.8rem;font-weight:700;">${board}</span></td>
-      <td><span style="color:#67e8f9;font-size:.8rem;font-weight:700;">${clsLabel}</span></td>
+      <td><span style="color:#C2185B;font-size:.8rem;font-weight:700;">${esc(board)}</span></td>
+      <td><span style="color:#1E3A5F;font-size:.8rem;font-weight:700;">${esc(clsLabel)}</span></td>
       <td><span class="time-ago">${fmtDate(s.created_at)}</span></td>
       <td><span class="time-ago">${s._lastLogin?timeAgo(s._lastLogin):'—'}</span></td>
       <td style="color:#1D1715;font-weight:700;">${tm?.count??0}</td>
@@ -1500,7 +1505,7 @@ async function loadFiles() {
     const teachers = [...new Set(_allFiles.map(f => f.uploaded_by||f.user_email).filter(Boolean))];
     const sel = document.getElementById('fileTeacherFilter');
     if (sel) {
-      sel.innerHTML = '<option value="all">All Teachers</option>' + teachers.map(t => `<option value="${t}">${t}</option>`).join('');
+      sel.innerHTML = '<option value="all">All Teachers</option>' + teachers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
     }
 
     renderFiles();
@@ -1529,17 +1534,17 @@ function renderFiles() {
 
   tbody.innerHTML = filtered.map(f => {
     const name = f.file_name||f.name||f.filename||'Unknown';
-    const url  = f.url||f.file_url||'#';
+    const url  = safeHttpUrl(f.url||f.file_url);
     let meta = {}; try { meta = JSON.parse(f.meta||'{}'); } catch {}
     return `<tr>
       <td><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:1rem;">📄</span>
-        <div><div style="font-weight:700;color:#1D1715;font-size:.82rem;">${name}</div></div></div></td>
+        <div><div style="font-weight:700;color:#1D1715;font-size:.82rem;">${esc(name)}</div></div></div></td>
       <td>${fileTypeBadge(name)}</td>
-      <td style="color:#94a3b8;font-size:.8rem;">${f.uploaded_by||f.user_email||'—'}</td>
-      <td style="color:#94a3b8;font-size:.8rem;">${meta.teamName||f.team_name||'—'}</td>
+      <td style="color:#6E615A;font-size:.8rem;">${esc(f.uploaded_by||f.user_email||'—')}</td>
+      <td style="color:#6E615A;font-size:.8rem;">${esc(meta.teamName||f.team_name||'—')}</td>
       <td><span class="time-ago">${fmtDate(f.created_at)}</span></td>
-      <td style="color:#64748b;font-size:.76rem;">${fmtSize(f.size||f.file_size)}</td>
-      <td>${url!=='#'?`<a href="${url}" target="_blank" style="color:#C2185B;font-size:.76rem;font-weight:700;text-decoration:none;">View →</a>`:'<span style="color:#6E615A;font-size:.73rem;">—</span>'}</td>
+      <td style="color:#6E615A;font-size:.76rem;">${fmtSize(f.size||f.file_size)}</td>
+      <td>${url!=='#'?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color:#C2185B;font-size:.76rem;font-weight:700;text-decoration:none;">View →</a>`:'<span style="color:#6E615A;font-size:.73rem;">—</span>'}</td>
     </tr>`;
   }).join('');
 }
@@ -1613,11 +1618,11 @@ function renderTests() {
     const cls = r._class ? `Class ${r._class}` : '—';
     return `<tr>
       <td><div class="user-cell">
-        <div class="user-avatar avatar-student">${initials(r.user_email||r.student_email)}</div>
-        <div><div class="user-name">${r.student_name||r.user_email?.split('@')[0]||'—'}</div><div class="user-email">${r.user_email||r.student_email||'—'}</div></div>
+        <div class="user-avatar avatar-student">${esc(initials(r.user_email||r.student_email))}</div>
+        <div><div class="user-name">${esc(r.student_name||r.user_email?.split('@')[0]||'—')}</div><div class="user-email">${esc(r.user_email||r.student_email||'—')}</div></div>
       </div></td>
-      <td><span style="color:#67e8f9;font-size:.78rem;font-weight:700;">${cls}</span></td>
-      <td style="color:#1D1715;font-size:.8rem;">${r.test_name||r.chapter||r.subject||'MCQ Test'}</td>
+      <td><span style="color:#1E3A5F;font-size:.78rem;font-weight:700;">${esc(cls)}</span></td>
+      <td style="color:#1D1715;font-size:.8rem;">${esc(r.test_name||r.chapter||r.subject||'MCQ Test')}</td>
       <td><div class="score-bar"><div class="score-track"><div class="score-fill" style="width:${pct}%;background:${scoreColor(pct)};"></div></div><span class="score-text" style="color:${scoreColor(pct)};">${score}/${total}</span></div></td>
       <td><span class="badge ${passed?'badge-pass':'badge-fail'}">${passed?'✓ Pass':'✗ Fail'}</span></td>
       <td style="color:#94a3b8;">${r.total_questions||r.total||'—'} Qs</td>

@@ -229,6 +229,7 @@
     <a class="nav-item" onclick="showSection('staff')" id="nav-staff">🔑 Staff &amp; Depts</a>
     <a class="nav-item" onclick="showSection('awards')" id="nav-awards">🏆 Monthly Awards</a>
     <a class="nav-item" onclick="showSection('reports')" id="nav-reports">📊 Reports</a>
+    <a class="nav-item" href="ai-question-paper.html">📝 AI Question Paper</a>
 
     <div class="sidebar-label">Account</div>
     <a class="nav-item" href="login.html">
@@ -693,8 +694,10 @@
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
           <button class="panel-btn active" style="padding:10px 16px;" onclick="exportPerformanceReportCSV()">⬇ Download Student Performance CSV</button>
           <button class="panel-btn active" style="padding:10px 16px;" onclick="exportPaymentsCSV()">⬇ Download Revenue Report CSV</button>
+          <button class="panel-btn active" id="adminCohortAiBtn" style="padding:10px 16px;background:#1E3A5F;border-color:#1E3A5F;" onclick="runAdminCohortAI()">🧠 Generate AI Cohort Insight</button>
         </div>
         <div id="adminReportSummary" style="font-size:.88rem;color:#4E433E;line-height:1.7;"></div>
+        <div id="adminCohortAiOut" style="margin-top:14px;"></div>
       </div>
     </div>
 
@@ -710,6 +713,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/js/supabase-auth.js?v=2"></script>
 <script src="assets/js/platform-store.js?v=1"></script>
+<script src="assets/js/ai-resilience.js?v=10"></script>
+<script src="assets/js/ai-performance.js?v=1"></script>
 <script>
 // ════════════════════════════════════════════════════
 //  GLOBALS
@@ -1645,6 +1650,23 @@ function filterTestsByClass(c) {
     const b = document.getElementById('tcls-'+x); if(b) b.classList.toggle('active', x===c);
   });
   renderTests();
+}
+
+async function runAdminCohortAI() {
+  const out = document.getElementById('adminCohortAiOut');
+  const btn = document.getElementById('adminCohortAiBtn');
+  if (!out || !window.DrAIPerformance || !window.DrPlatform) return;
+  const students = Object.values(DrPlatform.loadState().users || {}).filter(u => u.role === 'student');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Analyzing cohort…'; }
+  out.innerHTML = '<div style="padding:12px;border:1px solid #E4DCE4;border-radius:10px;background:#FAF8FA;font-size:.85rem;color:#6E615A;">Running AI analysis across institutional student metrics…</div>';
+  try {
+    const res = await window.DrAIPerformance.analyzeCohort(students);
+    out.innerHTML = window.DrAIPerformance.renderAnalysisHTML(res, { showTeacherTip: true });
+  } catch (e) {
+    out.textContent = 'Cohort AI analysis failed: ' + (e?.message || 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔄 Refresh AI Cohort Insight'; }
+  }
 }
 </script>
 </body>

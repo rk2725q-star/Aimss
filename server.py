@@ -8,6 +8,28 @@ import posixpath
 import sys
 from urllib.parse import unquote, urlparse
 
+
+def _load_dotenv(env_path='.env'):
+    """Load simple KEY=VALUE pairs from local .env without printing secrets."""
+    if not os.path.isfile(env_path):
+        return
+    try:
+        with open(env_path, 'r', encoding='utf-8') as f:
+            for raw in f:
+                line = raw.strip()
+                if not line or line.startswith('#') or '=' not in line:
+                    continue
+                k, v = line.split('=', 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and k not in os.environ:
+                    os.environ[k] = v
+    except Exception:
+        pass
+
+
+_load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
+
 PORT = int(os.environ.get('PORT', '5000'))
 ROOT_DIR = os.path.realpath(os.getcwd())
 MAX_POST_BYTES = 1024 * 1024  # 1 MB limit on /api/*
@@ -20,8 +42,27 @@ ALLOWED_LOCAL_ORIGINS = {
 BLOCKED_EXTENSIONS = ('.sql', '.py', '.md', '.env', '.bak', '.log')
 BLOCKED_PREFIXES = ('api/', 'node_modules/', '.')
 
+GEMINI_CHAT_URL = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+GEMINI_MODELS_URL = 'https://generativelanguage.googleapis.com/v1beta/models'
+GEMINI_FALLBACK_MODELS = [
+    'gemini-flash-lite-latest',
+    'gemini-3.5-flash-lite',
+    'gemini-3.8-flash',
+    'gemini-flash-latest',
+]
+NVIDIA_CHAT_URL = 'https://integrate.api.nvidia.com/v1/chat/completions'
+NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models'
+
 
 class AIMSSRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def _send_json(self, status_code, data, is_api=True):
+        body = data if isinstance(data, (bytes, bytearray)) else json.dumps(data).encode('utf-8')
+        self.send_response(status_code)
+        self.send_header('Content-Type', 'application/json')
+        self._send_security_headers(is_api=is_api)
+        self.end_headers()
+        self.wfile.write(body)
+
     def _send_security_headers(self, is_api=False):
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('X-Frame-Options', 'DENY')
@@ -55,49 +96,97 @@ class AIMSSRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_error(403, 'Directory listing is disabled')
         return None
 
+    def _call_gemini_chat(self, gemini_key, payload):
+        req_model = str(payload.get('model') or '').strip()
+        candidates = []
+        if req_model.startswith('gemini-') or req_model.startswith('gemma-'):
+            candidates.append(req_model)
+        for m in GEMINI_FALLBACK_MODELS:
+            if m not in candidates:
+                candidates.append(m)
+
+        messages = [
+            {
+                'role': m.get('role') if m.get('role') in ('system', 'assistant') else 'user',
+                'content': str(m.get('content') or '')[:32000],
+            }
+            for m in payload.get('messages', [])[:30]
+            if isinstance(m, dict)
+        ]
+        max_tokens = min(max(int(payload.get('max_tokens') or 1024), 1), 8192)
+        last_status = 502
+
+        for model_name in candidates:
+            body_obj = {
+                'model': model_name,
+                'messages': messages,
+                'max_tokens': max_tokens,
+                'stream': False,
+            }
+            if isinstance(payload.get('temperature'), (int, float)):
+                body_obj['temperature'] = max(0.0, min(float(payload['temperature']), 2.0))
+            try:
+                req = urllib.request.Request(
+                    GEMINI_CHAT_URL,
+                    data=json.dumps(body_obj).encode('utf-8'),
+                    headers={
+                        'Content-Type': 'application/json',
+                        'Authorization': f'Bearer {gemini_key}',
+                    },
+                    method='POST',
+                )
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    return resp.status, resp.read()
+            except urllib.error.HTTPError as e:
+                last_status = e.code
+                if e.code in (404, 429, 500, 502, 503, 504):
+                    continue
+                break
+            except Exception:
+                continue
+
+        return 502, json.dumps({'error': f'Upstream Gemini service returned HTTP {last_status}'}).encode('utf-8')
+
     def do_GET(self):
         path = urlparse(self.path).path
         if path == '/api/models':
             try:
                 client_auth = self.headers.get('Authorization', '').strip()
                 has_custom_key = client_auth.startswith('Bearer nvapi-') and 20 < len(client_auth) < 256
+                gemini_key = os.environ.get('GEMINI_API_KEY', '').strip()
+                nvidia_key = os.environ.get('NVIDIA_API_KEY', '').strip()
+
+                if not has_custom_key and gemini_key:
+                    req = urllib.request.Request(f'{GEMINI_MODELS_URL}?key={gemini_key}', method='GET')
+                    with urllib.request.urlopen(req, timeout=15) as response:
+                        raw = json.loads(response.read().decode('utf-8'))
+                        models = [
+                            {'id': m.get('name', '').replace('models/', ''), 'object': 'model', 'owned_by': 'google'}
+                            for m in raw.get('models', [])
+                            if 'generateContent' in m.get('supportedGenerationMethods', [])
+                        ]
+                        self._send_json(200, {'object': 'list', 'data': models})
+                    return
+
                 if has_custom_key:
                     api_key = client_auth
+                elif nvidia_key:
+                    api_key = f'Bearer {nvidia_key}'
                 else:
-                    env_key = os.environ.get('NVIDIA_API_KEY', '').strip()
-                    if not env_key:
-                        self.send_response(503)
-                        self.send_header('Content-Type', 'application/json')
-                        self._send_security_headers(is_api=True)
-                        self.end_headers()
-                        self.wfile.write(json.dumps({'error': 'AI service key not configured on server'}).encode('utf-8'))
-                        return
-                    api_key = f'Bearer {env_key}'
+                    self._send_json(503, {'error': 'AI service key not configured on server'})
+                    return
 
                 req = urllib.request.Request(
-                    'https://integrate.api.nvidia.com/v1/models',
+                    NVIDIA_MODELS_URL,
                     headers={'Authorization': api_key},
-                    method='GET'
+                    method='GET',
                 )
                 with urllib.request.urlopen(req, timeout=15) as response:
-                    res_data = response.read()
-                    self.send_response(response.status)
-                    self.send_header('Content-Type', 'application/json')
-                    self._send_security_headers(is_api=True)
-                    self.end_headers()
-                    self.wfile.write(res_data)
+                    self._send_json(response.status, response.read())
             except urllib.error.HTTPError as e:
-                self.send_response(502)
-                self.send_header('Content-Type', 'application/json')
-                self._send_security_headers(is_api=True)
-                self.end_headers()
-                self.wfile.write(json.dumps({'error': f'Upstream models service returned HTTP {e.code}'}).encode('utf-8'))
+                self._send_json(502, {'error': f'Upstream models service returned HTTP {e.code}'})
             except Exception:
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json')
-                self._send_security_headers(is_api=True)
-                self.end_headers()
-                self.wfile.write(json.dumps({'error': 'Unexpected models proxy error'}).encode('utf-8'))
+                self._send_json(500, {'error': 'Unexpected models proxy error'})
             return
 
         if self._is_blocked_static_path(self.path):
@@ -106,7 +195,6 @@ class AIMSSRequestHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def end_headers(self):
-        # SimpleHTTPRequestHandler calls end_headers() for static responses
         if not urlparse(self.path).path.startswith('/api/'):
             self._send_security_headers(is_api=False)
         super().end_headers()
@@ -117,66 +205,48 @@ class AIMSSRequestHandler(http.server.SimpleHTTPRequestHandler):
             try:
                 content_length = int(self.headers.get('Content-Length', 0))
                 if content_length <= 0 or content_length > MAX_POST_BYTES:
-                    self.send_response(413 if content_length > MAX_POST_BYTES else 400)
-                    self.send_header('Content-Type', 'application/json')
-                    self._send_security_headers(is_api=True)
-                    self.end_headers()
-                    self.wfile.write(json.dumps({'error': 'Invalid or oversized request payload'}).encode('utf-8'))
+                    self._send_json(413 if content_length > MAX_POST_BYTES else 400, {'error': 'Invalid or oversized request payload'})
                     return
 
                 post_data = self.rfile.read(content_length)
                 payload = json.loads(post_data.decode('utf-8'))
                 if not isinstance(payload, dict) or not isinstance(payload.get('messages'), list) or not payload['messages']:
-                    self.send_response(400)
-                    self.send_header('Content-Type', 'application/json')
-                    self._send_security_headers(is_api=True)
-                    self.end_headers()
-                    self.wfile.write(json.dumps({'error': 'Invalid messages payload'}).encode('utf-8'))
+                    self._send_json(400, {'error': 'Invalid messages payload'})
                     return
 
                 client_auth = self.headers.get('Authorization', '').strip()
                 has_custom_key = client_auth.startswith('Bearer nvapi-') and 20 < len(client_auth) < 256
+                gemini_key = os.environ.get('GEMINI_API_KEY', '').strip()
+                nvidia_key = os.environ.get('NVIDIA_API_KEY', '').strip()
+
+                if not has_custom_key and gemini_key:
+                    status_code, resp_bytes = self._call_gemini_chat(gemini_key, payload)
+                    self._send_json(status_code, resp_bytes)
+                    return
+
                 if has_custom_key:
                     api_key = client_auth
+                elif nvidia_key:
+                    api_key = f'Bearer {nvidia_key}'
                 else:
-                    env_key = os.environ.get('NVIDIA_API_KEY', '').strip()
-                    if not env_key:
-                        self.send_response(503)
-                        self.send_header('Content-Type', 'application/json')
-                        self._send_security_headers(is_api=True)
-                        self.end_headers()
-                        self.wfile.write(json.dumps({'error': 'AI service key not configured on server'}).encode('utf-8'))
-                        return
-                    api_key = f'Bearer {env_key}'
+                    self._send_json(503, {'error': 'AI service key not configured on server'})
+                    return
 
                 req = urllib.request.Request(
-                    'https://integrate.api.nvidia.com/v1/chat/completions',
+                    NVIDIA_CHAT_URL,
                     data=json.dumps(payload).encode('utf-8'),
                     headers={
                         'Content-Type': 'application/json',
-                        'Authorization': api_key
+                        'Authorization': api_key,
                     },
-                    method='POST'
+                    method='POST',
                 )
                 with urllib.request.urlopen(req, timeout=120) as response:
-                    res_data = response.read()
-                    self.send_response(response.status)
-                    self.send_header('Content-Type', 'application/json')
-                    self._send_security_headers(is_api=True)
-                    self.end_headers()
-                    self.wfile.write(res_data)
+                    self._send_json(response.status, response.read())
             except urllib.error.HTTPError as e:
-                self.send_response(502)
-                self.send_header('Content-Type', 'application/json')
-                self._send_security_headers(is_api=True)
-                self.end_headers()
-                self.wfile.write(json.dumps({'error': f'Upstream AI service returned HTTP {e.code}'}).encode('utf-8'))
+                self._send_json(502, {'error': f'Upstream AI service returned HTTP {e.code}'})
             except Exception:
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json')
-                self._send_security_headers(is_api=True)
-                self.end_headers()
-                self.wfile.write(json.dumps({'error': 'Unexpected AI proxy error'}).encode('utf-8'))
+                self._send_json(500, {'error': 'Unexpected AI proxy error'})
             return
 
         self.send_error(405, 'Method not allowed')
@@ -197,9 +267,11 @@ if __name__ == '__main__':
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     Handler = AIMSSRequestHandler
+    has_gemini = 'yes' if os.environ.get('GEMINI_API_KEY', '').strip() else 'no'
+    has_nvidia = 'yes' if os.environ.get('NVIDIA_API_KEY', '').strip() else 'no'
     with ThreadedTCPServer(('127.0.0.1', PORT), Handler) as httpd:
-        print(f"AIMSS Safe Proxy Server running at http://localhost:{PORT}", flush=True)
+        print(f'AIMSS Safe Proxy Server running at http://localhost:{PORT} (gemini={has_gemini}, nvidia={has_nvidia})', flush=True)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
-            print("\nShutting down server.")
+            print('\nShutting down server.')

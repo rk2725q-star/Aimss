@@ -283,6 +283,10 @@
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         AI PDF Generator
       </a>
+      <a class="portal-link" href="ai-question-paper.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        AI Question Paper
+      </a>
       <div class="portal-title">ASSESSMENT</div>
       <a class="portal-link" href="mcq-test.html">
         <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -371,11 +375,12 @@
               <div class="tp-table-wrap">
                 <table class="tp-table">
                   <thead><tr>
-                    <th>Student</th><th>Course</th><th>Tests Done</th><th>Avg Score</th><th>4-Tier Level</th><th>Month Hours</th><th>Weak Subjects / Topics</th>
+                    <th>Student</th><th>Course</th><th>Tests Done</th><th>Avg Score</th><th>4-Tier Level</th><th>Month Hours</th><th>Weak Subjects / Topics</th><th>AI Insight</th>
                   </tr></thead>
                   <tbody id="tpAnalyticsBody"></tbody>
                 </table>
               </div>
+              <div id="tpAiAnalysisPanel" style="margin-top:16px;"></div>
             </div>
           </div>
 
@@ -769,6 +774,7 @@
   <script src="assets/js/ai-resilience.js?v=10"></script>
   <script src="assets/js/rag-engine.js?v=1"></script>
   <script src="assets/js/platform-store.js?v=1"></script>
+  <script src="assets/js/ai-performance.js?v=1"></script>
   <script src="assets/js/main.js?v=6"></script>
 
   <script>
@@ -853,9 +859,31 @@
           <td style="font-weight:800;color:${perf.tier.color};">${perf.avgPct}%</td>
           <td><span class="tp-badge" style="background:${perf.tier.bg};color:${perf.tier.color};border:1px solid ${perf.tier.border};">${perf.tier.icon} ${perf.tier.label}</span></td>
           <td style="font-weight:700;color:#C2185B;">${perf.learningHours}h (${perf.goalMetDays}d goal)</td>
-          <td style="font-size:.78rem;color:${weakTxt === 'None' ? '#4ade80' : '#fbbf24'};">${escHtml(weakTxt)}</td>
+          <td style="font-size:.78rem;color:${weakTxt === 'None' ? '#1E3A5F' : '#9B1148'};">${escHtml(weakTxt)}</td>
+          <td><button type="button" class="btn btn-soft tp-ai-btn" data-stu-id="${escHtml(s.id)}" data-stu-name="${escHtml(s.fullName || s.email)}" style="padding:5px 10px;font-size:.74rem;white-space:nowrap;">🧠 AI Analysis</button></td>
         </tr>`;
-      }).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No student records yet.</td></tr>';
+      }).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No student records yet.</td></tr>';
+      tbody.querySelectorAll('.tp-ai-btn').forEach(btn => {
+        btn.addEventListener('click', () => runTeacherStudentAI(btn.dataset.stuId, btn.dataset.stuName, btn));
+      });
+    }
+  }
+
+  async function runTeacherStudentAI(studentId, studentName, btn) {
+    const panel = document.getElementById('tpAiAnalysisPanel');
+    if (!panel || !window.DrAIPerformance) return;
+    const origTxt = btn ? btn.textContent : '🧠 AI Analysis';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Analyzing…'; }
+    panel.innerHTML = `<div style="padding:14px;border:1px solid #E4DCE4;border-radius:12px;background:#FAF8FA;font-size:.86rem;color:#6E615A;">Generating AI performance analysis for <strong>${escHtml(studentName)}</strong>…</div>`;
+    try {
+      const res = await window.DrAIPerformance.analyzeStudent(studentId, { forceRefresh: true });
+      panel.innerHTML = `<div style="font-weight:800;font-size:.92rem;color:#1E3A5F;margin-bottom:4px;">🧠 AI Report — ${escHtml(studentName)}</div>` +
+        window.DrAIPerformance.renderAnalysisHTML(res, { showTeacherTip: true });
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) {
+      panel.textContent = 'AI analysis failed: ' + (e?.message || 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = origTxt; }
     }
   }
 
